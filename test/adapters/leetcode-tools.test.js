@@ -51,7 +51,7 @@ test('力扣题库工具支持搜索、指定题目与按条件抽题', async ()
   assert.ok(catalog.resource.data.categories.includes('动态规划'))
   assert.deepEqual(
     context.tools.interview_leetcode.parameters.properties.operation.enum,
-    ['catalog', 'search', 'draw', 'draw_next', 'set_completion'],
+    ['catalog', 'search', 'draw', 'draw_next', 'set_completion', 'plan', 'set_mark'],
   )
 })
 
@@ -165,6 +165,28 @@ test('题解库工具支持取证、检索与专题前置知识', async () => {
   assert.equal(saved.resource.data.materials.examples[0].input, 'nums = [2,7,11,15], target = 9')
   assert.deepEqual(saved.resource.data.materials.constraints, ['2 <= nums.length <= 10^4'])
   assert.equal(saved.resource.data.materials.source.file, 'Hot100_哈希题解.md')
+})
+
+test('刷题清单按用户顺序返回，标星与移出清单都走 set_mark', async () => {
+  const context = fixture()
+  await leetcodePractice(context)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', in_plan: true }, context.exec)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'move-zeroes', sequence: 2 }, context.exec)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: '3sum', starred: true }, context.exec)
+
+  const plan = await context.tools.interview_leetcode.execute({ operation: 'plan' }, context.exec)
+  assert.equal(plan.resource.kind, 'leetcode-plan')
+  assert.deepEqual(plan.resource.data.entries.map((item) => [item.slug, item.sequence]), [['two-sum', 1], ['move-zeroes', 2]])
+  assert.deepEqual(plan.resource.data.stars.map((item) => item.slug), ['3sum'])
+  assert.equal(plan.resource.data.count, 2)
+  assert.equal(plan.resource.data.nextSequence, 3)
+
+  // 只给 starred 时不碰序号；移出清单也不清掉星标。
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', in_plan: false }, context.exec)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', starred: true }, context.exec)
+  const after = await context.tools.interview_leetcode.execute({ operation: 'plan' }, context.exec)
+  assert.deepEqual(after.resource.data.entries.map((item) => item.slug), ['move-zeroes'])
+  assert.deepEqual([...after.resource.data.stars.map((item) => item.slug)].sort(), ['3sum', 'two-sum'])
 })
 
 test('只有刷力扣模式披露力扣题库与材料工具', () => {

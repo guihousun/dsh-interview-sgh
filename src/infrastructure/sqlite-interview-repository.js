@@ -75,7 +75,9 @@ export class SqliteInterviewRepository {
         slug TEXT PRIMARY KEY,
         completed INTEGER NOT NULL CHECK (completed IN (0, 1)),
         completed_at INTEGER,
-        updated_at INTEGER NOT NULL
+        updated_at INTEGER NOT NULL,
+        sequence INTEGER,
+        starred INTEGER NOT NULL DEFAULT 0
       );
 
       -- 可复用教学内容独立于练习，删掉练习不会丢失缓存；生成锁也随重启保留。
@@ -149,6 +151,10 @@ export class SqliteInterviewRepository {
     const referenceColumns = new Set(this.database.prepare('PRAGMA table_info(leetcode_reference)').all().map((column) => column.name))
     if (referenceColumns.size && !referenceColumns.has('official_source')) this.database.exec('ALTER TABLE leetcode_reference ADD COLUMN official_source TEXT')
     if (referenceColumns.size && !referenceColumns.has('fetched_at')) this.database.exec('ALTER TABLE leetcode_reference ADD COLUMN fetched_at INTEGER')
+    // 刷题清单序号与星标也是后加的：旧库补列即可，已有的完成标记与时间保持不变。
+    const progressColumns = new Set(this.database.prepare('PRAGMA table_info(leetcode_progress)').all().map((column) => column.name))
+    if (progressColumns.size && !progressColumns.has('sequence')) this.database.exec('ALTER TABLE leetcode_progress ADD COLUMN sequence INTEGER')
+    if (progressColumns.size && !progressColumns.has('starred')) this.database.exec('ALTER TABLE leetcode_progress ADD COLUMN starred INTEGER NOT NULL DEFAULT 0')
   }
 
   #readQuestion(row) {
@@ -418,11 +424,26 @@ export class SqliteInterviewRepository {
       completed: Boolean(row.completed),
       completedAt: row.completed_at,
       updatedAt: row.updated_at,
+      sequence: Number.isInteger(row.sequence) ? row.sequence : null,
+      starred: Boolean(row.starred),
     }))
   }
 
   async saveLeetcodeProgress(progress) {
     this.#writeLeetcodeProgress(progress)
+  }
+
+  // 星标与清单序号只改这两列：完成状态有自己的写入路径（手动、AI 点评后自动、历史补齐），
+  // 两边互不覆盖，用户标星不会把已打的勾改掉，反之亦然。
+  async saveLeetcodeMark(mark) {
+    this.database.prepare(`
+      INSERT INTO leetcode_progress (slug, completed, completed_at, updated_at, sequence, starred)
+      VALUES (?, 0, NULL, ?, ?, ?)
+      ON CONFLICT(slug) DO UPDATE SET
+        sequence = excluded.sequence,
+        starred = excluded.starred,
+        updated_at = excluded.updated_at
+    `).run(mark.slug, mark.updatedAt, mark.sequence, mark.starred ? 1 : 0)
   }
 
   #writeLeetcodeProgress(progress) {

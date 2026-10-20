@@ -12,7 +12,8 @@ import { CodeAnswerEditor } from './code-answer.js'
 import { QuestionLearningPanel } from './question-learning.js'
 import { QuestionSolutionPanel } from './question-solution.js'
 import { DifficultyBadge, DifficultyTags } from '../shared/difficulty-tags.js'
-import { leetcodeDifficultyTagsLabel } from '../../domain/leetcode-problems.js'
+import { leetcodeCategoryMatches, leetcodeDifficultyTagsLabel } from '../../domain/leetcode-problems.js'
+import { planProblems } from '../../domain/leetcode-plan.js'
 
 function catalogProblems(catalog) {
   return catalog?.groups?.flatMap((group) => group.problems) || []
@@ -31,7 +32,7 @@ function matchesKeyword(problem, keyword) {
 function filterProblems(problems, { keyword, difficulties = [], category }) {
   return problems
     .filter((problem) => !difficulties.length || difficulties.includes(problem.difficulty))
-    .filter((problem) => !category || problem.category === category)
+    .filter((problem) => leetcodeCategoryMatches(problem, category))
     .filter((problem) => matchesKeyword(problem, keyword))
 }
 
@@ -62,6 +63,31 @@ function LeetcodeStartButton({ problem, busy, disabled, onStart }) {
   }, busy ? '准备中…' : '做这题')
 }
 
+function StarButton({ problem, pending, disabled, onMark }) {
+  return h('button', {
+    type: 'button',
+    className: `di-lc-star${problem.starred ? ' is-starred' : ''}`,
+    disabled: pending || disabled,
+    'aria-pressed': problem.starred,
+    title: problem.starred ? '取消星标' : '标星：这题还值得再看',
+    'aria-label': problem.starred ? `取消 ${problem.title} 的星标` : `给 ${problem.title} 标星`,
+    onClick: () => onMark(problem, { starred: !problem.starred }),
+  }, problem.starred ? '★' : '☆')
+}
+
+function PlanButton({ problem, pending, disabled, onMark }) {
+  const planned = Number.isInteger(problem.sequence)
+  return h('button', {
+    type: 'button',
+    className: `di-lc-seq${planned ? ' is-planned' : ''}`,
+    disabled: pending || (disabled && !planned),
+    'aria-pressed': planned,
+    title: planned ? `我的第 ${problem.sequence} 题，点击移出清单` : '加入我的刷题清单',
+    'aria-label': planned ? `把 ${problem.title} 移出刷题清单` : `把 ${problem.title} 排进刷题清单`,
+    onClick: () => onMark(problem, planned ? { sequence: null } : { append: true }),
+  }, planned ? String(problem.sequence) : '＋')
+}
+
 function CustomProblemForm({ disabled, busy, onStart }) {
   const [number, setNumber] = React.useState('')
   const [title, setTitle] = React.useState('')
@@ -84,9 +110,11 @@ function CustomProblemForm({ disabled, busy, onStart }) {
       h(Button, { tone: 'primary', disabled: disabled || !valid, busy, onClick: submit }, '开始这道题')))
 }
 
-function CatalogRow({ problem, pendingSlug, disabled = false, onToggle, onStart }) {
+function CatalogRow({ problem, pendingSlug, disabled = false, onToggle, onStart, onMark }) {
   return h('div', { className: `di-lc-row is-selectable${problem.completed ? ' is-complete' : ''}` },
     h(CompletionButton, { problem, pending: pendingSlug === problem.slug, onToggle }),
+    h(StarButton, { problem, pending: pendingSlug === problem.slug, disabled, onMark }),
+    h(PlanButton, { problem, pending: pendingSlug === problem.slug, disabled, onMark }),
     h('a', { className: 'di-lc-problem-link', href: problem.url, target: '_blank', rel: 'noreferrer' },
       h('span', { className: 'di-lc-problem-id' }, problem.id),
       h('span', null, problem.title),
@@ -100,7 +128,7 @@ function CatalogRow({ problem, pendingSlug, disabled = false, onToggle, onStart 
     }))
 }
 
-function CatalogGroup({ group, pendingSlug, disabled = false, onToggle, onStart }) {
+function CatalogGroup({ group, pendingSlug, disabled = false, onToggle, onStart, onMark }) {
   const completed = group.problems.filter((problem) => problem.completed).length
   return h('section', { className: 'di-lc-group' },
     h('div', { className: 'di-lc-group-head' },
@@ -113,6 +141,7 @@ function CatalogGroup({ group, pendingSlug, disabled = false, onToggle, onStart 
       disabled,
       onToggle,
       onStart,
+      onMark,
     }))))
 }
 
@@ -126,6 +155,8 @@ export function LeetcodeCatalog({ sessionId }) {
   const [difficulties, setDifficulties] = React.useState([])
   const [category, setCategory] = React.useState('')
   const [customOpen, setCustomOpen] = React.useState(false)
+  const [view, setView] = React.useState('official')
+  const [starOnly, setStarOnly] = React.useState(false)
   const catalogReload = React.useRef(query.reload)
   catalogReload.current = query.reload
   // AI 点评在后台保存；题库打开时仅轮询本地进度，不请求模型。
@@ -146,8 +177,10 @@ export function LeetcodeCatalog({ sessionId }) {
   const session = sessionQuery.data?.resource?.data
   const activePractice = session?.selected && session.practice?.mode === 'leetcode' ? session.practice : null
   const activeLeetcode = Boolean(activePractice && activePractice.status === 'active')
-  // difficulties/categories 是 0.6.0 后端才有的字段：缺失说明 dsh web 仍是旧进程，新命令会被拒绝。
-  const hostOutdated = !Array.isArray(catalog.difficulties) || catalog.difficulties.length === 0 || !catalog.difficultyTags
+  // difficulties/categories 是 0.6.0 后端才有的字段，plan 是 0.8.0 才有的：缺失说明 dsh web 仍是旧进程，新命令会被拒绝。
+  const hostOutdated = !Array.isArray(catalog.difficulties) || catalog.difficulties.length === 0 || !catalog.difficultyTags || !catalog.plan
+  // 清单与星标是用户自己的标注：plan 由服务端算好（下一个空位、总数），客户端只负责显示与发命令。
+  const plan = catalog.plan || { count: 0, starredCount: 0, nextSequence: 1 }
   // 0.6.0 之前建的练习只存了 language：换题会用旧配置创建新练习，必须先让用户补选引导强度。
   const needsConfig = !activeLeetcode || !activePractice.config?.guidance
 
@@ -155,6 +188,18 @@ export function LeetcodeCatalog({ sessionId }) {
     setPendingSlug(problem.slug)
     try {
       await command.run('leetcode.set-completion', { slug: problem.slug, completed: !problem.completed })
+      await query.reload()
+    } catch {
+      // useCommand 已保存可展示错误。
+    } finally {
+      setPendingSlug('')
+    }
+  }
+  // 星标与清单序号都是本地标记：写完只刷新题库，不结束练习，也不请求模型。
+  const mark = async (problem, patch) => {
+    setPendingSlug(problem.slug)
+    try {
+      await command.run('leetcode.set-mark', { slug: problem.slug, ...patch })
       await query.reload()
     } catch {
       // useCommand 已保存可展示错误。
@@ -218,13 +263,18 @@ export function LeetcodeCatalog({ sessionId }) {
 
   const problems = catalogProblems(catalog)
   const eligible = filterProblems(problems, { keyword: '', difficulties, category })
-  const counts = Object.fromEntries(['easy', 'medium', 'hard'].map((id) => [id, problems.filter((problem) => (!category || problem.category === category) && problem.difficulty === id).length]))
-  const filtered = filterProblems(problems, { keyword, difficulties, category })
-  const visibleGroups = catalog.groups
-    .map((group) => ({ ...group, problems: group.problems.filter((problem) => filtered.includes(problem)) }))
-    .filter((group) => group.problems.length > 0)
+  const counts = Object.fromEntries(['easy', 'medium', 'hard'].map((id) => [id, problems.filter((problem) => leetcodeCategoryMatches(problem, category) && problem.difficulty === id).length]))
+  const matches = filterProblems(problems, { keyword, difficulties, category })
+  const filtered = starOnly ? matches.filter((problem) => problem.starred) : matches
+  const planned = planProblems(filtered)
+  const visibleGroups = view === 'plan'
+    ? (planned.length ? [{ category: '我的刷题顺序', problems: planned }] : [])
+    : catalog.groups
+      .map((group) => ({ ...group, problems: group.problems.filter((problem) => filtered.includes(problem)) }))
+      .filter((group) => group.problems.length > 0)
   const progress = catalog.total ? Math.round((catalog.completedCount / catalog.total) * 100) : 0
-  const filtering = Boolean(keyword.trim() || difficulties.length || category)
+  const filtering = Boolean(keyword.trim() || difficulties.length || category || starOnly)
+  const planActionable = !hostOutdated && plan.nextSequence !== null
 
   return h('section', { className: 'di-lc-catalog', 'aria-label': '力扣题库' },
     h('header', { className: 'di-lc-catalog-head' },
@@ -254,6 +304,25 @@ export function LeetcodeCatalog({ sessionId }) {
         'aria-label': '按题型筛选',
       }),
       h(Button, { onClick: () => setCustomOpen((value) => !value), disabled: hostOutdated }, customOpen ? '收起自定义' : '自定义题目')),
+    // 清单与星标是两种不同的标注：清单回答「按什么顺序刷」，星标回答「哪些题还要再看」，所以分成两个独立开关。
+    h('div', { className: 'di-lc-toolbar di-lc-marks' },
+      h('button', {
+        type: 'button',
+        className: `di-lc-chip${view === 'plan' ? ' is-on' : ''}`,
+        'aria-pressed': view === 'plan',
+        title: view === 'plan' ? '回到官方题单分组' : '按我排的序号看刷题清单',
+        onClick: () => setView((value) => (value === 'plan' ? 'official' : 'plan')),
+      }, '我的刷题清单', h('span', { className: 'di-lc-chip-count' }, plan.count)),
+      h('button', {
+        type: 'button',
+        className: `di-lc-chip${starOnly ? ' is-on' : ''}`,
+        'aria-pressed': starOnly,
+        title: starOnly ? '显示全部题目' : '只显示标星的题目',
+        onClick: () => setStarOnly((value) => !value),
+      }, '★ 只看星标', h('span', { className: 'di-lc-chip-count' }, plan.starredCount)),
+      view === 'plan'
+        ? h('span', { className: 'di-meta' }, '按你标注的顺序排列，序号始终保持连续')
+        : null),
     hostOutdated
       ? h('div', { className: 'di-notice' }, '检测到插件后端仍是旧版本：搜索选题、提示阶梯和材料卡需要重启 dsh web 后生效。')
       : null,    customOpen
@@ -266,12 +335,19 @@ export function LeetcodeCatalog({ sessionId }) {
       h(Button, { disabled: hostOutdated || !sessionId || !eligible.length || Boolean(command.busy), onClick: () => start({ trainingPool: true }, 'random') }, '随机训练')),
     h('div', { className: 'di-lc-toolbar-note' },
       h('span', { className: 'di-meta' }, filtering
-        ? `筛选出 ${filtered.length} 道题`
+        ? `筛选出 ${filtered.length} 道题${view === 'plan' ? `，其中清单 ${planned.length} 道` : ''}`
         : '点「做这题」直接开始；已有进行中的力扣练习时会自动结束它并切到新题。')),
     h('div', { className: 'di-meta di-lc-toolbar-note' }, '提交代码、收到 AI 点评，或结束已有作答的练习后自动打勾；勾选表示练习过，可手动调整。'),
+    h('div', { className: 'di-meta di-lc-toolbar-note' }, planActionable
+      ? '点 ☆ 标星，点题目左侧的 ＋ 把它排进「我的刷题清单」，序号就是你的刷题顺序。'
+      : '刷题清单已满，先移出一些题目再加新的。'),
     h(ErrorNotice, null, command.error),
     !visibleGroups.length
-      ? h(Empty, { title: '没有匹配的题目', detail: '换个关键字，或者用「自定义题目」点名一道热题 100 之外的题。' })
+      ? (view !== 'plan'
+        ? h(Empty, { title: '没有匹配的题目', detail: '换个关键字，或者用「自定义题目」点名一道热题 100 之外的题。' })
+        : plan.count === 0
+          ? h(Empty, { title: '刷题清单还是空的', detail: '在题库里点题目左侧的 ＋ 把题排进来，序号就是你的刷题顺序。' })
+          : h(Empty, { title: '清单里的题都被筛选掉了', detail: '清空搜索、难度、专题条件，或者关掉「★ 只看星标」再看。' }))
       : h('div', { className: 'di-lc-groups' }, visibleGroups.map((group) => h(CatalogGroup, {
         key: group.category,
         group,
@@ -279,6 +355,7 @@ export function LeetcodeCatalog({ sessionId }) {
         disabled: hostOutdated,
         onToggle: toggle,
         onStart: start,
+        onMark: mark,
       }))))
 }
 

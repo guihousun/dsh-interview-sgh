@@ -69,6 +69,25 @@ body[data-ds-dark-theme]{--di-py-bg:#1e1e1e;--di-py-text:#d4d4d4;--di-py-gutter:
 /* 专题训练和可多选的难度标签 */
 .di-difficulty-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.di-difficulty-tag{--di-difficulty-color:var(--di-muted);appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:6px 12px;border:1px solid var(--di-line-3);border-radius:8px;background:var(--di-surface);color:var(--di-difficulty-color);font:var(--di-weight-text) 12px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer}.di-difficulty-tag.is-easy{--di-difficulty-color:var(--di-success-ink)}.di-difficulty-tag.is-medium{--di-difficulty-color:var(--di-warn-ink)}.di-difficulty-tag.is-hard{--di-difficulty-color:var(--di-danger-ink)}.di-difficulty-tag.is-selected{border-color:var(--di-difficulty-color);background:var(--di-accent-tint);box-shadow:inset 0 0 0 1px var(--di-difficulty-color)}.di-difficulty-tag:disabled{opacity:.5;cursor:not-allowed}.di-difficulty-tag:focus-visible{outline:3px solid var(--di-focus);outline-offset:2px}.di-difficulty-count{font-size:10px;opacity:.8}.di-training-controls{display:grid;gap:12px;margin:18px 0;padding:16px;border:1px solid var(--di-line-3);border-radius:10px;background:var(--di-surface-2)}.di-training-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--di-ink-2);font-size:13px}.di-training-heading .di-select{min-width:180px}.di-training-actions,.di-training-catalog-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.di-training-catalog-actions{padding:14px 0}.di-training-catalog-actions>.di-meta{flex:1 1 180px}.di-problem-tags{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}.di-lc-picker>.di-difficulty-tags{margin-bottom:12px}
 @media(max-width:760px){.di-training-heading{align-items:stretch;flex-direction:column}.di-training-actions .di-button{flex:1 1 160px}.di-training-controls{padding:12px}}
+/* 刷题清单序号与星标：两种独立的用户标注，只改本地题库标记，不动题目与练习 */
+.di-lc-row.is-selectable{grid-template-columns:24px 20px 26px minmax(0,1fr) 52px 88px}
+.di-lc-marks{gap:8px;padding-bottom:10px}
+.di-lc-chip{appearance:none;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--di-line-3);border-radius:999px;background:var(--di-surface);color:var(--di-ink-3);font:var(--di-weight-text) 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.di-lc-chip:hover{border-color:var(--di-line-4);color:var(--di-ink)}
+.di-lc-chip.is-on{border-color:var(--di-accent-line);background:var(--di-accent-soft);color:var(--di-accent-ink)}
+.di-lc-chip:focus-visible{outline:3px solid var(--di-focus);outline-offset:2px}
+.di-lc-chip-count{font-size:10px;font-variant-numeric:tabular-nums;opacity:.72}
+.di-lc-star{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--di-faint);font-size:13px;line-height:1;cursor:pointer}
+.di-lc-star:hover:not(:disabled){color:var(--di-warn-mid);background:var(--di-warn-soft)}
+.di-lc-star.is-starred{color:var(--di-warn-mid)}
+.di-lc-star:focus-visible{outline:3px solid var(--di-focus);outline-offset:1px}
+.di-lc-star:disabled{cursor:not-allowed;opacity:.5}
+.di-lc-seq{appearance:none;min-width:24px;height:20px;padding:0 4px;border:1px dashed var(--di-line-5);border-radius:6px;background:transparent;color:var(--di-faint);font:var(--di-weight-text) 10px/18px "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.di-lc-seq:hover:not(:disabled){border-color:var(--di-accent);background:var(--di-accent-soft);color:var(--di-accent)}
+.di-lc-seq.is-planned{border-style:solid;border-color:var(--di-accent-line);background:var(--di-accent-soft);color:var(--di-accent-ink)}
+.di-lc-seq:focus-visible{outline:3px solid var(--di-focus);outline-offset:1px}
+.di-lc-seq:disabled{cursor:not-allowed;opacity:.5}
+@media(max-width:520px){.di-lc-row.is-selectable{grid-template-columns:20px 18px 24px minmax(0,1fr) 44px 64px;gap:6px}}
 `
 
 export function installStyles() {

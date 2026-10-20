@@ -170,9 +170,13 @@ test('SQLite 保存并更新力扣热题完成状态', async () => {
   const context = fixture()
   try {
     await context.repository.saveLeetcodeProgress({ slug: 'two-sum', completed: true, completedAt: 10, updatedAt: 10 })
-    assert.deepEqual(await context.repository.listLeetcodeProgress(), [{ slug: 'two-sum', completed: true, completedAt: 10, updatedAt: 10 }])
+    assert.deepEqual(await context.repository.listLeetcodeProgress(), [
+      { slug: 'two-sum', completed: true, completedAt: 10, updatedAt: 10, sequence: null, starred: false },
+    ])
     await context.repository.saveLeetcodeProgress({ slug: 'two-sum', completed: false, completedAt: null, updatedAt: 11 })
-    assert.deepEqual(await context.repository.listLeetcodeProgress(), [{ slug: 'two-sum', completed: false, completedAt: null, updatedAt: 11 }])
+    assert.deepEqual(await context.repository.listLeetcodeProgress(), [
+      { slug: 'two-sum', completed: false, completedAt: null, updatedAt: 11, sequence: null, starred: false },
+    ])
   } finally { context.cleanup() }
 })
 
@@ -318,4 +322,47 @@ test('SQLite 题解库保存官方题面、笔记与专题前置知识', async (
     assert.equal((await context.repository.findReference('two-sum')).title, '两数之和（更新）')
     assert.equal((await context.repository.referenceStats()).total, 2)
   } finally { context.cleanup() }
+})
+
+test('刷题清单序号与星标落在 leetcode_progress，旧库自动补列且不动已有完成标记', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'dsh-interview-sqlite-'))
+  const file = join(directory, 'interview.sqlite')
+  try {
+    // 旧库：leetcode_progress 只有完成状态两列，已经存了用户的打勾。
+    const legacy = new DatabaseSync(file)
+    legacy.exec(`CREATE TABLE leetcode_progress (
+      slug TEXT PRIMARY KEY, completed INTEGER NOT NULL CHECK (completed IN (0, 1)),
+      completed_at INTEGER, updated_at INTEGER NOT NULL)`)
+    legacy.prepare('INSERT INTO leetcode_progress (slug, completed, completed_at, updated_at) VALUES (?, 1, ?, ?)')
+      .run('two-sum', 500, 600)
+    legacy.close()
+
+    const repository = new SqliteInterviewRepository(file)
+    try {
+      const [before] = await repository.listLeetcodeProgress()
+      assert.deepEqual(before, {
+        slug: 'two-sum', completed: true, completedAt: 500, updatedAt: 600, sequence: null, starred: false,
+      })
+
+      await repository.saveLeetcodeMark({ slug: 'two-sum', sequence: 3, starred: true, updatedAt: 700 })
+      const [marked] = await repository.listLeetcodeProgress()
+      assert.deepEqual(marked, {
+        slug: 'two-sum', completed: true, completedAt: 500, updatedAt: 700, sequence: 3, starred: true,
+      })
+
+      // 自动打勾（AI 点评路径）只写完成状态，不覆盖清单序号与星标。
+      await repository.saveLeetcodeProgress({ slug: 'two-sum', automatic: true, completed: true, completedAt: 800, updatedAt: 800, answeredAt: 700 })
+      const [afterAutomatic] = await repository.listLeetcodeProgress()
+      assert.equal(afterAutomatic.sequence, 3)
+      assert.equal(afterAutomatic.starred, true)
+      assert.equal(afterAutomatic.completed, true)
+
+      // 全新题目只有标记、没有完成记录时，完成位保持 0。
+      await repository.saveLeetcodeMark({ slug: 'move-zeroes', sequence: 1, starred: false, updatedAt: 900 })
+      const added = (await repository.listLeetcodeProgress()).find((item) => item.slug === 'move-zeroes')
+      assert.deepEqual(added, {
+        slug: 'move-zeroes', completed: false, completedAt: null, updatedAt: 900, sequence: 1, starred: false,
+      })
+    } finally { repository.close() }
+  } finally { rmSync(directory, { recursive: true, force: true }) }
 })

@@ -75,7 +75,10 @@ export class InMemoryInterviewRepository {
     for (const entry of learningCache) this.learningCache.set(entry.key, clone({ ...entry, requestId: null, status: 'ready', error: '' }))
     for (const { automatic, answeredAt, ...progress } of leetcodeProgress) {
       const current = this.leetcodeProgress.get(progress.slug)
-      if (!automatic || !current || (!current.completed && current.updatedAt < progress.updatedAt && current.updatedAt < (answeredAt ?? progress.updatedAt))) this.leetcodeProgress.set(progress.slug, clone(progress))
+      if (!automatic || !current || (!current.completed && current.updatedAt < progress.updatedAt && current.updatedAt < (answeredAt ?? progress.updatedAt))) {
+        // 与 SQLite 的 upsert 一致：只覆盖传入的列，清单序号与星标保持不动。
+        this.leetcodeProgress.set(progress.slug, clone({ ...current, ...progress }))
+      }
     }
   }
 
@@ -88,7 +91,22 @@ export class InMemoryInterviewRepository {
 
   async listLeetcodeProgress() { return [...this.leetcodeProgress.values()].map(clone) }
 
-  async saveLeetcodeProgress(progress) { this.leetcodeProgress.set(progress.slug, clone(progress)) }
+  async saveLeetcodeProgress(progress) {
+    const current = this.leetcodeProgress.get(progress.slug)
+    this.leetcodeProgress.set(progress.slug, clone({ ...current, ...progress }))
+  }
+
+  async saveLeetcodeMark(mark) {
+    const current = this.leetcodeProgress.get(mark.slug)
+    this.leetcodeProgress.set(mark.slug, clone({
+      slug: mark.slug,
+      completed: current?.completed === true,
+      completedAt: current?.completedAt ?? null,
+      updatedAt: mark.updatedAt,
+      sequence: mark.sequence ?? null,
+      starred: mark.starred === true,
+    }))
+  }
 
   async getLearningCache(key) { return clone(this.learningCache.get(key) || null) }
   async findLearningRequest(questionId, kind) {

@@ -240,6 +240,19 @@ Client 不从工具参数或 Assistant Text 重建内容，而是用 `artifact` 
 
 题目卡和点评卡都是一次性流程载体。用户点击“看答案”“下一题”“重新作答”或“结束练习”中的任一操作时，Client 立即消费并锁定整张卡片，而不是分别管理按钮状态。命令会携带 `presentationId`、练习 ID、题目 ID 和展示时的 `sessionRevision`；应用层只接受与当前会话绑定完全一致的展示版本，并在接受后推进修订号。这样旧卡片自然成为只读历史，新步骤必须通过新的展示工具生成新卡片。
 
+## 题库标注：刷题清单与星标
+
+用户在「题库」里给题目加的两类标注，都落在 `leetcode_progress` 表的 `sequence` 与 `starred` 两列（旧库由 `#addMissingColumns()` 就地补列，已有完成标记与时间不变）：
+
+- `sequence` 是用户**自己排的刷题顺序**，与官方题号无关。加入清单时由 `nextSequence()` 取最小空位（不是 max+1），删掉中间一题再加新题会补上那个空位，清单始终是连续的 1、2、3…；`planSummary()` 回报 `count` / `starredCount` / `nextSequence`，客户端不自己算，避免两份编号打架。
+- `starred` 是独立重点标记。
+
+三条不变量：
+
+1. **三类状态各有写入路径，互不覆盖。** 完成位由 `saveLeetcodeProgress`（手动、AI 点评后自动、历史补齐）写，标注由 `saveLeetcodeMark` 写；两条 SQL 的 upsert 都只更新自己那几列，所以标星不会撤销勾选，自动打勾也不会清掉星标与序号。
+2. **标注意义在领域层。** `src/domain/leetcode-plan.js` 是唯一的编号/排序/汇总实现；应用层只做权限（必须是热题 100）与合法性（1–999 整数）校验，客户端只发命令、不推导编号。
+3. **不进 AI 选题规则。** 清单不影响 `draw` / `draw_next` 的顺序语义（那仍由 `selection_mode` 决定），但 `interview_leetcode plan` / `set_mark` 让模型能读清单、按用户明确要求改动，从而「按你排的顺序」推进。
+
 ## UI 命令与一次性 AI 请求
 
 HTTP command 不是对 AI 暴露的业务协议，只是工作台内部交互适配。可纯本地完成的命令直接调用应用层；需要 AI 生成内容时投递一次性 followup：

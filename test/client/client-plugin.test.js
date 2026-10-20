@@ -203,6 +203,27 @@ test('升级前建的力扣练习会先要求补选引导强度', () => {
   assert.match(leetcode, /activePractice \? activePractice\.config : \{\}/)
 })
 
+test('题库每道题能标星、能排进刷题清单，并按序号切换视图', () => {
+  const leetcode = readFileSync(new URL('../../src/client/features/leetcode.js', import.meta.url), 'utf8')
+  const styles = readFileSync(new URL('../../src/client/shared/styles.js', import.meta.url), 'utf8')
+  // 星标与序号是两个独立按钮：一个回答「还要再看」，一个回答「第几个刷」。
+  assert.match(leetcode, /function StarButton/)
+  assert.match(leetcode, /function PlanButton/)
+  assert.match(leetcode, /'aria-pressed': problem\.starred/)
+  assert.match(leetcode, /planned \? \{ sequence: null \} : \{ append: true \}/)
+  assert.match(leetcode, /command\.run\('leetcode\.set-mark'/)
+  // 清单视图按用户序号排列，空清单给出可执行的下一步。
+  assert.match(leetcode, /planProblems\(filtered\)/)
+  assert.match(leetcode, /view === 'plan'/)
+  assert.match(leetcode, /我的刷题清单/)
+  assert.match(leetcode, /刷题清单还是空的/)
+  // 后端旧版本时禁用，不把标记写到不存在的命令上。
+  assert.match(leetcode, /!catalog\.plan/)
+  assert.match(styles, /\.di-lc-star\{/)
+  assert.match(styles, /\.di-lc-seq\.is-planned\{/)
+  assert.match(styles, /\.di-lc-row\.is-selectable\{grid-template-columns:24px 20px 26px/)
+})
+
 test('界面只对主标题使用粗体且不渲染装饰性副标题', () => {
   const featureFiles = [
     '../../src/client/features/leetcode.js',

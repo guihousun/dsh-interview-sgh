@@ -67,7 +67,7 @@ export const UI_COMMANDS = Object.freeze([
   'practice.update', 'question.open', 'question.focus', 'question.update', 'question.delete', 'question.next',
   'question.retry', 'question.reveal', 'question.hint', 'question.materials',
   'question.code-open', 'question.code-submit', 'question.code-review', 'question.code-review.retry', 'question.learning-hint', 'question.guidance-generate', 'question.solution-generate',
-  'leetcode.select', 'leetcode.set-completion', 'library.delete', 'library.export',
+  'leetcode.select', 'leetcode.set-completion', 'leetcode.set-mark', 'library.delete', 'library.export',
   'leetcode.train', 'leetcode.practice-next',
 ])
 
@@ -303,6 +303,13 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
     }
     case 'leetcode.set-completion':
       return application.setLeetcodeProblemCompletion(payload.slug, payload.completed)
+    case 'leetcode.set-mark': {
+      // 用户自己的清单序号/星标，只写本地题库标记；不结束练习，也不请求模型。
+      const mark = { append: payload.append === true }
+      if (typeof payload.starred === 'boolean') mark.starred = payload.starred
+      if (Object.hasOwn(payload, 'sequence')) mark.sequence = payload.sequence
+      return application.setLeetcodeMark(payload.slug, mark)
+    }
     case 'library.delete': {
       const result = await application.deletePractice(payload.practiceId, sessionId)
       refreshAgentTools(eventBridge, sessionId)
