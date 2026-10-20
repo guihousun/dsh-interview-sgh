@@ -99,11 +99,12 @@ export class InMemoryInterviewRepository {
   async saveLeetcodeMark(mark) {
     const current = this.leetcodeProgress.get(mark.slug)
     this.leetcodeProgress.set(mark.slug, clone({
+      ...current,
       slug: mark.slug,
       completed: current?.completed === true,
       completedAt: current?.completedAt ?? null,
       updatedAt: mark.updatedAt,
-      sequence: mark.sequence ?? null,
+      pass: mark.pass ?? null,
       starred: mark.starred === true,
     }))
   }

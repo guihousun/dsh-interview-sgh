@@ -304,10 +304,10 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
     case 'leetcode.set-completion':
       return application.setLeetcodeProblemCompletion(payload.slug, payload.completed)
     case 'leetcode.set-mark': {
-      // 用户自己的清单序号/星标，只写本地题库标记；不结束练习，也不请求模型。
-      const mark = { append: payload.append === true }
+      // 用户自己的「第几遍」与星标，只写本地题库标记；不结束练习，也不请求模型。
+      const mark = { advance: payload.advance === true }
       if (typeof payload.starred === 'boolean') mark.starred = payload.starred
-      if (Object.hasOwn(payload, 'sequence')) mark.sequence = payload.sequence
+      if (Object.hasOwn(payload, 'pass')) mark.pass = payload.pass
       return application.setLeetcodeMark(payload.slug, mark)
     }
     case 'library.delete': {

@@ -51,7 +51,7 @@ test('力扣题库工具支持搜索、指定题目与按条件抽题', async ()
   assert.ok(catalog.resource.data.categories.includes('动态规划'))
   assert.deepEqual(
     context.tools.interview_leetcode.parameters.properties.operation.enum,
-    ['catalog', 'search', 'draw', 'draw_next', 'set_completion', 'plan', 'set_mark'],
+    ['catalog', 'search', 'draw', 'draw_next', 'set_completion', 'passes', 'set_mark'],
   )
 })
 
@@ -167,26 +167,25 @@ test('题解库工具支持取证、检索与专题前置知识', async () => {
   assert.equal(saved.resource.data.materials.source.file, 'Hot100_哈希题解.md')
 })
 
-test('刷题清单按用户顺序返回，标星与移出清单都走 set_mark', async () => {
+test('遍数按第几遍统计，星标独立保存', async () => {
   const context = fixture()
   await leetcodePractice(context)
-  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', in_plan: true }, context.exec)
-  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'move-zeroes', sequence: 2 }, context.exec)
-  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: '3sum', starred: true }, context.exec)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', pass: 1 }, context.exec)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'move-zeroes', pass: 1 }, context.exec)
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: '3sum', pass: 2, starred: true }, context.exec)
 
-  const plan = await context.tools.interview_leetcode.execute({ operation: 'plan' }, context.exec)
-  assert.equal(plan.resource.kind, 'leetcode-plan')
-  assert.deepEqual(plan.resource.data.entries.map((item) => [item.slug, item.sequence]), [['two-sum', 1], ['move-zeroes', 2]])
-  assert.deepEqual(plan.resource.data.stars.map((item) => item.slug), ['3sum'])
-  assert.equal(plan.resource.data.count, 2)
-  assert.equal(plan.resource.data.nextSequence, 3)
+  const passes = await context.tools.interview_leetcode.execute({ operation: 'passes' }, context.exec)
+  assert.equal(passes.resource.kind, 'leetcode-passes')
+  assert.equal(passes.resource.data.total, 3)
+  assert.deepEqual(passes.resource.data.counts.map((item) => [item.pass, item.count]), [[1, 2], [2, 1]])
+  assert.deepEqual(passes.resource.data.counts[0].problems.map((item) => item.slug), ['two-sum', 'move-zeroes'])
+  assert.deepEqual(passes.resource.data.stars.map((item) => [item.slug, item.pass]), [['3sum', 2]])
 
-  // 只给 starred 时不碰序号；移出清单也不清掉星标。
-  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', in_plan: false }, context.exec)
-  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: 'two-sum', starred: true }, context.exec)
-  const after = await context.tools.interview_leetcode.execute({ operation: 'plan' }, context.exec)
-  assert.deepEqual(after.resource.data.entries.map((item) => item.slug), ['move-zeroes'])
-  assert.deepEqual([...after.resource.data.stars.map((item) => item.slug)].sort(), ['3sum', 'two-sum'])
+  // 只改星标时不碰遍数；清空遍数也不清掉星标。
+  await context.tools.interview_leetcode.execute({ operation: 'set_mark', slug: '3sum', pass: null }, context.exec)
+  const after = await context.tools.interview_leetcode.execute({ operation: 'passes' }, context.exec)
+  assert.deepEqual(after.resource.data.counts.map((item) => [item.pass, item.count]), [[1, 2]])
+  assert.deepEqual(after.resource.data.stars.map((item) => item.slug), ['3sum'])
 })
 
 test('只有刷力扣模式披露力扣题库与材料工具', () => {

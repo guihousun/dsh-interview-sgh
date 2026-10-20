@@ -13,7 +13,7 @@ import { QuestionLearningPanel } from './question-learning.js'
 import { QuestionSolutionPanel } from './question-solution.js'
 import { DifficultyBadge, DifficultyTags } from '../shared/difficulty-tags.js'
 import { leetcodeCategoryMatches, leetcodeDifficultyTagsLabel } from '../../domain/leetcode-problems.js'
-import { planProblems } from '../../domain/leetcode-plan.js'
+import { LEETCODE_PASS_LIMIT, passCounts, problemsInPass } from '../../domain/leetcode-passes.js'
 
 function catalogProblems(catalog) {
   return catalog?.groups?.flatMap((group) => group.problems) || []
@@ -75,17 +75,21 @@ function StarButton({ problem, pending, disabled, onMark }) {
   }, problem.starred ? '★' : '☆')
 }
 
-function PlanButton({ problem, pending, disabled, onMark }) {
-  const planned = Number.isInteger(problem.sequence)
+function PassButton({ problem, pending, disabled, onMark }) {
+  const pass = Number.isInteger(problem.pass) ? problem.pass : null
+  const label = pass ? String(pass) : '＋'
+  const hint = pass
+    ? (pass >= LEETCODE_PASS_LIMIT ? `第 ${pass} 遍（最后一档），点击清空` : `第 ${pass} 遍，点击记为第 ${pass + 1} 遍`)
+    : '记为第 1 遍'
   return h('button', {
     type: 'button',
-    className: `di-lc-seq${planned ? ' is-planned' : ''}`,
-    disabled: pending || (disabled && !planned),
-    'aria-pressed': planned,
-    title: planned ? `我的第 ${problem.sequence} 题，点击移出清单` : '加入我的刷题清单',
-    'aria-label': planned ? `把 ${problem.title} 移出刷题清单` : `把 ${problem.title} 排进刷题清单`,
-    onClick: () => onMark(problem, planned ? { sequence: null } : { append: true }),
-  }, planned ? String(problem.sequence) : '＋')
+    className: `di-lc-pass${pass ? ' is-passed' : ''}`,
+    disabled: pending || disabled,
+    'aria-pressed': Boolean(pass),
+    title: hint,
+    'aria-label': `${problem.title}：${hint}`,
+    onClick: () => onMark(problem, pass ? { advance: true } : { pass: 1 }),
+  }, label)
 }
 
 function CustomProblemForm({ disabled, busy, onStart }) {
@@ -114,7 +118,7 @@ function CatalogRow({ problem, pendingSlug, disabled = false, onToggle, onStart,
   return h('div', { className: `di-lc-row is-selectable${problem.completed ? ' is-complete' : ''}` },
     h(CompletionButton, { problem, pending: pendingSlug === problem.slug, onToggle }),
     h(StarButton, { problem, pending: pendingSlug === problem.slug, disabled, onMark }),
-    h(PlanButton, { problem, pending: pendingSlug === problem.slug, disabled, onMark }),
+    h(PassButton, { problem, pending: pendingSlug === problem.slug, disabled, onMark }),
     h('a', { className: 'di-lc-problem-link', href: problem.url, target: '_blank', rel: 'noreferrer' },
       h('span', { className: 'di-lc-problem-id' }, problem.id),
       h('span', null, problem.title),
@@ -177,10 +181,10 @@ export function LeetcodeCatalog({ sessionId }) {
   const session = sessionQuery.data?.resource?.data
   const activePractice = session?.selected && session.practice?.mode === 'leetcode' ? session.practice : null
   const activeLeetcode = Boolean(activePractice && activePractice.status === 'active')
-  // difficulties/categories 是 0.6.0 后端才有的字段，plan 是 0.8.0 才有的：缺失说明 dsh web 仍是旧进程，新命令会被拒绝。
-  const hostOutdated = !Array.isArray(catalog.difficulties) || catalog.difficulties.length === 0 || !catalog.difficultyTags || !catalog.plan
-  // 清单与星标是用户自己的标注：plan 由服务端算好（下一个空位、总数），客户端只负责显示与发命令。
-  const plan = catalog.plan || { count: 0, starredCount: 0, nextSequence: 1 }
+  // difficulties/categories 是 0.6.0 后端才有的字段，passes 是 0.8.0 才有的：缺失说明 dsh web 仍是旧进程，新命令会被拒绝。
+  const hostOutdated = !Array.isArray(catalog.difficulties) || catalog.difficulties.length === 0 || !catalog.difficultyTags || !catalog.passes
+  // 遍数与星标是用户自己的标注：按遍数的统计由服务端算好，客户端只负责显示与发命令。
+  const passes = catalog.passes || { total: 0, starredCount: 0, counts: [] }
   // 0.6.0 之前建的练习只存了 language：换题会用旧配置创建新练习，必须先让用户补选引导强度。
   const needsConfig = !activeLeetcode || !activePractice.config?.guidance
 
@@ -266,15 +270,17 @@ export function LeetcodeCatalog({ sessionId }) {
   const counts = Object.fromEntries(['easy', 'medium', 'hard'].map((id) => [id, problems.filter((problem) => leetcodeCategoryMatches(problem, category) && problem.difficulty === id).length]))
   const matches = filterProblems(problems, { keyword, difficulties, category })
   const filtered = starOnly ? matches.filter((problem) => problem.starred) : matches
-  const planned = planProblems(filtered)
-  const visibleGroups = view === 'plan'
-    ? (planned.length ? [{ category: '我的刷题顺序', problems: planned }] : [])
+  // 按遍数看时，每个「第 N 遍」是一条分组；分组头自带这一遍的题目数，就是按遍数统计。
+  const filteredPasses = passCounts(filtered)
+  const visibleGroups = view === 'passes'
+    ? filteredPasses.map(({ pass }) => ({ category: `第 ${pass} 遍`, problems: problemsInPass(filtered, pass) }))
     : catalog.groups
       .map((group) => ({ ...group, problems: group.problems.filter((problem) => filtered.includes(problem)) }))
       .filter((group) => group.problems.length > 0)
   const progress = catalog.total ? Math.round((catalog.completedCount / catalog.total) * 100) : 0
   const filtering = Boolean(keyword.trim() || difficulties.length || category || starOnly)
-  const planActionable = !hostOutdated && plan.nextSequence !== null
+  const passActionable = !hostOutdated
+  const passStats = passes.counts.map(({ pass, count }) => `第 ${pass} 遍 ${count}`).join(' · ')
 
   return h('section', { className: 'di-lc-catalog', 'aria-label': '力扣题库' },
     h('header', { className: 'di-lc-catalog-head' },
@@ -304,28 +310,29 @@ export function LeetcodeCatalog({ sessionId }) {
         'aria-label': '按题型筛选',
       }),
       h(Button, { onClick: () => setCustomOpen((value) => !value), disabled: hostOutdated }, customOpen ? '收起自定义' : '自定义题目')),
-    // 清单与星标是两种不同的标注：清单回答「按什么顺序刷」，星标回答「哪些题还要再看」，所以分成两个独立开关。
+    // 遍数与星标是两种不同的标注：遍数回答「这题刷到第几遍」，星标回答「哪些题还要再看」，所以分成两个独立开关。
     h('div', { className: 'di-lc-toolbar di-lc-marks' },
       h('button', {
         type: 'button',
-        className: `di-lc-chip${view === 'plan' ? ' is-on' : ''}`,
-        'aria-pressed': view === 'plan',
-        title: view === 'plan' ? '回到官方题单分组' : '按我排的序号看刷题清单',
-        onClick: () => setView((value) => (value === 'plan' ? 'official' : 'plan')),
-      }, '我的刷题清单', h('span', { className: 'di-lc-chip-count' }, plan.count)),
+        className: `di-lc-chip${view === 'passes' ? ' is-on' : ''}`,
+        'aria-pressed': view === 'passes',
+        title: view === 'passes' ? '回到官方题单分组' : '按第几遍分组成，每遍一组',
+        onClick: () => setView((value) => (value === 'passes' ? 'official' : 'passes')),
+      }, '按遍数看', h('span', { className: 'di-lc-chip-count' }, passes.total)),
       h('button', {
         type: 'button',
         className: `di-lc-chip${starOnly ? ' is-on' : ''}`,
         'aria-pressed': starOnly,
         title: starOnly ? '显示全部题目' : '只显示标星的题目',
         onClick: () => setStarOnly((value) => !value),
-      }, '★ 只看星标', h('span', { className: 'di-lc-chip-count' }, plan.starredCount)),
-      view === 'plan'
-        ? h('span', { className: 'di-meta' }, '按你标注的顺序排列，序号始终保持连续')
-        : null),
+      }, '★ 只看星标', h('span', { className: 'di-lc-chip-count' }, passes.starredCount))),
+    h('div', { className: 'di-meta di-lc-pass-stats' }, passes.total
+      ? `已标注 ${passes.total} 题：${passStats}`
+      : '还没有标注遍数：点题目左侧的 ＋ 记为第 1 遍。'),
     hostOutdated
       ? h('div', { className: 'di-notice' }, '检测到插件后端仍是旧版本：搜索选题、提示阶梯和材料卡需要重启 dsh web 后生效。')
-      : null,    customOpen
+      : null,
+    customOpen
       ? h(CustomProblemForm, { disabled: command.busy === 'leetcode.select', busy: false, onStart: start })
       : null,
     h(DifficultyTags, { value: difficulties, onChange: setDifficulties, counts, label: '按难度筛选', disabled: hostOutdated || Boolean(command.busy) }),
@@ -335,19 +342,19 @@ export function LeetcodeCatalog({ sessionId }) {
       h(Button, { disabled: hostOutdated || !sessionId || !eligible.length || Boolean(command.busy), onClick: () => start({ trainingPool: true }, 'random') }, '随机训练')),
     h('div', { className: 'di-lc-toolbar-note' },
       h('span', { className: 'di-meta' }, filtering
-        ? `筛选出 ${filtered.length} 道题${view === 'plan' ? `，其中清单 ${planned.length} 道` : ''}`
+        ? `筛选出 ${filtered.length} 道题${view === 'passes' ? `，已标注 ${filteredPasses.reduce((sum, item) => sum + item.count, 0)} 道` : ''}`
         : '点「做这题」直接开始；已有进行中的力扣练习时会自动结束它并切到新题。')),
     h('div', { className: 'di-meta di-lc-toolbar-note' }, '提交代码、收到 AI 点评，或结束已有作答的练习后自动打勾；勾选表示练习过，可手动调整。'),
-    h('div', { className: 'di-meta di-lc-toolbar-note' }, planActionable
-      ? '点 ☆ 标星，点题目左侧的 ＋ 把它排进「我的刷题清单」，序号就是你的刷题顺序。'
-      : '刷题清单已满，先移出一些题目再加新的。'),
+    h('div', { className: 'di-meta di-lc-toolbar-note' }, passActionable
+      ? `点 ☆ 标星；点题目左侧的 ＋ 记为第 1 遍，再点数字进到第 2 遍、第 3 遍……到第 ${LEETCODE_PASS_LIMIT} 遍再点就清空。`
+      : '遍数与星标需要重启 dsh web 后才能保存。'),
     h(ErrorNotice, null, command.error),
     !visibleGroups.length
-      ? (view !== 'plan'
+      ? (view !== 'passes'
         ? h(Empty, { title: '没有匹配的题目', detail: '换个关键字，或者用「自定义题目」点名一道热题 100 之外的题。' })
-        : plan.count === 0
-          ? h(Empty, { title: '刷题清单还是空的', detail: '在题库里点题目左侧的 ＋ 把题排进来，序号就是你的刷题顺序。' })
-          : h(Empty, { title: '清单里的题都被筛选掉了', detail: '清空搜索、难度、专题条件，或者关掉「★ 只看星标」再看。' }))
+        : passes.total === 0
+          ? h(Empty, { title: '还没有标注遍数', detail: '点题目左侧的 ＋ 记为第 1 遍，之后每点一次数字就进到下一遍。' })
+          : h(Empty, { title: '这些遍数里没有匹配的题目', detail: '清空搜索、难度、专题条件，或者关掉「★ 只看星标」再看。' }))
       : h('div', { className: 'di-lc-groups' }, visibleGroups.map((group) => h(CatalogGroup, {
         key: group.category,
         group,

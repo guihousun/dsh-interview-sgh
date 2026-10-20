@@ -76,7 +76,7 @@ export class SqliteInterviewRepository {
         completed INTEGER NOT NULL CHECK (completed IN (0, 1)),
         completed_at INTEGER,
         updated_at INTEGER NOT NULL,
-        sequence INTEGER,
+        pass INTEGER,
         starred INTEGER NOT NULL DEFAULT 0
       );
 
@@ -151,10 +151,15 @@ export class SqliteInterviewRepository {
     const referenceColumns = new Set(this.database.prepare('PRAGMA table_info(leetcode_reference)').all().map((column) => column.name))
     if (referenceColumns.size && !referenceColumns.has('official_source')) this.database.exec('ALTER TABLE leetcode_reference ADD COLUMN official_source TEXT')
     if (referenceColumns.size && !referenceColumns.has('fetched_at')) this.database.exec('ALTER TABLE leetcode_reference ADD COLUMN fetched_at INTEGER')
-    // 刷题清单序号与星标也是后加的：旧库补列即可，已有的完成标记与时间保持不变。
+    // 遍数与星标也是后加的：旧库补列即可，已有的完成标记与时间保持不变。
+    // 「刷题顺序序号」是同一功能的上一版设计（第几遍的前一版），0.8.0 未发布过，直接把它换成 pass 列。
     const progressColumns = new Set(this.database.prepare('PRAGMA table_info(leetcode_progress)').all().map((column) => column.name))
-    if (progressColumns.size && !progressColumns.has('sequence')) this.database.exec('ALTER TABLE leetcode_progress ADD COLUMN sequence INTEGER')
+    if (progressColumns.size && !progressColumns.has('pass')) this.database.exec('ALTER TABLE leetcode_progress ADD COLUMN pass INTEGER')
     if (progressColumns.size && !progressColumns.has('starred')) this.database.exec('ALTER TABLE leetcode_progress ADD COLUMN starred INTEGER NOT NULL DEFAULT 0')
+    if (progressColumns.has('sequence')) {
+      // 旧列只可能来自未发布的中间版本，值全是 NULL；SQLite 不支持时留着也无害（代码不再读写它）。
+      try { this.database.exec('ALTER TABLE leetcode_progress DROP COLUMN sequence') } catch { /* 旧 SQLite 忽略 */ }
+    }
   }
 
   #readQuestion(row) {
@@ -424,7 +429,7 @@ export class SqliteInterviewRepository {
       completed: Boolean(row.completed),
       completedAt: row.completed_at,
       updatedAt: row.updated_at,
-      sequence: Number.isInteger(row.sequence) ? row.sequence : null,
+      pass: Number.isInteger(row.pass) ? row.pass : null,
       starred: Boolean(row.starred),
     }))
   }
@@ -433,17 +438,17 @@ export class SqliteInterviewRepository {
     this.#writeLeetcodeProgress(progress)
   }
 
-  // 星标与清单序号只改这两列：完成状态有自己的写入路径（手动、AI 点评后自动、历史补齐），
-  // 两边互不覆盖，用户标星不会把已打的勾改掉，反之亦然。
+  // 星标与「第几遍」只改这两列：完成状态有自己的写入路径（手动、AI 点评后自动、历史补齐），
+  // 两边互不覆盖，用户标一遍数不会把已打的勾改掉，反之亦然。
   async saveLeetcodeMark(mark) {
     this.database.prepare(`
-      INSERT INTO leetcode_progress (slug, completed, completed_at, updated_at, sequence, starred)
+      INSERT INTO leetcode_progress (slug, completed, completed_at, updated_at, pass, starred)
       VALUES (?, 0, NULL, ?, ?, ?)
       ON CONFLICT(slug) DO UPDATE SET
-        sequence = excluded.sequence,
+        pass = excluded.pass,
         starred = excluded.starred,
         updated_at = excluded.updated_at
-    `).run(mark.slug, mark.updatedAt, mark.sequence, mark.starred ? 1 : 0)
+    `).run(mark.slug, mark.updatedAt, mark.pass, mark.starred ? 1 : 0)
   }
 
   #writeLeetcodeProgress(progress) {

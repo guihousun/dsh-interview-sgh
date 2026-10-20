@@ -21,7 +21,7 @@ import { assertGuidedLearningMaterials } from '../domain/guided-learning.js'
 import { LeetcodeLearningCache } from './leetcode-learning-cache.js'
 import { LEARNING_REQUEST_TIMEOUT, reusableGuidance } from '../domain/learning-cache.js'
 import { leetcodeCompletionProgress } from '../domain/leetcode-completion.js'
-import { nextSequence, normalizeSequence, planProblems, planSummary, starredProblems } from '../domain/leetcode-plan.js'
+import { nextPass, normalizePass, passSummary, problemsInPass } from '../domain/leetcode-passes.js'
 
 function requiredId(value, name) {
   assertDomain(typeof value === 'string' && value.trim(), `INVALID_${name.toUpperCase()}`, `${name} 不能为空`)
@@ -773,7 +773,7 @@ export class InterviewApplication {
           ...problem,
           completed,
           completedAt: completed ? saved.completedAt : null,
-          sequence: Number.isInteger(saved?.sequence) ? saved.sequence : null,
+          pass: Number.isInteger(saved?.pass) ? saved.pass : null,
           starred: saved?.starred === true,
         }
       }),
@@ -782,8 +782,8 @@ export class InterviewApplication {
       source: LEETCODE_TOP_100_SOURCE,
       total: LEETCODE_TOP_100.length,
       completedCount,
-      // 清单与星标是用户自己的标注，题库只负责回传，不参与选题规则。
-      plan: planSummary(groups.flatMap((group) => group.problems)),
+      // 遍数与星标是用户自己的标注，题库只负责回传，不参与选题规则。
+      passes: passSummary(groups.flatMap((group) => group.problems)),
       categories: [...LEETCODE_CATEGORIES],
       difficultyTags: true,
       difficulties: LEETCODE_DIFFICULTY_IDS.map((id) => ({ id, label: leetcodeDifficultyLabel(id), tag: id,
@@ -792,44 +792,51 @@ export class InterviewApplication {
     })
   }
 
-  // 用户手动排的刷题顺序与星标。append 表示“加到清单末尾”（其实是最小空位），
-  // sequence 显式给 null 表示移出清单；三者都不给就只改星标。
+  // 用户手动标的「这道题刷到第几遍」与星标。advance 表示“进到下一遍”（最后一遍再进就清空），
+  // pass 显式给 null 表示清空；两者都不给就只改星标。
   async setLeetcodeMark(slug, mark = {}) {
     const problem = leetcodeTop100Problem(requiredId(slug, 'slug'))
     assertDomain(Boolean(problem), 'LEETCODE_PROBLEM_NOT_FOUND', `力扣热题 100 中不存在题目：${String(slug)}`)
     const progress = await this.repository.listLeetcodeProgress()
     const current = progress.find((item) => item.slug === problem.slug) || null
-    let sequence = current?.sequence ?? null
-    if (mark.append) {
-      const next = nextSequence(progress)
-      assertDomain(next !== null, 'LEETCODE_SEQUENCE_FULL', '刷题清单已满，请先移出一些题目')
-      assertDomain(sequence === null, 'LEETCODE_SEQUENCE_EXISTS', `${problem.title} 已经在刷题清单里了`)
-      sequence = next
-    } else if (Object.hasOwn(mark, 'sequence')) {
-      sequence = normalizeSequence(mark.sequence)
-    }
+    const pass = mark.advance
+      ? nextPass(current?.pass ?? null)
+      : Object.hasOwn(mark, 'pass')
+        ? normalizePass(mark.pass)
+        : current?.pass ?? null
     const starred = typeof mark.starred === 'boolean' ? mark.starred : current?.starred === true
-    await this.repository.saveLeetcodeMark({ slug: problem.slug, sequence, starred, updatedAt: this.clock.now() })
-    return this.#result('leetcode-mark', { ...problem, sequence, starred }, null, { references: { problemSlug: problem.slug } })
+    await this.repository.saveLeetcodeMark({ slug: problem.slug, pass, starred, updatedAt: this.clock.now() })
+    return this.#result('leetcode-mark', { ...problem, pass, starred }, null, { references: { problemSlug: problem.slug } })
   }
 
-  async getLeetcodePlan() {
+  async getLeetcodePasses() {
     const progress = await this.#leetcodeProgress()
     const problems = LEETCODE_TOP_100.map((problem) => {
       const saved = progress.get(problem.slug)
       return {
-        slug: problem.slug, number: problem.id, title: problem.title, category: problem.category,
-        difficulty: problem.difficulty, completed: saved?.completed === true,
-        sequence: Number.isInteger(saved?.sequence) ? saved.sequence : null,
+        ...problem,
+        completed: saved?.completed === true,
+        pass: Number.isInteger(saved?.pass) ? saved.pass : null,
         starred: saved?.starred === true,
       }
     })
-    const planned = planProblems(problems)
-    return this.#result('leetcode-plan', {
-      ...planSummary(problems),
-      entries: planned,
-      // 星标里没排进清单的题也可能要先做：单列出来，用序号区分状态。
-      stars: starredProblems(problems),
+    const summary = passSummary(problems)
+    return this.#result('leetcode-passes', {
+      total: summary.total,
+      starredCount: summary.starredCount,
+      // 每遍的题目清单，模型据此回答“第二遍还剩哪些题”。
+      counts: summary.counts.map(({ pass, count }) => ({
+        pass,
+        count,
+        problems: problemsInPass(problems, pass).map((problem) => ({
+          slug: problem.slug, number: problem.id, title: problem.title,
+          category: problem.category, difficulty: problem.difficulty,
+          completed: problem.completed, starred: problem.starred,
+        })),
+      })),
+      stars: problems.filter((problem) => problem.starred).map((problem) => ({
+        slug: problem.slug, number: problem.id, title: problem.title, pass: problem.pass, completed: problem.completed,
+      })),
     })
   }
 

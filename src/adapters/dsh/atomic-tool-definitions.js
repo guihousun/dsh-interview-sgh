@@ -291,11 +291,11 @@ function definitionsFor(afterExecute = null) {
   }),
   atomicTool({
     name: 'interview_leetcode',
-    description: `读取力扣热题 100、按题号或题名搜索题库、自由选题（可按题型和难度筛选题单）、抽取当前题、原子结束旧练习并创建下一题、保存用户明确指定的完成状态，或读写的刷题清单（用户自己排的顺序与星标）。${ATOMIC_LEETCODE_POLICY}`,
+    description: `读取力扣热题 100、按题号或题名搜索题库、自由选题（可按题型和难度筛选题单）、抽取当前题、原子结束旧练习并创建下一题、保存用户明确指定的完成状态，或读写「这道题刷到第几遍」与星标。${ATOMIC_LEETCODE_POLICY}`,
     parameters: {
       type: 'object',
       properties: {
-        operation: { type: 'string', enum: ['catalog', 'search', 'draw', 'draw_next', 'set_completion', 'plan', 'set_mark'] },
+        operation: { type: 'string', enum: ['catalog', 'search', 'draw', 'draw_next', 'set_completion', 'passes', 'set_mark'] },
         slug: { type: 'string', minLength: 1, description: '热题 100 中的题目 slug，例如 two-sum' },
         number: { type: 'string', minLength: 1, description: '力扣题号，例如 33；仅在用户明确点名该题时使用' },
         title: { type: 'string', minLength: 1, description: '力扣题名，例如 搜索旋转排序数组；热题 100 之外的题目必须由用户明确说出题名' },
@@ -306,8 +306,7 @@ function definitionsFor(afterExecute = null) {
         selection_mode: { type: 'string', enum: ['ordered', 'random'], description: '出题方式：ordered 按所选专题中的题库顺序，random 随机；到专题末尾时 ordered 从头继续' },
         limit: { type: 'integer', minimum: 1, maximum: 100, description: 'search 最多返回多少道题' },
         completed: { type: 'boolean', description: 'set_completion 专用的完成状态' },
-        sequence: { type: 'integer', minimum: 1, maximum: 999, description: 'set_mark 专用：把这道题排到用户刷题清单的第几位；用户只说“排进清单”时改用 in_plan' },
-        in_plan: { type: 'boolean', description: 'set_mark 专用：true 加到清单末尾，false 移出清单' },
+        pass: { type: 'integer', minimum: 1, maximum: 12, description: 'set_mark 专用：这道题刷到第几遍（1、2、3…）；用户说“标记第一遍/进到第二遍”时用' },
         starred: { type: 'boolean', description: 'set_mark 专用：true 标星，false 取消星标' },
       },
       required: ['operation'],
@@ -317,7 +316,7 @@ function definitionsFor(afterExecute = null) {
     execute(application, args, sessionId) {
       switch (args.operation) {
         case 'catalog': return application.getLeetcodeCatalog()
-        case 'plan': return application.getLeetcodePlan()
+        case 'passes': return application.getLeetcodePasses()
         case 'search': return application.searchLeetcodeProblems({
           keyword: args.keyword, category: args.category, difficulty: args.difficulty, difficulties: args.difficulties, limit: args.limit,
         })
@@ -330,9 +329,7 @@ function definitionsFor(afterExecute = null) {
         case 'set_completion': return application.setLeetcodeProblemCompletion(args.slug, args.completed, sessionId)
         case 'set_mark': {
           const mark = {}
-          if (args.in_plan === true) mark.append = true
-          else if (args.in_plan === false) mark.sequence = null
-          else if (args.sequence !== undefined) mark.sequence = args.sequence
+          if (args.pass !== undefined) mark.pass = args.pass
           if (typeof args.starred === 'boolean') mark.starred = args.starred
           return application.setLeetcodeMark(args.slug, mark)
         }
