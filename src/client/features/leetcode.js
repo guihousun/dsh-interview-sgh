@@ -328,7 +328,9 @@ export function LeetcodeCatalog({ sessionId }) {
       }, '★ 只看星标', h('span', { className: 'di-lc-chip-count' }, passes.starredCount))),
     h('div', { className: 'di-meta di-lc-pass-stats' }, passes.total
       ? `已标注 ${passes.total} 题：${passStats}`
-      : '还没有标注遍数：点题目左侧的 ＋ 记为第 1 遍。'),
+      : passes.starredCount
+        ? `还没有标注遍数；已标星 ${passes.starredCount} 题，点题目左侧的 ＋ 记为第 1 遍。`
+        : '还没有标注遍数：点题目左侧的 ＋ 记为第 1 遍。'),
     hostOutdated
       ? h('div', { className: 'di-notice' }, '检测到插件后端仍是旧版本：搜索选题、提示阶梯和材料卡需要重启 dsh web 后生效。')
       : null,
