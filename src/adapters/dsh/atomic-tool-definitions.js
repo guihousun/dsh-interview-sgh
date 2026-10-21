@@ -1,6 +1,7 @@
 import { LEETCODE_LANGUAGE_IDS } from '../../domain/leetcode-languages.js'
 import { LEETCODE_GUIDANCE_IDS } from '../../domain/leetcode-guidance.js'
 import { LEETCODE_CATEGORIES, LEETCODE_DIFFICULTY_IDS } from '../../domain/leetcode-problems.js'
+import { LEETCODE_STARRED_CATEGORY } from '../../domain/leetcode-starred.js'
 import { DOCUMENT_LIMITS, DOCUMENT_TYPES } from '../../domain/practice-attachments.js'
 import { createAtomicOperationResult } from '../../protocol/atomic-operation-protocol.js'
 import {
@@ -110,7 +111,7 @@ const practiceParameters = {
     topic: { type: 'string', minLength: 1 },
     language: { type: 'string', enum: LEETCODE_LANGUAGE_IDS },
     difficulties: { type: 'array', items: { type: 'string', enum: LEETCODE_DIFFICULTY_IDS }, maxItems: 3, uniqueItems: true, description: '刷力扣训练难度标签，可多选；空列表表示全部难度' },
-    category: { type: 'string', enum: ['', ...LEETCODE_CATEGORIES], description: '刷力扣训练专题，空字符串表示全部专题' },
+    category: { type: 'string', enum: ['', ...LEETCODE_CATEGORIES, LEETCODE_STARRED_CATEGORY], description: '刷力扣训练专题（含用户自己的「星标」），空字符串表示全部专题' },
     resume: { type: 'string', minLength: 1 },
     resume_file: { type: 'object', properties: documentProperties, required: ['name'], additionalProperties: false, description: '用户上传简历的文件信息，简历正文仍保存在 resume' },
     reference_materials: {
@@ -300,7 +301,7 @@ function definitionsFor(afterExecute = null) {
         number: { type: 'string', minLength: 1, description: '力扣题号，例如 33；仅在用户明确点名该题时使用' },
         title: { type: 'string', minLength: 1, description: '力扣题名，例如 搜索旋转排序数组；热题 100 之外的题目必须由用户明确说出题名' },
         keyword: { type: 'string', minLength: 1, description: '搜索关键字，匹配题号、题名、slug 或题型' },
-        category: { type: 'string', enum: ['', ...LEETCODE_CATEGORIES], description: '按专题筛选或抽题；空字符串恢复全部专题' },
+        category: { type: 'string', enum: ['', ...LEETCODE_CATEGORIES, LEETCODE_STARRED_CATEGORY], description: '按专题筛选或抽题；空字符串恢复全部专题。「星标」表示用户自己标过星的题' },
         difficulty: { type: 'string', enum: LEETCODE_DIFFICULTY_IDS, description: '按难度筛选或抽题：easy、medium、hard' },
         difficulties: { type: 'array', items: { type: 'string', enum: LEETCODE_DIFFICULTY_IDS }, maxItems: 3, uniqueItems: true, description: '多选训练难度标签，优先于 difficulty，后续随机题沿用该范围；空列表表示全部难度' },
         selection_mode: { type: 'string', enum: ['ordered', 'random'], description: '出题方式：ordered 按所选专题中的题库顺序，random 随机；到专题末尾时 ordered 从头继续' },

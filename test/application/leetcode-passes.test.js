@@ -51,6 +51,35 @@ test('最后一遍再推进回到未标注，非法遍数与不存在的题目�
   await assert.rejects(f.application.setLeetcodeMark('not-a-problem', { pass: 1 }), /力扣热题 100 中不存在题目/)
 })
 
+test('星标专题：搜索与抽题都只在我标过星的题里进行', async () => {
+  const f = applicationFixture()
+  await leetcodePractice(f)
+  // 没标星时星标专题是空的，抽题给出可读的报错而不是随便挑一道。
+  const emptySearch = (await f.application.searchLeetcodeProblems({ category: '星标' })).resource.data
+  assert.equal(emptySearch.total, 0)
+  await assert.rejects(f.application.drawNextAtomicLeetcode('s1', { filters: { category: '星标' } }), /没有符合条件的力扣题目：星标/)
+
+  await f.application.setLeetcodeMark('two-sum', { starred: true })
+  await f.application.setLeetcodeMark('3sum', { starred: true })
+  await f.application.setLeetcodeMark('group-anagrams', { starred: false })
+
+  const search = (await f.application.searchLeetcodeProblems({ category: '星标', limit: 100 })).resource.data
+  assert.deepEqual(search.problems.map((problem) => problem.slug).sort(), ['3sum', 'two-sum'])
+  assert.equal(search.total, 2)
+
+  // 星标专题与难度、关键字叠加时仍只返回星标题。
+  const filtered = (await f.application.searchLeetcodeProblems({ category: '星标', difficulty: 'medium' })).resource.data
+  assert.deepEqual(filtered.problems.map((problem) => problem.slug), ['3sum'])
+
+  // 抽题（随机）只从星标题里挑：重复抽都落在两题之内。
+  const drawn = new Set()
+  for (let index = 0; index < 6; index += 1) {
+    const question = (await f.application.drawNextAtomicLeetcode('s1', { filters: { category: '星标' } })).resource.data
+    drawn.add(question.leetcode.slug)
+  }
+  assert.deepEqual([...drawn].sort(), ['3sum', 'two-sum'])
+})
+
 test('按遍数返回每遍的题目清单，星标独立于遍数与完成状态', async () => {
   const f = applicationFixture()
   const { slug, questionId } = await leetcodePractice(f)

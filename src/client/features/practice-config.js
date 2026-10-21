@@ -7,6 +7,7 @@ import { Button, ErrorNotice, h, Icon, Select } from '../shared/ui.js'
 import { DOCUMENT_LIMITS } from '../../domain/practice-attachments.js'
 import { ReferenceDocumentsField, ResumeDocumentField } from './practice-documents.js'
 import { LEETCODE_CATEGORIES, leetcodeDifficultyTagsLabel, listLeetcodeProblems } from '../../domain/leetcode-problems.js'
+import { LEETCODE_STARRED_CATEGORY, isStarredCategory } from '../../domain/leetcode-starred.js'
 import { DifficultyTags } from '../shared/difficulty-tags.js'
 
 export const PRACTICE_MODE_OPTIONS = Object.freeze([
@@ -82,7 +83,10 @@ export function PracticeConfigForm({
   const [leetcodeCategory, setLeetcodeCategory] = React.useState(initial?.config?.category || '')
   const [leetcodeDifficulties, setLeetcodeDifficulties] = React.useState(initial?.config?.difficulties || [])
   const topicMode = mode === 'bagu' || mode === 'scenario'
-  const trainingCount = mode === 'leetcode' ? listLeetcodeProblems({ category: leetcodeCategory, difficulties: leetcodeDifficulties, limit: 100 }).length : 0
+  // 「星标」的题数取决于用户标注，表单里没有题库数据，不能当成空范围把提交按钮锁死。
+  const starredCategory = isStarredCategory(leetcodeCategory)
+  const trainingCount = mode === 'leetcode' && !starredCategory ? listLeetcodeProblems({ category: leetcodeCategory, difficulties: leetcodeDifficulties, limit: 100 }).length : 0
+  const trainingReady = mode !== 'leetcode' || starredCategory || trainingCount > 0
   const configurationValid = topicMode
     ? Boolean(topic.trim())
     : mode === 'leetcode'
@@ -97,7 +101,7 @@ export function PracticeConfigForm({
           && (jobDescriptionProvided !== 'true' || jobDescription.trim())
           && focus.trim() && difficulty,
         ))
-  const valid = configurationValid && (mode !== 'leetcode' || trainingCount > 0) && referenceMaterials.every((item) => item.text.trim())
+  const valid = configurationValid && trainingReady && referenceMaterials.every((item) => item.text.trim())
     && referenceMaterials.reduce((sum, item) => sum + item.text.length, 0) <= DOCUMENT_LIMITS.referenceText
   const formDisabled = disabled || busy || uploadsPending > 0
   const pendingChanged = (delta) => setUploadsPending((count) => Math.max(0, count + delta))
@@ -172,11 +176,13 @@ export function PracticeConfigForm({
               })),
             guidance ? h('div', { className: 'di-guidance-hint di-field-wide' }, LEETCODE_GUIDANCE_LEVELS.find((item) => item.id === guidance)?.detail || '') : null,
             h('label', { className: 'di-field di-field-wide' }, h('span', null, '训练专题'),
-              h(Select, { value: leetcodeCategory, options: [{ value: '', label: '全部专题' }, ...LEETCODE_CATEGORIES.map((name) => ({ value: name, label: name }))], disabled: formDisabled, onChange: setLeetcodeCategory, 'aria-label': '选择训练专题' })),
+              h(Select, { value: leetcodeCategory, options: [{ value: '', label: '全部专题' }, ...LEETCODE_CATEGORIES.map((name) => ({ value: name, label: name })), { value: LEETCODE_STARRED_CATEGORY, label: `★ ${LEETCODE_STARRED_CATEGORY}` }], disabled: formDisabled, onChange: setLeetcodeCategory, 'aria-label': '选择训练专题' })),
             h('div', { className: 'di-field di-field-wide' }, h('span', null, '训练难度标签'),
               h(DifficultyTags, { value: leetcodeDifficulties, onChange: setLeetcodeDifficulties, disabled: formDisabled }),
-              h('div', { className: 'di-meta', role: 'status' }, `可以多选。所选范围有 ${trainingCount} 道题，后续按专题顺序或随机出题都会沿用。`),
-              !trainingCount ? h('div', { className: 'di-notice' }, '所选专题和难度没有题目，请调整训练范围。') : null)) : null,
+              h('div', { className: 'di-meta', role: 'status' }, starredCategory
+                ? '训练范围是「星标」：只从你标过星的题里出题，范围随你的星标实时变化，后续各题沿用。'
+                : `可以多选。所选范围有 ${trainingCount} 道题，后续按专题顺序或随机出题都会沿用。`),
+              !trainingReady ? h('div', { className: 'di-notice' }, '所选专题和难度没有题目，请调整训练范围。') : null)) : null,
           mode === 'mock' ? h(React.Fragment, null,
             h(ResumeDocumentField, { value: resume, file: resumeFile, disabled: formDisabled, onChange: setResume, onFileChange: setResumeFile, onPendingChange: pendingChanged }),
             h('label', { className: 'di-field' }, h('span', null, '目标岗位'),

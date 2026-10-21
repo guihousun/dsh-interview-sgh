@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { transformSync } from 'esbuild'
 import { DOCUMENT_ACCEPT, DOCUMENT_LIMITS } from '../../src/domain/practice-attachments.js'
+import * as leetcodeStarred from '../../src/domain/leetcode-starred.js'
 
 function componentFixture(file, modules = {}) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -70,6 +71,7 @@ test('配置提交包含已编辑资料，解析过程中或存在空资料时�
   const fixture = componentFixture('../../src/client/features/practice-config.js', {
     '../../domain/practice-attachments.js': { DOCUMENT_LIMITS },
     '../../domain/leetcode-languages.js': {}, '../../domain/leetcode-guidance.js': {},
+    '../../domain/leetcode-starred.js': leetcodeStarred,
     '../shared/hooks.js': {}, '../shared/card-transition.js': {},
     './practice-documents.js': { ResumeDocumentField: 'resume-upload', ReferenceDocumentsField: 'reference-upload' },
   })

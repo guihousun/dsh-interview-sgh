@@ -220,6 +220,11 @@ test('题库每道题能标遍数、能标星，并按遍数分组统计', () =>
   assert.match(leetcode, /已标注 \$\{passes\.total\} 题/)
   // 后端旧版本时禁用，不把标记写到不存在的命令上。
   assert.match(leetcode, /!catalog\.passes/)
+  // 星标专题：下拉里给「★ 星标」标签，芯片与它是同一个 category，不维护第二套开关。
+  assert.match(leetcode, /LEETCODE_STARRED_CATEGORY/)
+  assert.match(leetcode, /label: item === LEETCODE_STARRED_CATEGORY \? `★ \$\{item\}`/)
+  assert.match(leetcode, /value === LEETCODE_STARRED_CATEGORY \? '' : LEETCODE_STARRED_CATEGORY/)
+  assert.match(leetcode, /还没有星标题目/)
   assert.match(styles, /\.di-lc-star\{/)
   assert.match(styles, /\.di-lc-pass\.is-passed\{/)
   assert.match(styles, /\.di-lc-row\.is-selectable\{grid-template-columns:24px 20px 26px/)

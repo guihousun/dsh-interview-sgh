@@ -12,7 +12,8 @@ import { CodeAnswerEditor } from './code-answer.js'
 import { QuestionLearningPanel } from './question-learning.js'
 import { QuestionSolutionPanel } from './question-solution.js'
 import { DifficultyBadge, DifficultyTags } from '../shared/difficulty-tags.js'
-import { leetcodeCategoryMatches, leetcodeDifficultyTagsLabel } from '../../domain/leetcode-problems.js'
+import { leetcodeDifficultyTagsLabel } from '../../domain/leetcode-problems.js'
+import { LEETCODE_STARRED_CATEGORY, matchesLeetcodeCategory } from '../../domain/leetcode-starred.js'
 import { LEETCODE_PASS_LIMIT, passCounts, problemsInPass } from '../../domain/leetcode-passes.js'
 
 function catalogProblems(catalog) {
@@ -32,7 +33,7 @@ function matchesKeyword(problem, keyword) {
 function filterProblems(problems, { keyword, difficulties = [], category }) {
   return problems
     .filter((problem) => !difficulties.length || difficulties.includes(problem.difficulty))
-    .filter((problem) => leetcodeCategoryMatches(problem, category))
+    .filter((problem) => matchesLeetcodeCategory(problem, category))
     .filter((problem) => matchesKeyword(problem, keyword))
 }
 
@@ -160,7 +161,6 @@ export function LeetcodeCatalog({ sessionId }) {
   const [category, setCategory] = React.useState('')
   const [customOpen, setCustomOpen] = React.useState(false)
   const [view, setView] = React.useState('official')
-  const [starOnly, setStarOnly] = React.useState(false)
   const catalogReload = React.useRef(query.reload)
   catalogReload.current = query.reload
   // AI 点评在后台保存；题库打开时仅轮询本地进度，不请求模型。
@@ -267,9 +267,8 @@ export function LeetcodeCatalog({ sessionId }) {
 
   const problems = catalogProblems(catalog)
   const eligible = filterProblems(problems, { keyword: '', difficulties, category })
-  const counts = Object.fromEntries(['easy', 'medium', 'hard'].map((id) => [id, problems.filter((problem) => leetcodeCategoryMatches(problem, category) && problem.difficulty === id).length]))
-  const matches = filterProblems(problems, { keyword, difficulties, category })
-  const filtered = starOnly ? matches.filter((problem) => problem.starred) : matches
+  const counts = Object.fromEntries(['easy', 'medium', 'hard'].map((id) => [id, problems.filter((problem) => matchesLeetcodeCategory(problem, category) && problem.difficulty === id).length]))
+  const filtered = filterProblems(problems, { keyword, difficulties, category })
   // 按遍数看时，每个「第 N 遍」是一条分组；分组头自带这一遍的题目数，就是按遍数统计。
   const filteredPasses = passCounts(filtered)
   const visibleGroups = view === 'passes'
@@ -278,9 +277,26 @@ export function LeetcodeCatalog({ sessionId }) {
       .map((group) => ({ ...group, problems: group.problems.filter((problem) => filtered.includes(problem)) }))
       .filter((group) => group.problems.length > 0)
   const progress = catalog.total ? Math.round((catalog.completedCount / catalog.total) * 100) : 0
-  const filtering = Boolean(keyword.trim() || difficulties.length || category || starOnly)
+  const filtering = Boolean(keyword.trim() || difficulties.length || category)
   const passActionable = !hostOutdated
   const passStats = passes.counts.map(({ pass, count }) => `第 ${pass} 遍 ${count}`).join(' · ')
+  const starredOnly = category === LEETCODE_STARRED_CATEGORY
+  // 星标专题由服务端公布在 categories 末尾；下拉宽度有限，标签保持短，避免换行把工具栏撑高。
+  const categoryOptions = [
+    { value: '', label: '全部专题' },
+    ...(catalog.categories || []).map((item) => ({
+      value: item,
+      label: item === LEETCODE_STARRED_CATEGORY ? `★ ${item}` : item,
+    })),
+  ]
+  const emptyState = () => {
+    if (view === 'passes') {
+      if (passes.total === 0) return h(Empty, { title: '还没有标注遍数', detail: '点题目左侧的 ＋ 记为第 1 遍，之后每点一次数字就进到下一遍。' })
+      return h(Empty, { title: '这些遍数里没有匹配的题目', detail: '清空搜索、难度、专题条件，或者切回「全部专题」再看。' })
+    }
+    if (starredOnly) return h(Empty, { title: '还没有星标题目', detail: '点题目左侧的 ☆ 把重点题标起来，「星标」专题会自动收集它们。' })
+    return h(Empty, { title: '没有匹配的题目', detail: '换个关键字，或者用「自定义题目」点名一道热题 100 之外的题。' })
+  }
 
   return h('section', { className: 'di-lc-catalog', 'aria-label': '力扣题库' },
     h('header', { className: 'di-lc-catalog-head' },
@@ -305,12 +321,13 @@ export function LeetcodeCatalog({ sessionId }) {
       h(Select, {
         className: 'di-lc-filter-select',
         value: category,
-        options: [{ value: '', label: '全部专题' }, ...(catalog.categories || []).map((item) => ({ value: item, label: item }))],
+        options: categoryOptions,
         onChange: setCategory,
         'aria-label': '按题型筛选',
       }),
       h(Button, { onClick: () => setCustomOpen((value) => !value), disabled: hostOutdated }, customOpen ? '收起自定义' : '自定义题目')),
-    // 遍数与星标是两种不同的标注：遍数回答「这题刷到第几遍」，星标回答「哪些题还要再看」，所以分成两个独立开关。
+    // 遍数与星标是两种不同的标注：遍数回答「这题刷到第几遍」，星标回答「哪些题还要再看」。
+    // 「★ 只看星标」是专题下拉里「星标」的快捷入口，两者共用同一个 category，不会出现两套口径。
     h('div', { className: 'di-lc-toolbar di-lc-marks' },
       h('button', {
         type: 'button',
@@ -321,10 +338,10 @@ export function LeetcodeCatalog({ sessionId }) {
       }, '按遍数看', h('span', { className: 'di-lc-chip-count' }, passes.total)),
       h('button', {
         type: 'button',
-        className: `di-lc-chip${starOnly ? ' is-on' : ''}`,
-        'aria-pressed': starOnly,
-        title: starOnly ? '显示全部题目' : '只显示标星的题目',
-        onClick: () => setStarOnly((value) => !value),
+        className: `di-lc-chip${starredOnly ? ' is-on' : ''}`,
+        'aria-pressed': starredOnly,
+        title: starredOnly ? '回到全部专题' : '只看我标过星的题（等同专题选「星标」）',
+        onClick: () => setCategory((value) => (value === LEETCODE_STARRED_CATEGORY ? '' : LEETCODE_STARRED_CATEGORY)),
       }, '★ 只看星标', h('span', { className: 'di-lc-chip-count' }, passes.starredCount))),
     h('div', { className: 'di-meta di-lc-pass-stats' }, passes.total
       ? `已标注 ${passes.total} 题：${passStats}`
@@ -352,11 +369,7 @@ export function LeetcodeCatalog({ sessionId }) {
       : '遍数与星标需要重启 dsh web 后才能保存。'),
     h(ErrorNotice, null, command.error),
     !visibleGroups.length
-      ? (view !== 'passes'
-        ? h(Empty, { title: '没有匹配的题目', detail: '换个关键字，或者用「自定义题目」点名一道热题 100 之外的题。' })
-        : passes.total === 0
-          ? h(Empty, { title: '还没有标注遍数', detail: '点题目左侧的 ＋ 记为第 1 遍，之后每点一次数字就进到下一遍。' })
-          : h(Empty, { title: '这些遍数里没有匹配的题目', detail: '清空搜索、难度、专题条件，或者关掉「★ 只看星标」再看。' }))
+      ? emptyState()
       : h('div', { className: 'di-lc-groups' }, visibleGroups.map((group) => h(CatalogGroup, {
         key: group.category,
         group,

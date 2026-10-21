@@ -253,6 +253,17 @@ Client 不从工具参数或 Assistant Text 重建内容，而是用 `artifact` 
 2. **标注意义在领域层。** `src/domain/leetcode-passes.js` 是唯一的遍数校验、推进与统计实现；应用层只做权限（必须是热题 100）与合法性校验，客户端只发命令、不推导遍数。
 3. **不进 AI 选题规则。** 遍数不影响 `draw` / `draw_next` 的顺序语义（那仍由 `selection_mode` 决定），但 `interview_leetcode passes` / `set_mark` 让模型能按遍数回答进度、按用户明确要求改标记。
 
+### 「星标」是一个视图型专题，不是题库分类
+
+`starred` 不只是标记，还组成一个只有标星题目的专题。它和官方分组在结构上不同：官方分组（含华为专题的 slug 归并）是**题库的静态属性**，写在 `LEETCODE_CATEGORIES` 里；星标的成员是**用户数据**，必须查 `leetcode_progress` 才知道。
+
+因此分两层：
+
+- `src/domain/leetcode-starred.js` 只提供 `LEETCODE_STARRED_CATEGORY`、`isStarredCategory()` 和 `matchesLeetcodeCategory()`：真值来自 `problem.starred`，其余专题原样交给官方规则。题库对象在应用层已经带上 `starred` 字段，所以界面与搜索用的是同一套判定。
+- 应用层用 `#leetcodeProblemsWithStars()` 处理「先按静态条件取全集、再按星标过滤」这一段：`searchLeetcodeProblems` 与 `#randomLeetcodeProblem` 都走它，所以在星标范围里搜索、抽题、按专题顺序训练都成立。`getLeetcodeCatalog()` 把星标追加在公布给前端的 `categories` 末尾，供题库下拉与训练专题复用；`interview_notes` 的题库专题列表则不含它——题解库按官方专题组织，星标没有对应笔记。
+
+界面里「★ 只看星标」开关与「★ 星标」专题共用同一个 `category` 状态，避免同一种筛选存在两套入口和两套计数。配置表单没有题库数据，无法统计星标题数，所以选到星标时跳过「范围是否为空」的本地拦截，交给服务端抽题时判断。
+
 ## UI 命令与一次性 AI 请求
 
 HTTP command 不是对 AI 暴露的业务协议，只是工作台内部交互适配。可纯本地完成的命令直接调用应用层；需要 AI 生成内容时投递一次性 followup：

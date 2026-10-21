@@ -5,6 +5,7 @@ import { leetcodeGuidanceDefinition } from './leetcode-guidance.js'
 import { hintTotalOf, normalizeLeetcodeMaterials } from './leetcode-materials.js'
 import { assertSolutionCodeComments } from './solution-code-comments.js'
 import { LEETCODE_CATEGORIES, leetcodeProblemQueryLabel, normalizeLeetcodeDifficulties, resolveLeetcodeProblem } from './leetcode-problems.js'
+import { isStarredCategory } from './leetcode-starred.js'
 import { modeDefinition } from './modes.js'
 import { assertModeCapability } from './mode-capabilities.js'
 import { withPracticeAttachments } from './practice-attachments.js'
@@ -46,7 +47,7 @@ function normalizeConfiguration(definition, config) {
     const difficulties = normalizeLeetcodeDifficulties(config.difficulties)
     assertDomain(config.category === undefined || config.category === null || typeof config.category === 'string', 'INVALID_LEETCODE_CATEGORY', '请选择题库中的专题')
     const category = typeof config.category === 'string' ? config.category.trim() : ''
-    assertDomain(!category || LEETCODE_CATEGORIES.includes(category), 'INVALID_LEETCODE_CATEGORY', '请选择题库中的专题')
+    assertDomain(!category || LEETCODE_CATEGORIES.includes(category) || isStarredCategory(category), 'INVALID_LEETCODE_CATEGORY', '请选择题库中的专题')
     return withPracticeAttachments(config, { language, guidance, ...(difficulties.length ? { difficulties } : {}), ...(category ? { category } : {}) })
   }
 

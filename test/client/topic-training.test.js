@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { transformSync } from 'esbuild'
 import * as difficulties from '../../src/domain/leetcode-problems.js'
+import * as leetcodeStarred from '../../src/domain/leetcode-starred.js'
 import { leetcodeDifficultyLabel } from '../../src/domain/leetcode-top-100.js'
 import { applicationFixture } from '../support/application-fixture.js'
 
@@ -40,7 +41,7 @@ test('工作台顺序与随机按钮传递相同范围，空组合无法推进',
   const fixture = componentFixture('../../src/client/features/leetcode-training.js', {
     '../shared/hooks.js': { useInterviewQuery: () => ({ data: { resource: { data: catalog } } }) },
     '../shared/api.js': {}, '../shared/difficulty-tags.js': { DifficultyTags: 'tags' },
-    '../../domain/leetcode-problems.js': difficulties,
+    '../../domain/leetcode-problems.js': difficulties, '../../domain/leetcode-starred.js': leetcodeStarred,
   })
   const requests = []
   const props = { sessionId: 's1', practice: { config: { category: '哈希', difficulties: ['easy', 'medium'] } }, busy: '', onNext: (request) => requests.push(JSON.parse(JSON.stringify(request))) }

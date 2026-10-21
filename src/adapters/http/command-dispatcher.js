@@ -1,6 +1,7 @@
 import { assertModeCapability } from '../../domain/mode-capabilities.js'
 import { assertDomain } from '../../domain/errors.js'
 import { listLeetcodeProblems } from '../../domain/leetcode-problems.js'
+import { isStarredCategory } from '../../domain/leetcode-starred.js'
 import { learningHints } from '../../domain/question-learning.js'
 
 function practiceInput(payload) {
@@ -29,7 +30,10 @@ function validateLeetcodeStart(request, config = {}) {
   assertDomain(['random', 'ordered'].includes(request.selectionMode || 'random'), 'INVALID_LEETCODE_SELECTION_MODE', '请选择按专题顺序或随机出题')
   if (request.selection) return
   const filters = request.filters || {}
-  const problems = listLeetcodeProblems({ category: filters.category === undefined ? config?.category : filters.category,
+  const category = filters.category === undefined ? config?.category : filters.category
+  // 「星标」的题数属于用户数据，这里没有进度可查；交给应用层抽题时的报错说明。
+  if (isStarredCategory(category)) return
+  const problems = listLeetcodeProblems({ category,
     difficulty: filters.difficulty, difficulties: filters.difficulties !== undefined ? filters.difficulties : filters.difficulty ? undefined : config?.difficulties, limit: 1 })
   assertDomain(problems.length, 'LEETCODE_PROBLEM_NOT_FOUND', '所选专题和难度没有题目，请调整训练范围')
 }

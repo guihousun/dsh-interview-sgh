@@ -2,8 +2,80 @@ import { assertDomain } from './errors.js'
 import { LEETCODE_TOP_100, LEETCODE_TOP_100_GROUPS, leetcodeTop100Problem } from './leetcode-top-100.js'
 
 export const LEETCODE_DIFFICULTY_IDS = Object.freeze(['easy', 'medium', 'hard'])
-export const LEETCODE_CATEGORIES = Object.freeze(LEETCODE_TOP_100_GROUPS.map((group) => group.category))
 export const LEETCODE_CUSTOM_CATEGORY = '自定义题目'
+
+// 华为专题不是热题 100 的官方分组，而是一层“跨专题”的选题目录：
+// 依据 CodeFun2000 华为手撕库里与热题 100 对上的 38 道题归并，覆盖链表、DP、数组等高频考点。
+export const LEETCODE_HUAWEI_CATEGORY = '华为专题'
+export const LEETCODE_HUAWEI_TOPIC_SLUGS = Object.freeze([
+  // 哈希
+  'two-sum',
+  'group-anagrams',
+  // 双指针
+  'move-zeroes',
+  'container-with-most-water',
+  '3sum',
+  'trapping-rain-water',
+  // 滑动窗口
+  'longest-substring-without-repeating-characters',
+  'sliding-window-maximum',
+  // 普通数组
+  'merge-intervals',
+  // 矩阵
+  'rotate-image',
+  'spiral-matrix',
+  // 链表
+  'reverse-linked-list',
+  'merge-two-sorted-lists',
+  'remove-nth-node-from-end-of-list',
+  'sort-list',
+  'merge-k-sorted-lists',
+  'lru-cache',
+  // 二叉树
+  'symmetric-tree',
+  'binary-tree-level-order-traversal',
+  'maximum-depth-of-binary-tree',
+  // 图论
+  'number-of-islands',
+  'rotting-oranges',
+  // 回溯
+  'permutations',
+  'letter-combinations-of-a-phone-number',
+  // 栈
+  'decode-string',
+  'daily-temperatures',
+  // 堆
+  'kth-largest-element-in-an-array',
+  // 动态规划
+  'climbing-stairs',
+  'coin-change',
+  'word-break',
+  'longest-increasing-subsequence',
+  'partition-equal-subset-sum',
+  // 多维动态规划
+  'unique-paths',
+  'minimum-path-sum',
+  'longest-palindromic-substring',
+  'longest-common-subsequence',
+  'edit-distance',
+  // 技巧
+  'majority-element',
+])
+
+const HUAWEI_TOPIC_SLUG_SET = new Set(LEETCODE_HUAWEI_TOPIC_SLUGS)
+
+export const LEETCODE_CATEGORIES = Object.freeze([
+  ...LEETCODE_TOP_100_GROUPS.map((group) => group.category),
+  LEETCODE_HUAWEI_CATEGORY,
+])
+
+// 华为专题按 slug 命中，其余专题仍按官方分组匹配。
+export function leetcodeCategoryMatches(problem, category) {
+  const value = text(category)
+  if (!value) return true
+  if (value === LEETCODE_HUAWEI_CATEGORY) return HUAWEI_TOPIC_SLUG_SET.has(problem?.slug)
+  return problem?.category === value
+}
 
 const DIFFICULTY_BY_LABEL = Object.freeze({
   简单: 'easy', 中等: 'medium', 困难: 'hard',
@@ -54,7 +126,7 @@ export function listLeetcodeProblems({ keyword, category, difficulty, difficulti
   const normalizedDifficulty = leetcodeDifficultyFromLabel(difficulty) || text(difficulty)
   const selectedDifficulties = difficulties === undefined ? (normalizedDifficulty ? [normalizedDifficulty] : []) : normalizeLeetcodeDifficulties(difficulties)
   const matched = LEETCODE_TOP_100
-    .filter((problem) => !normalizedCategory || problem.category === normalizedCategory)
+    .filter((problem) => leetcodeCategoryMatches(problem, normalizedCategory))
     .filter((problem) => !selectedDifficulties.length || selectedDifficulties.includes(problem.difficulty))
     .filter((problem) => !normalizedKeyword || matchesKeyword(problem, normalizedKeyword))
   if (normalizedKeyword) matched.sort((left, right) => relevance(left, normalizedKeyword) - relevance(right, normalizedKeyword) || Number(left.id) - Number(right.id))

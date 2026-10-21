@@ -22,6 +22,10 @@ import { LeetcodeLearningCache } from './leetcode-learning-cache.js'
 import { LEARNING_REQUEST_TIMEOUT, reusableGuidance } from '../domain/learning-cache.js'
 import { leetcodeCompletionProgress } from '../domain/leetcode-completion.js'
 import { nextPass, normalizePass, passSummary, problemsInPass } from '../domain/leetcode-passes.js'
+import { LEETCODE_STARRED_CATEGORY, isStarredCategory } from '../domain/leetcode-starred.js'
+
+// 题库对外公布的专题 = 官方分组（含华为专题）+ 用户视角的「星标」。
+const LEETCODE_CATALOG_CATEGORIES = Object.freeze([...LEETCODE_CATEGORIES, LEETCODE_STARRED_CATEGORY])
 
 function requiredId(value, name) {
   assertDomain(typeof value === 'string' && value.trim(), `INVALID_${name.toUpperCase()}`, `${name} 不能为空`)
@@ -55,7 +59,7 @@ function leetcodeConfigFor(currentConfig = {}, requestedConfig = null, filters =
   if (difficulties.length) config.difficulties = difficulties
   else delete config.difficulties
   const category = filters?.category === undefined ? source.category : filters.category
-  assertDomain(category === undefined || category === null || (typeof category === 'string' && (!category.trim() || LEETCODE_CATEGORIES.includes(category.trim()))), 'INVALID_LEETCODE_CATEGORY', '请选择题库中的专题')
+  assertDomain(category === undefined || category === null || (typeof category === 'string' && (!category.trim() || LEETCODE_CATEGORIES.includes(category.trim()) || isStarredCategory(category))), 'INVALID_LEETCODE_CATEGORY', '请选择题库中的专题')
   if (category?.trim()) config.category = category.trim()
   else delete config.category
   return config
@@ -179,21 +183,22 @@ export class InterviewApplication {
   async #randomLeetcodeProblem(practice, excludedSlugs, filters = null, selectionMode = 'random') {
     const progress = await this.#leetcodeProgress()
     const used = new Set([...practice.questions.map((question) => question.leetcode?.slug).filter(Boolean), ...excludedSlugs])
-    const base = listLeetcodeProblems({ category: filters?.category === undefined ? practice.config.category : filters.category, difficulty: filters?.difficulty,
+    const category = filters?.category === undefined ? practice.config.category : filters.category
+    const problems = this.#leetcodeProblemsWithStars({ category, difficulty: filters?.difficulty,
       difficulties: filters?.difficulties !== undefined ? filters.difficulties : filters?.difficulty ? undefined : practice.config.difficulties,
-      limit: LEETCODE_TOP_100.length })
-    if (base.length === 0) return null
+      limit: LEETCODE_TOP_100.length }, progress)
+    if (problems.length === 0) return null
     if (selectionMode === 'ordered') {
       const previousSlug = excludedSlugs[0] || practice.questions.at(-1)?.leetcode?.slug
-      const position = base.findIndex((problem) => problem.slug === previousSlug)
-      return { ...base[(position + 1) % base.length] }
+      const position = problems.findIndex((problem) => problem.slug === previousSlug)
+      return { ...problems[(position + 1) % problems.length] }
     }
     const incomplete = (problem) => progress.get(problem.slug)?.completed !== true
     const pools = [
-      base.filter((problem) => !used.has(problem.slug) && incomplete(problem)),
-      base.filter((problem) => !used.has(problem.slug)),
-      base.filter(incomplete),
-      base,
+      problems.filter((problem) => !used.has(problem.slug) && incomplete(problem)),
+      problems.filter((problem) => !used.has(problem.slug)),
+      problems.filter(incomplete),
+      problems,
     ]
     const candidates = pools.find((pool) => pool.length > 0)
     const randomValue = Number(this.random.next())
@@ -485,15 +490,30 @@ export class InterviewApplication {
     return this.#result('question-detail', toQuestionDto(drawn.question, practice), drawn.binding)
   }
 
-  async searchLeetcodeProblems(input = {}) {
+  // 「星标」是用户数据而不是题库字段：静态题库列表只能先按其它条件取全，再在这里按星标过滤。
+  #leetcodeProblemsWithStars({ keyword, category, difficulty, difficulties, limit }, progress) {
+    const starred = isStarredCategory(category)
     const problems = listLeetcodeProblems({
+      keyword,
+      category: starred ? '' : category,
+      difficulty,
+      difficulties,
+      limit: starred ? LEETCODE_TOP_100.length : limit,
+    })
+    if (!starred) return problems
+    const cap = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.min(Number(limit), LEETCODE_TOP_100.length) : 20
+    return problems.filter((problem) => progress.get(problem.slug)?.starred === true).slice(0, cap)
+  }
+
+  async searchLeetcodeProblems(input = {}) {
+    const progress = await this.#leetcodeProgress()
+    const problems = this.#leetcodeProblemsWithStars({
       keyword: input.keyword,
       category: input.category,
       difficulty: input.difficulty,
       difficulties: input.difficulties,
       limit: input.limit,
-    })
-    const progress = await this.#leetcodeProgress()
+    }, progress)
     return this.#result('leetcode-search', {
       query: {
         keyword: input.keyword || '',
@@ -502,7 +522,7 @@ export class InterviewApplication {
         ...(input.difficulties === undefined ? {} : { difficulties: normalizeLeetcodeDifficulties(input.difficulties) }),
       },
       total: problems.length,
-      categories: [...LEETCODE_CATEGORIES],
+      categories: [...LEETCODE_CATALOG_CATEGORIES],
       problems: problems.map((problem) => ({
         ...problem,
         completed: progress.get(problem.slug)?.completed === true,
@@ -784,7 +804,7 @@ export class InterviewApplication {
       completedCount,
       // 遍数与星标是用户自己的标注，题库只负责回传，不参与选题规则。
       passes: passSummary(groups.flatMap((group) => group.problems)),
-      categories: [...LEETCODE_CATEGORIES],
+      categories: [...LEETCODE_CATALOG_CATEGORIES],
       difficultyTags: true,
       difficulties: LEETCODE_DIFFICULTY_IDS.map((id) => ({ id, label: leetcodeDifficultyLabel(id), tag: id,
         count: LEETCODE_TOP_100.filter((problem) => problem.difficulty === id).length })),
