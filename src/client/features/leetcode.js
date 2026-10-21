@@ -289,6 +289,10 @@ export function LeetcodeCatalog({ sessionId }) {
       label: item === LEETCODE_STARRED_CATEGORY ? `★ ${item}` : item,
     })),
   ]
+  // 旧后端还没公布「星标」时（芯片可以先把 category 切过去），补一个当前值，避免下拉显示成未选中。
+  if (category && !categoryOptions.some((option) => option.value === category)) {
+    categoryOptions.push({ value: category, label: category === LEETCODE_STARRED_CATEGORY ? `★ ${category}` : category })
+  }
   const emptyState = () => {
     if (view === 'passes') {
       if (passes.total === 0) return h(Empty, { title: '还没有标注遍数', detail: '点题目左侧的 ＋ 记为第 1 遍，之后每点一次数字就进到下一遍。' })
