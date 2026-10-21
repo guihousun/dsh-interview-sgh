@@ -53,6 +53,13 @@ test('训练专题选「星标」时不会被本地题库计数判成空范围',
   assert.equal(save.props.disabled, false)
 })
 
+test('旧后端没公布星标时，配置表单不提供星标选项', () => {
+  const fixture = componentFixture('../../src/client/features/practice-config.js', baseModules())
+  const tree = all(fixture.render('PracticeConfigForm', { ...leetcodeProps(''), starredEnabled: false }))
+  const select = tree.find((node) => node.type === 'select' && node.props['aria-label'] === '选择训练专题')
+  assert.equal(select.props.options.some((option) => option.value === '星标'), false)
+})
+
 test('选具体专题时仍按本地题库计数给出题数', () => {
   const fixture = componentFixture('../../src/client/features/practice-config.js', baseModules())
   const tree = all(fixture.render('PracticeConfigForm', leetcodeProps('动态规划')))

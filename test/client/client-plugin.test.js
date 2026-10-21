@@ -225,6 +225,12 @@ test('题库每道题能标遍数、能标星，并按遍数分组统计', () =>
   assert.match(leetcode, /label: item === LEETCODE_STARRED_CATEGORY \? `★ \$\{item\}`/)
   assert.match(leetcode, /value === LEETCODE_STARRED_CATEGORY \? '' : LEETCODE_STARRED_CATEGORY/)
   assert.match(leetcode, /还没有星标题目/)
+  // 后端没公布星标时只能筛选不能开练：按钮禁用 + 一条说明，而不是等服务端报非法专题。
+  assert.match(leetcode, /const starredSupported = \(catalog\.categories \|\| \[\]\)\.includes\(LEETCODE_STARRED_CATEGORY\)/)
+  assert.match(leetcode, /const starredBlocked = starredOnly && !starredSupported/)
+  assert.match(leetcode, /disabled: blocked \|\| !sessionId/)
+  assert.match(leetcode, /「星标」当前只能筛选/)
+  assert.match(leetcode, /starredEnabled: starredSupported/)
   assert.match(styles, /\.di-lc-star\{/)
   assert.match(styles, /\.di-lc-pass\.is-passed\{/)
   assert.match(styles, /\.di-lc-row\.is-selectable\{grid-template-columns:24px 20px 26px/)

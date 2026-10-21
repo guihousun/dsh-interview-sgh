@@ -185,6 +185,9 @@ export function LeetcodeCatalog({ sessionId }) {
   const hostOutdated = !Array.isArray(catalog.difficulties) || catalog.difficulties.length === 0 || !catalog.difficultyTags || !catalog.passes
   // 遍数与星标是用户自己的标注：按遍数的统计由服务端算好，客户端只负责显示与发命令。
   const passes = catalog.passes || { total: 0, starredCount: 0, counts: [] }
+  // 后端是否已经认识「星标」这个专题：它由服务端在 categories 里公布，也是「能不能当训练范围」的判据。
+  // 只影响开练，不影响浏览——筛选星标是本地过滤，旧后端也能用。
+  const starredSupported = (catalog.categories || []).includes(LEETCODE_STARRED_CATEGORY)
   // 0.6.0 之前建的练习只存了 language：换题会用旧配置创建新练习，必须先让用户补选引导强度。
   const needsConfig = !activeLeetcode || !activePractice.config?.guidance
 
@@ -212,6 +215,8 @@ export function LeetcodeCatalog({ sessionId }) {
     }
   }
   const start = async (problem, selectionMode = 'random') => {
+    // 旧后端不认识「星标」专题：开练会被判成非法专题，不如这里就拦住并说明原因。
+    if (category === LEETCODE_STARRED_CATEGORY && !starredSupported) return
     const prepared = { ...problem, category, difficulties, selectionMode }
     if (needsConfig) {
       setPendingProblem(prepared)
@@ -258,6 +263,7 @@ export function LeetcodeCatalog({ sessionId }) {
         h(PracticeConfigForm, {
           initial: { mode: 'leetcode', config: { ...(activePractice ? activePractice.config : {}), category: pendingProblem.category, difficulties: pendingProblem.difficulties } },
           busy: command.busy === 'leetcode.select' || command.busy === 'leetcode.train',
+          starredEnabled: starredSupported,
           onSubmit: startWithConfig,
           onCancel: () => setPendingProblem(null),
           submitLabel: '开始练习',
@@ -301,6 +307,9 @@ export function LeetcodeCatalog({ sessionId }) {
     if (starredOnly) return h(Empty, { title: '还没有星标题目', detail: '点题目左侧的 ☆ 把重点题标起来，「星标」专题会自动收集它们。' })
     return h(Empty, { title: '没有匹配的题目', detail: '换个关键字，或者用「自定义题目」点名一道热题 100 之外的题。' })
   }
+  // 星标能筛选但还不能开练：旧后端不认识这个专题，开练会被判成非法专题。
+  const starredBlocked = starredOnly && !starredSupported
+  const blocked = hostOutdated || starredBlocked
 
   return h('section', { className: 'di-lc-catalog', 'aria-label': '力扣题库' },
     h('header', { className: 'di-lc-catalog-head' },
@@ -355,14 +364,17 @@ export function LeetcodeCatalog({ sessionId }) {
     hostOutdated
       ? h('div', { className: 'di-notice' }, '检测到插件后端仍是旧版本：搜索选题、提示阶梯和材料卡需要重启 dsh web 后生效。')
       : null,
+    starredBlocked
+      ? h('div', { className: 'di-notice' }, '「星标」当前只能筛选：后端还不认识这个专题，开练会被拒绝。重启 dsh web 后就能直接按星标开练。')
+      : null,
     customOpen
-      ? h(CustomProblemForm, { disabled: command.busy === 'leetcode.select', busy: false, onStart: start })
+      ? h(CustomProblemForm, { disabled: blocked || command.busy === 'leetcode.select', busy: false, onStart: start })
       : null,
     h(DifficultyTags, { value: difficulties, onChange: setDifficulties, counts, label: '按难度筛选', disabled: hostOutdated || Boolean(command.busy) }),
     h('div', { className: 'di-training-catalog-actions' },
       h('span', { className: 'di-meta', role: 'status' }, `${category || '全部专题'} · ${leetcodeDifficultyTagsLabel(difficulties)} · ${eligible.length} 道题`),
-      h(Button, { tone: 'primary', disabled: hostOutdated || !sessionId || !eligible.length || Boolean(command.busy), onClick: () => start({ trainingPool: true }, 'ordered') }, '按专题顺序训练'),
-      h(Button, { disabled: hostOutdated || !sessionId || !eligible.length || Boolean(command.busy), onClick: () => start({ trainingPool: true }, 'random') }, '随机训练')),
+      h(Button, { tone: 'primary', disabled: blocked || !sessionId || !eligible.length || Boolean(command.busy), onClick: () => start({ trainingPool: true }, 'ordered') }, '按专题顺序训练'),
+      h(Button, { disabled: blocked || !sessionId || !eligible.length || Boolean(command.busy), onClick: () => start({ trainingPool: true }, 'random') }, '随机训练')),
     h('div', { className: 'di-lc-toolbar-note' },
       h('span', { className: 'di-meta' }, filtering
         ? `筛选出 ${filtered.length} 道题${view === 'passes' ? `，已标注 ${filteredPasses.reduce((sum, item) => sum + item.count, 0)} 道` : ''}`
@@ -378,7 +390,7 @@ export function LeetcodeCatalog({ sessionId }) {
         key: group.category,
         group,
         pendingSlug,
-        disabled: hostOutdated,
+        disabled: blocked,
         onToggle: toggle,
         onStart: start,
         onMark: mark,

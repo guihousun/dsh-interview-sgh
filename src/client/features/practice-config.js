@@ -63,6 +63,8 @@ export function PracticeConfigForm({
   onSubmit,
   onCancel = null,
   submitLabel = '',
+  // 后端还不认识「星标」这个专题时，不把它列进选项——否则选了也会被服务端判成非法专题。
+  starredEnabled = true,
 }) {
   const [mode, setMode] = React.useState(initial?.mode || '')
   const [step, setStep] = React.useState(initial ? 'config' : 'mode')
@@ -85,6 +87,7 @@ export function PracticeConfigForm({
   const topicMode = mode === 'bagu' || mode === 'scenario'
   // 「星标」的题数取决于用户标注，表单里没有题库数据，不能当成空范围把提交按钮锁死。
   const starredCategory = isStarredCategory(leetcodeCategory)
+  const starredOption = starredEnabled ? [{ value: LEETCODE_STARRED_CATEGORY, label: `★ ${LEETCODE_STARRED_CATEGORY}` }] : []
   const trainingCount = mode === 'leetcode' && !starredCategory ? listLeetcodeProblems({ category: leetcodeCategory, difficulties: leetcodeDifficulties, limit: 100 }).length : 0
   const trainingReady = mode !== 'leetcode' || starredCategory || trainingCount > 0
   const configurationValid = topicMode
@@ -176,7 +179,7 @@ export function PracticeConfigForm({
               })),
             guidance ? h('div', { className: 'di-guidance-hint di-field-wide' }, LEETCODE_GUIDANCE_LEVELS.find((item) => item.id === guidance)?.detail || '') : null,
             h('label', { className: 'di-field di-field-wide' }, h('span', null, '训练专题'),
-              h(Select, { value: leetcodeCategory, options: [{ value: '', label: '全部专题' }, ...LEETCODE_CATEGORIES.map((name) => ({ value: name, label: name })), { value: LEETCODE_STARRED_CATEGORY, label: `★ ${LEETCODE_STARRED_CATEGORY}` }], disabled: formDisabled, onChange: setLeetcodeCategory, 'aria-label': '选择训练专题' })),
+              h(Select, { value: leetcodeCategory, options: [{ value: '', label: '全部专题' }, ...LEETCODE_CATEGORIES.map((name) => ({ value: name, label: name })), ...starredOption], disabled: formDisabled, onChange: setLeetcodeCategory, 'aria-label': '选择训练专题' })),
             h('div', { className: 'di-field di-field-wide' }, h('span', null, '训练难度标签'),
               h(DifficultyTags, { value: leetcodeDifficulties, onChange: setLeetcodeDifficulties, disabled: formDisabled }),
               h('div', { className: 'di-meta', role: 'status' }, starredCategory
