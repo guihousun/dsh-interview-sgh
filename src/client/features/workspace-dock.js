@@ -1,5 +1,5 @@
 import React from 'react'
-import { PracticeLibrary } from './practice-library.js'
+import { PracticeCurrent, PracticeLibrary } from './practice-library.js'
 import { LeetcodeCatalog } from './leetcode.js'
 import { interviewApi } from '../shared/api.js'
 import { useInterviewQuery } from '../shared/hooks.js'
@@ -7,13 +7,15 @@ import { h, Icon } from '../shared/ui.js'
 import { currentInterviewSession } from '../shared/current-session.js'
 
 const WORKSPACE_TABS = Object.freeze([
-  { id: 'active', label: '练习', icon: 'clock' },
+  { id: 'current', label: '进行中', icon: 'clock' },
+  { id: 'active', label: '练习', icon: 'grid' },
   { id: 'leetcode', label: '题库', icon: 'flame' },
 ])
 
-function WorkspaceContent({ tab, sessionId, practiceId }) {
+function WorkspaceContent({ tab, sessionId, practiceId, currentPracticeId, onOpenPractice }) {
+  if (tab === 'current') return h(PracticeCurrent, { practiceId: currentPracticeId, sessionId })
   if (tab === 'active') return h(PracticeLibrary, {
-    sessionId, initialPracticeId: practiceId, statusScope: 'active', title: '练习', allowCreate: true,
+    sessionId, initialPracticeId: practiceId, statusScope: 'active', title: '练习', allowCreate: true, onOpenPractice,
   })
   if (tab === 'leetcode') return h(LeetcodeCatalog, { sessionId })
   return null
@@ -26,7 +28,7 @@ export function WorkspaceSidebarEntry({ wide = true, useSessions }) {
 
 export function WorkspaceDock({ sessionId, wide = true }) {
   const [open, setOpen] = React.useState(false)
-  const [tab, setTab] = React.useState('active')
+  const [tab, setTab] = React.useState('current')
   const [notice, setNotice] = React.useState('')
   const [practiceId, setPracticeId] = React.useState(null)
   const closeButtonRef = React.useRef(null)
@@ -116,9 +118,17 @@ export function WorkspaceDock({ sessionId, wide = true }) {
  * 只复用 WorkspaceContent 与页签定义，布局改成顶部横向页签，适配窄栏。
  */
 export function WorkspacePanel({ sessionId }) {
-  const tabState = React.useState('active')
+  const tabState = React.useState('current')
   const tab = tabState[0]
   const setTab = tabState[1]
+  const currentState = React.useState(null)
+  const currentPracticeId = currentState[0]
+  const setCurrentPracticeId = currentState[1]
+  // 列表里点一条练习：切到「进行中」并展示它的详情，而不是在列表下方展开。
+  const openPractice = (practice) => {
+    setCurrentPracticeId(practice.id)
+    setTab('current')
+  }
 
   return h('div', { className: 'di-workspace-inline' },
     h('div', { className: 'di-workspace-inline-tabs', role: 'tablist' },
@@ -131,5 +141,5 @@ export function WorkspacePanel({ sessionId }) {
         onClick: () => setTab(item.id),
       }, h(Icon, { name: item.icon, size: 14 }), h('span', null, item.label)))),
     h('div', { className: 'di-workspace-inline-body' },
-      h(WorkspaceContent, { tab, sessionId, practiceId: null })))
+      h(WorkspaceContent, { tab, sessionId, practiceId: null, currentPracticeId, onOpenPractice: openPractice })))
 }

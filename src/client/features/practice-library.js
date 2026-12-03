@@ -12,7 +12,7 @@ import { PracticeDocumentSources } from './practice-documents.js'
 import { DifficultyBadge } from '../shared/difficulty-tags.js'
 import { LeetcodeTrainingControls } from './leetcode-training.js'
 
-function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, initialCodeContext = null }) {
+export function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, initialCodeContext = null }) {
   const command = useCommand(sessionId)
   const [confirming, setConfirming] = React.useState(false)
   const [editing, setEditing] = React.useState(false)
@@ -162,6 +162,21 @@ function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, initialCod
     }) : h(Empty, { title: '这条练习还没有题目' }))
 }
 
+export function PracticeCurrent({ practiceId, sessionId, onDeleted }) {
+  const detail = useInterviewQuery(
+    `practice-current:${practiceId || 'none'}`,
+    () => (practiceId ? interviewApi.practice(practiceId) : Promise.resolve(null)),
+    [practiceId],
+    { cache: false },
+  )
+  if (!practiceId) return h(Empty, { title: '还没有正在进行的练习', detail: '到「练习」里点一条练习就开始。' })
+  const practice = detail.data?.resource?.data
+  if (detail.error) return h(ErrorNotice, null, detail.error)
+  if (!practice) return h(Loading, { label: '正在读取练习…' })
+  return h('section', { className: 'di-ledger di-current' },
+    h(PracticeDetail, { practice, sessionId, onDeleted }))
+}
+
 function displayName(practice) {
   const base = practice.title || practice.topic
   return practice.questionCount > 1 ? `${base} · ${practice.questionCount} 题` : base
@@ -173,6 +188,7 @@ export function PracticeLibrary({
   statusScope = 'completed',
   title = '练习档案',
   allowCreate = false,
+  onOpenPractice = null,
 }) {
   const [queryText, setQueryText] = React.useState('')
   const [mode, setMode] = React.useState('')
@@ -260,7 +276,7 @@ export function PracticeLibrary({
     ? { title: '没有进行中的练习', detail: '新建练习后会显示在这里。' }
     : { title: '练习档案为空', detail: '结束练习后会归档到这里。' }
   const rows = visiblePractices.map((practice) => h('tr', { key: practice.id, className: visibleSelectedId === practice.id ? 'is-selected' : '' },
-    h('td', null, h('button', { className: 'di-history-topic', onClick: () => setSelectedId(visibleSelectedId === practice.id ? null : practice.id) }, displayName(practice))),
+    h('td', null, h('button', { className: 'di-history-topic', onClick: () => { if (onOpenPractice) { onOpenPractice(practice); return } setSelectedId(visibleSelectedId === practice.id ? null : practice.id) } }, displayName(practice))),
     h('td', null, h('span', { className: `di-mode-badge is-${practice.mode}` }, practice.modeLabel)),
     h('td', { className: 'di-history-time' }, dateText(practice.updatedAt)),
     h('td', null, h('span', {
