@@ -74,9 +74,58 @@ export function TimelinePanel({ sessionId, revisionSignal }) {
 
   const selectedQuestion = practice.questions.find((question) => question.id === selection?.questionId)
 
+  // 整条时间轴可拖动：位置按会话存进 sessionStorage，双击复位。
+  const DRAG_KEY = 'dsh-interview:timeline-pos'
+  const dragRef = React.useRef(null)
+  const movedRef = React.useRef(false)
+  const [pos, setPos] = React.useState(() => {
+    try { return JSON.parse(sessionStorage.getItem(DRAG_KEY) || 'null') } catch { return null }
+  })
+
+  const beginDrag = (event) => {
+    if (event.button !== 0) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    dragRef.current = { dx: event.clientX - rect.left, dy: event.clientY - rect.top }
+    movedRef.current = false
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+  }
+
+  const moveDrag = (event) => {
+    const start = dragRef.current
+    if (!start) return
+    const left = Math.min(Math.max(0, event.clientX - start.dx), window.innerWidth - 56)
+    const top = Math.min(Math.max(0, event.clientY - start.dy), window.innerHeight - 56)
+    movedRef.current = true
+    setPos({ left, top })
+  }
+
+  const endDrag = (event) => {
+    if (!dragRef.current) return
+    dragRef.current = null
+    event.currentTarget.releasePointerCapture?.(event.pointerId)
+    if (movedRef.current) {
+      setPos((current) => {
+        try { sessionStorage.setItem(DRAG_KEY, JSON.stringify(current)) } catch {}
+        return current
+      })
+    }
+  }
+
+  const resetPos = () => {
+    setPos(null)
+    try { sessionStorage.removeItem(DRAG_KEY) } catch {}
+  }
+
   return h('nav', {
     className: 'di-timeline',
     'aria-label': '题目时间轴',
+    style: pos ? { left: pos.left + 'px', top: pos.top + 'px', right: 'auto' } : null,
+    title: '拖动可移动，双击复位',
+    onPointerDown: beginDrag,
+    onPointerMove: moveDrag,
+    onPointerUp: endDrag,
+    onPointerCancel: endDrag,
+    onDoubleClick: resetPos,
     onKeyDown: (event) => {
       if (event.key === 'Escape') setSelection(null)
     },
@@ -90,7 +139,7 @@ export function TimelinePanel({ sessionId, revisionSignal }) {
       className: 'di-time-node',
       type: 'button',
       'aria-label': `第 ${question.sequence} 题：${question.prompt}`,
-      onClick: () => setSelection({ questionId: question.id }),
+      onClick: () => { if (movedRef.current) return; setSelection({ questionId: question.id }) },
     },
     h('span', { className: 'di-time-dot', 'aria-hidden': 'true' }),
     h('span', null, `Q${String(question.sequence).padStart(2, '0')}`)))
