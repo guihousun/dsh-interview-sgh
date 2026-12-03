@@ -118,10 +118,8 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
         await application.renamePractice(practiceId, title)
         session = await application.readAtomicSession(sessionId)
       }
-      dispatchAgent(eventBridge, sessionId, {
-        type: 'leetcode.present', practiceId, questionId: question.references.questionId,
-        mode: 'leetcode', guidance: guidanceOf(session.resource.data.practice), includeModeContext: true,
-      })
+      // 「做这题」只建练习、不往会话里插消息：右栏自己会读详情展示题目。
+      // 需要模型参与的动作（提示、看答案、提交点评）各自有独立的投递路径。
       refreshAgentTools(eventBridge, sessionId)
       return session
     }

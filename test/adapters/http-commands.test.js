@@ -37,6 +37,7 @@ test('工作台选题对升级前的旧练习仍可用，并接受界面补选�
   await context.repository.commit({ practice: legacy })
 
   // 不带配置也能开始：继承旧练习的语言，引导强度按标准补齐，并新建一条独立练习。
+  const dispatchedBefore = context.dispatched.length
   const plain = await dispatchCommand(context.runtime, 'session-1', 'leetcode.select', {
     problem: { slug: 'two-sum' },
   })
@@ -45,7 +46,7 @@ test('工作台选题对升级前的旧练习仍可用，并接受界面补选�
   assert.deepEqual(plainPractice.config, { language: 'python', guidance: 'standard' })
   assert.equal(plainPractice.title, '两数之和', '练习以题名命名')
   assert.equal(plain.resource.data.currentQuestion.leetcode.slug, 'two-sum')
-  assert.equal(context.dispatched.at(-1).event.type, 'leetcode.present')
+  assert.equal(context.dispatched.length, dispatchedBefore, '「做这题」不再向会话投递消息')
 
   // 界面补选的配置用在新建的练习上。
   const picked = await dispatchCommand(context.runtime, 'session-1', 'leetcode.select', {
@@ -54,7 +55,7 @@ test('工作台选题对升级前的旧练习仍可用，并接受界面补选�
   })
   const pickedPractice = await context.repository.getPractice(picked.resource.data.practice.id)
   assert.deepEqual(pickedPractice.config, { language: 'java', guidance: 'guided' })
-  assert.equal(context.dispatched.at(-1).event.guidance, 'guided')
+
 })
 
 test('UI 新建知识练习只保存练习并投递一次性出题请求', async () => {
