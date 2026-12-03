@@ -97,6 +97,7 @@ body[data-ds-dark-theme]{--di-py-bg:#1e1e1e;--di-py-text:#d4d4d4;--di-py-gutter:
 .di-workspace-inline-tabs button:hover{background:var(--di-sunken);color:var(--di-ink)}
 .di-workspace-inline-tabs button.is-active{background:var(--di-accent-soft);color:var(--di-accent)}
 .di-workspace-inline-body{flex:1 1 auto;min-height:0;overflow:auto;padding:12px}
+.di-workspace-inline-body>.di-current,.di-workspace-inline-body>.di-ledger,.di-workspace-inline-body>.di-card,.di-workspace-inline-body>.di-lc-catalog{min-height:100%;box-sizing:border-box}
 .di-workspace-inline-body .di-ledger-title,
 .di-workspace-inline-body .di-lc-catalog-head,
 .di-workspace-inline-body .di-history-filters,
