@@ -97,8 +97,36 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
       }
       return session
     }
-    case 'leetcode.train':
     case 'leetcode.select': {
+      // 「做这题」= 为这道题单独建一条练习，并以题名命名（旧练习保持原状，可在列表里手动结束）。
+      const request = leetcodeRequestOf(payload)
+      const current = (await application.readAtomicSession(sessionId)).resource.data
+      const inherited = current.selected ? current.practice.config : null
+      const config = {
+        language: (payload.config && payload.config.language) || (inherited && inherited.language) || 'python',
+        guidance: (payload.config && payload.config.guidance) || (inherited && inherited.guidance) || 'standard',
+        ...(payload.config || {}),
+      }
+      validateLeetcodeStart(request, config)
+      await application.createAtomicPractice(sessionId, { mode: 'leetcode', config })
+      const question = await application.drawAtomicLeetcode(sessionId, request)
+      let session = await application.readAtomicSession(sessionId)
+      const practiceId = session.resource.data.practice.id
+      const drawn = session.resource.data.currentQuestion || question.resource.data
+      const title = (drawn && (drawn.leetcode?.title || drawn.prompt)) || null
+      if (title) {
+        await application.renamePractice(practiceId, title)
+        session = await application.readAtomicSession(sessionId)
+      }
+      dispatchAgent(eventBridge, sessionId, {
+        type: 'leetcode.present', practiceId, questionId: question.references.questionId,
+        mode: 'leetcode', guidance: guidanceOf(session.resource.data.practice), includeModeContext: true,
+      })
+      refreshAgentTools(eventBridge, sessionId)
+      return session
+    }
+    case 'leetcode.train': {
+      // 「按专题顺序/随机下一道」= 在当前这条力扣练习里追加下一题，不新建、不唤起对话。
       const request = leetcodeRequestOf(payload)
       const current = (await application.readAtomicSession(sessionId)).resource.data
       const activeLeetcode = current.selected && current.practice.mode === 'leetcode' && current.practice.status === 'active'
@@ -106,17 +134,11 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
         validateLeetcodeStart(request, payload.config)
         await application.createAtomicPractice(sessionId, { mode: 'leetcode', config: payload.config })
       }
-      // 旧练习可能只存了 language：界面补选的配置要覆盖到新练习，否则领域层会要求引导强度。
       const question = activeLeetcode
         ? await application.drawNextAtomicLeetcode(sessionId, { ...request, config: payload.config || null })
         : await application.drawAtomicLeetcode(sessionId, request)
-      const session = await application.readAtomicSession(sessionId)
-      if (command === 'leetcode.select') dispatchAgent(eventBridge, sessionId, {
-        type: 'leetcode.present', practiceId: question.references.practiceId, questionId: question.references.questionId,
-        mode: 'leetcode', guidance: guidanceOf(session.resource.data.practice), includeModeContext: true,
-      })
       refreshAgentTools(eventBridge, sessionId)
-      return session
+      return await application.readAtomicSession(sessionId)
     }
     case 'leetcode.practice-next': {
       const result = await application.advanceLeetcodePractice(sessionId, payload.practiceId, leetcodeRequestOf(payload))

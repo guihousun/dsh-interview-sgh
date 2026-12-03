@@ -36,16 +36,18 @@ test('工作台选题对升级前的旧练习仍可用，并接受界面补选�
   legacy.config = { language: 'python' }
   await context.repository.commit({ practice: legacy })
 
-  // 不带配置也能换题：引导强度按标准模式补齐，不再抛“必须明确选择引导强度”。
+  // 不带配置也能开始：继承旧练习的语言，引导强度按标准补齐，并新建一条独立练习。
   const plain = await dispatchCommand(context.runtime, 'session-1', 'leetcode.select', {
     problem: { slug: 'two-sum' },
   })
   const plainPractice = await context.repository.getPractice(plain.resource.data.practice.id)
+  assert.notEqual(plainPractice.id, legacy.id, '「做这题」会为这道题新建一条练习')
   assert.deepEqual(plainPractice.config, { language: 'python', guidance: 'standard' })
+  assert.equal(plainPractice.title, '两数之和', '练习以题名命名')
   assert.equal(plain.resource.data.currentQuestion.leetcode.slug, 'two-sum')
   assert.equal(context.dispatched.at(-1).event.type, 'leetcode.present')
 
-  // 界面补选的配置覆盖旧配置。
+  // 界面补选的配置用在新建的练习上。
   const picked = await dispatchCommand(context.runtime, 'session-1', 'leetcode.select', {
     problem: { slug: 'permutations' },
     config: { language: 'java', guidance: 'guided' },

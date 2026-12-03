@@ -5,7 +5,7 @@ import { effectiveLeetcodeGuidance } from '../domain/leetcode-guidance.js'
 import {
   askQuestion, completeLeetcodePractice, completePractice, createPractice, deleteQuestion,
   evaluateAnswer, findQuestion, reopenPractice, revealHint, saveExplanation, saveMaterials, submitAnswer,
-  updatePractice, updateQuestion,
+  renamePractice, updatePractice, updateQuestion,
 } from '../domain/practice.js'
 import {
   clearSessionQuestion, consumeSessionBinding, createSessionBinding, focusSessionQuestion, transferSessionBinding,
