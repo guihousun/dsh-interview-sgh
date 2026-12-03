@@ -103,6 +103,10 @@ const INLINE_CSS = `.di-workspace-inline{display:flex;flex-direction:column;heig
 .di-workspace-inline-body .di-history-filters,
 .di-workspace-inline-body .di-history-scroll,
 .di-workspace-inline-body .di-lc-problems{margin-left:10px;margin-right:10px}
+/* AI 引导是 grid 容器，默认 min-width:auto 会被长内容撑出横向滚动；显式收口 */
+.di-guided-panel{grid-template-columns:minmax(0,1fr)}
+.di-guided-panel>*{min-width:0;max-width:100%}
+.di-guided-intro,.di-guided-hint,.di-guided-knowledge,.di-guided-actions,.di-guided-panel .di-markdown{overflow-wrap:anywhere;word-break:break-word}
 .di-workspace-inline-body>.di-card,.di-workspace-inline-body>.di-ledger,.di-workspace-inline-body>.di-lc-catalog{width:100%;margin-top:0;box-shadow:none}`
 
 export function installStyles() {
