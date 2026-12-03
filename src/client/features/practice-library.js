@@ -241,7 +241,10 @@ export function PracticeLibrary({
     h('td', null, h('button', { className: 'di-history-topic', onClick: () => setSelectedId(visibleSelectedId === practice.id ? null : practice.id) }, practice.topic)),
     h('td', null, h('span', { className: `di-mode-badge is-${practice.mode}` }, practice.modeLabel)),
     h('td', { className: 'di-history-time' }, dateText(practice.updatedAt)),
-    h('td', null, h('span', { className: `di-history-score ${scoreClass(practice.averageScore)}` }, practice.averageScore ?? '—')),
+    h('td', null, h('span', {
+      className: `di-history-score ${scoreClass(practice.averageScore)}`,
+      title: practice.averageScore == null ? '还没有评价，点行尾的按钮进入练习后评价' : `均分 ${practice.averageScore}`,
+    }, practice.averageScore == null ? '未评分' : practice.averageScore)),
     h('td', null, h('div', { className: 'di-row-actions' },
       h(Button, {
         className: 'di-icon-button',
