@@ -57,13 +57,18 @@ export function apply(ctx) {
     ))
   }
 
-  // 优先挂到右侧栏（better-sidebar 的页签），页面常驻、不遮挡会话；
-  // 没装 better-sidebar 时退回左栏底部的入口 + 模态。
+  // 优先挂到右侧栏（better-sidebar 的页签），页面常驻、不遮挡会话。
+  // 注意时序：better-sidebar 在本插件的 bundle 之后加载，所以不能只靠 ctx.get，
+  // 要用 ctx.inject 等它的服务就绪；两个入口都指向同一个 registeredTab 状态，
+  // 页签一旦注册成功，左栏底部入口就不再渲染。
   let registeredTab = false
-  try {
-    const betterSidebar = ctx.get('betterSidebar')
-    if (betterSidebar && typeof betterSidebar.registerTab === 'function') {
-      const dispose = betterSidebar.registerTab({
+
+  function registerRightTab(hostCtx) {
+    if (registeredTab) return
+    try {
+      const service = hostCtx.get('betterSidebar')
+      if (!service || typeof service.registerTab !== 'function') return
+      const dispose = service.registerTab({
         id: 'dsh-interview:workspace',
         title: '面试训练',
         description: '进行中的练习、练习档案与力扣题库',
@@ -71,19 +76,23 @@ export function apply(ctx) {
         single: true,
         component: (props) => h(WorkspacePanel, { sessionId: props && props.scope && props.scope.sessionId }),
       })
-      if (typeof dispose === 'function' && typeof ctx.effect === 'function') ctx.effect(() => dispose)
+      if (typeof dispose === 'function' && typeof hostCtx.effect === 'function') hostCtx.effect(() => dispose)
       registeredTab = true
+    } catch (error) {
+      console.warn('dsh-interview: 右侧栏页签注册失败', error)
     }
-  } catch (error) {
-    console.warn('dsh-interview: 右侧栏页签注册失败，回退到底部入口', error)
   }
 
-  if (!registeredTab) {
-    slots.inject('sidebar.footer.action', () => slots.register(
-      { name: 'sidebar.footer.action', id: 'interview-workspace', order: 20 },
-      (props) => h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions }),
-    ))
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['betterSidebar'], (hostCtx) => registerRightTab(hostCtx))
   }
+  registerRightTab(ctx)
+
+  // 兜底入口：装了 better-sidebar 时它渲染为 null，不占位置。
+  slots.inject('sidebar.footer.action', () => slots.register(
+    { name: 'sidebar.footer.action', id: 'interview-workspace', order: 20 },
+    (props) => (registeredTab ? null : h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions })),
+  ))
 
   slots.inject('conversation.input.dock', () => slots.register(
     { name: 'conversation.input.dock', id: 'interview-timeline', order: 25 },
