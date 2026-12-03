@@ -127,6 +127,51 @@ dsh plugin --profile <你的 profile> add dsh-better-sidebar
 dsh plugin --profile <你的 profile> add github:guihousun/dsh-interview-sgh
 ```
 
+## 安装 dsh-better-sidebar（必需前置）
+
+「面试训练」以右侧栏页签的形式提供，依赖 [dsh-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)。没装它，本插件不会报错，但入口只会提示你先安装。
+
+### 方式一：插件市场（桌面版推荐）
+
+1. 打开 DSH 桌面版，进入左侧「插件市场」
+2. 搜索 **better-sidebar**（包名 `dsh-better-sidebar`）
+3. 点安装，然后**完全退出并重启 DSH**
+4. 重启后右侧栏会出现面板列表（文件 / Git / 任务管理 …），说明装好了
+
+> 桌面版的 profile 由 Electron 独占，命令行 `dsh plugin` 无法管理它，请用插件市场安装。
+
+### 方式二：命令行（web / 自建 profile）
+
+```bash
+# 先确认版本：DSH 0.2.2-rc.3+ 用 0.33.0；仍是 rc.1 的宿主用 0.32.0
+dsh --version
+
+dsh plugin --profile <你的 profile> add dsh-better-sidebar
+```
+
+装完重启对应的 profile：
+
+```bash
+dsh --profile <你的 profile>
+```
+
+### 版本对照
+
+| 你的 DSH 版本 | 应安装的 better-sidebar |
+|---|---|
+| 0.2.2-rc.3 及以上 | `dsh-better-sidebar@0.33.0` |
+| 0.2.2-rc.2 | `dsh-better-sidebar@0.32.1` |
+| 0.2.2-rc.1 | `dsh-better-sidebar@0.32.0` |
+| 0.2.1 线 | `dsh-better-sidebar@0.28.2` |
+
+### 验证安装成功
+
+- 右侧栏（或右侧栏的 + 菜单）出现「文件 / Git / 任务管理 / 浏览器」等面板
+- 设置里出现该插件的配置项（Side card）
+- 左栏底部不再出现「面试训练 · 需装 better-sidebar」提示
+
+装好之后，再按下一节安装本插件。
+
 ## 安装
 
 需要 DeepSeek Harness Web 和 Node.js 22.5 或更高版本。
