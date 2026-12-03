@@ -130,6 +130,17 @@ export function WorkspacePanel({ sessionId }) {
     setTab('current')
   }
 
+  // 「做这题」「下一道」等动作会发导航事件（tab=active + practiceId），
+  // 右侧栏这版需要自己订阅，否则后端切了练习、界面停在原地。
+  React.useEffect(() => interviewApi.subscribeWorkspaceNavigation((nextTab, context) => {
+    if (nextTab === 'active') {
+      if (context && context.practiceId) setCurrentPracticeId(context.practiceId)
+      setTab('current')
+      return
+    }
+    if (WORKSPACE_TABS.some((item) => item.id === nextTab)) setTab(nextTab)
+  }), [])
+
   return h('div', { className: 'di-workspace-inline' },
     h('div', { className: 'di-workspace-inline-tabs', role: 'tablist' },
       WORKSPACE_TABS.map((item) => h('button', {
