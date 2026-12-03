@@ -105,7 +105,13 @@ const INLINE_CSS = `.di-workspace-inline{display:flex;flex-direction:column;heig
 .di-workspace-inline-body>.di-card,.di-workspace-inline-body>.di-ledger,.di-workspace-inline-body>.di-lc-catalog{width:100%;margin-top:0;box-shadow:none}`
 
 export function installStyles() {
-  if (document.getElementById('dsh-interview-styles')) return
+  // 热更新时模块会重新执行，但 <style> 标签还在；必须刷新它的内容，
+  // 否则 CSS 永远停留在第一次加载的版本（JS 变了、样式不变）。
+  const existing = document.getElementById('dsh-interview-styles')
+  if (existing) {
+    existing.textContent = STYLE_TEXT + INLINE_CSS
+    return
+  }
   const style = document.createElement('style')
   style.id = 'dsh-interview-styles'
   style.textContent = STYLE_TEXT + INLINE_CSS
