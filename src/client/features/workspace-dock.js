@@ -130,6 +130,15 @@ export function WorkspacePanel({ sessionId }) {
   const setBoundPracticeId = bindState[1]
   const command = useCommand(sessionId)
   const run = (name, payload) => command.run(name, payload).catch(() => null)
+  const noticeState = React.useState(null)
+  const notice = noticeState[0]
+  const setNotice = noticeState[1]
+  const flash = (text, tone) => setNotice({ text, tone })
+  React.useEffect(() => {
+    if (!notice) return undefined
+    const timer = setTimeout(() => setNotice(null), 4000)
+    return () => clearTimeout(timer)
+  }, [notice])
 
   // 绑定状态以会话为准，面板自己不做真相。
   const refreshBinding = React.useCallback(() => {
@@ -141,12 +150,24 @@ export function WorkspacePanel({ sessionId }) {
   React.useEffect(() => { refreshBinding() }, [refreshBinding])
 
   const bindPractice = async (practiceId) => {
-    const result = await run('session.select', { practiceId })
-    if (result) { setBoundPracticeId(practiceId); setCurrentPracticeId(practiceId); setTab('current') }
+    try {
+      await command.run('session.select', { practiceId })
+      setBoundPracticeId(practiceId)
+      setCurrentPracticeId(practiceId)
+      setTab('current')
+      flash('已把这条练习绑定到当前会话', 'ok')
+    } catch (error) {
+      flash('绑定失败：' + ((error && error.message) || error), 'error')
+    }
   }
   const unbindPractice = async () => {
-    const result = await run('session.unbind', {})
-    if (result) setBoundPracticeId(null)
+    try {
+      await command.run('session.unbind', {})
+      setBoundPracticeId(null)
+      flash('已解除当前会话的练习绑定', 'ok')
+    } catch (error) {
+      flash('解绑失败：' + ((error && error.message) || error), 'error')
+    }
   }
   // 列表里点一条练习：切到「进行中」并展示它的详情，而不是在列表下方展开。
   const openPractice = (practice) => {

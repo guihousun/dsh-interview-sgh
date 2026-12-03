@@ -103,6 +103,9 @@ const INLINE_CSS = `.di-workspace-inline{display:flex;flex-direction:column;heig
 .di-workspace-inline-body .di-history-filters,
 .di-workspace-inline-body .di-history-scroll,
 .di-workspace-inline-body .di-lc-problems{margin-left:10px;margin-right:10px}
+.di-binding-notice{margin:8px 12px 0;padding:7px 12px;border-radius:8px;font-size:12px;border:1px solid transparent}
+.di-binding-notice.is-ok{border-color:var(--di-success-line);background:var(--di-success-soft);color:var(--di-success-ink)}
+.di-binding-notice.is-error{border-color:var(--di-danger-line);background:var(--di-danger-soft);color:var(--di-danger-ink)}
 .di-binding-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border:1px solid var(--di-line-2);border-radius:10px;background:var(--di-veil);font-size:12px}
 .di-binding-label{color:var(--di-ink-2)}
 .di-binding-ok{color:var(--di-success);font-weight:var(--di-weight-title)}
