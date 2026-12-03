@@ -62,36 +62,51 @@ export function apply(ctx) {
   // 要用 ctx.inject 等它的服务就绪；两个入口都指向同一个 registeredTab 状态，
   // 页签一旦注册成功，左栏底部入口就不再渲染。
   let registeredTab = false
+  let attempts = 0
 
-  function registerRightTab(hostCtx) {
-    if (registeredTab) return
+  // better-sidebar 的 client 半边在本插件之后加载，服务出现的时间不确定，
+  // 所以用「立即试 → 短轮询 → 侧栏渲染时再试」三条路径，谁先成就谁。
+  function registerRightTab() {
+    if (registeredTab) return true
     try {
-      const service = hostCtx.get('betterSidebar')
-      if (!service || typeof service.registerTab !== 'function') return
-      const dispose = service.registerTab({
-        id: 'dsh-interview:workspace',
-        title: '面试训练',
-        description: '进行中的练习、练习档案与力扣题库',
-        order: 110,
-        single: true,
-        component: (props) => h(WorkspacePanel, { sessionId: props && props.scope && props.scope.sessionId }),
-      })
-      if (typeof dispose === 'function' && typeof hostCtx.effect === 'function') hostCtx.effect(() => dispose)
-      registeredTab = true
+      const service = ctx.get('betterSidebar')
+      if (service && typeof service.registerTab === 'function') {
+        const dispose = service.registerTab({
+          id: 'dsh-interview:workspace',
+          title: '面试训练',
+          description: '进行中的练习、练习档案与力扣题库',
+          order: 110,
+          single: true,
+          component: (props) => h(WorkspacePanel, { sessionId: props && props.scope && props.scope.sessionId }),
+        })
+        if (typeof dispose === 'function' && typeof ctx.effect === 'function') ctx.effect(() => dispose)
+        registeredTab = true
+        console.info("[dsh-interview] 已注册右侧栏页签：面试训练")
+        return true
+      }
     } catch (error) {
       console.warn('dsh-interview: 右侧栏页签注册失败', error)
     }
+    return false
   }
 
-  if (typeof ctx.inject === 'function') {
-    ctx.inject(['betterSidebar'], (hostCtx) => registerRightTab(hostCtx))
+  function retryRegister() {
+    if (registerRightTab()) return
+    if (attempts >= 25) return
+    attempts += 1
+    setTimeout(retryRegister, 200)
   }
-  registerRightTab(ctx)
 
-  // 兜底入口：装了 better-sidebar 时它渲染为 null，不占位置。
+  retryRegister()
+
+  // 兜底入口：首次渲染时服务一定已就绪，先尝试注册再决定自己是否需要显示。
   slots.inject('sidebar.footer.action', () => slots.register(
     { name: 'sidebar.footer.action', id: 'interview-workspace', order: 20 },
-    (props) => (registeredTab ? null : h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions })),
+    (props) => {
+      registerRightTab()
+      if (registeredTab) return null
+      return h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions })
+    },
   ))
 
   slots.inject('conversation.input.dock', () => slots.register(
