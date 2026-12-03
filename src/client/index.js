@@ -10,7 +10,7 @@ import { InsightsCard, PracticeLibrary } from './features/practice-library.js'
 import { PracticeSetupCard } from './features/practice-config.js'
 import { TimelinePanel } from './features/timeline.js'
 import { LeetcodeCatalog } from './features/leetcode.js'
-import { WorkspaceSidebarEntry } from './features/workspace-dock.js'
+import { WorkspacePanel, WorkspaceSidebarEntry } from './features/workspace-dock.js'
 import { INTERVIEW_TOOL_NAMES } from '../protocol/interview-tool-names.js'
 import { installStyles } from './shared/styles.js'
 import { h, parseInteractionResult, toolCallState, toolErrorAudience, toolErrorMessage } from './shared/ui.js'
@@ -57,10 +57,33 @@ export function apply(ctx) {
     ))
   }
 
-  slots.inject('sidebar.footer.action', () => slots.register(
-    { name: 'sidebar.footer.action', id: 'interview-workspace', order: 20 },
-    (props) => h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions }),
-  ))
+  // 优先挂到右侧栏（better-sidebar 的页签），页面常驻、不遮挡会话；
+  // 没装 better-sidebar 时退回左栏底部的入口 + 模态。
+  let registeredTab = false
+  try {
+    const betterSidebar = ctx.get('betterSidebar')
+    if (betterSidebar && typeof betterSidebar.registerTab === 'function') {
+      const dispose = betterSidebar.registerTab({
+        id: 'dsh-interview:workspace',
+        title: '面试训练',
+        description: '进行中的练习、练习档案与力扣题库',
+        order: 110,
+        single: true,
+        component: (props) => h(WorkspacePanel, { sessionId: props && props.scope && props.scope.sessionId }),
+      })
+      if (typeof dispose === 'function' && typeof ctx.effect === 'function') ctx.effect(() => dispose)
+      registeredTab = true
+    }
+  } catch (error) {
+    console.warn('dsh-interview: 右侧栏页签注册失败，回退到底部入口', error)
+  }
+
+  if (!registeredTab) {
+    slots.inject('sidebar.footer.action', () => slots.register(
+      { name: 'sidebar.footer.action', id: 'interview-workspace', order: 20 },
+      (props) => h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions }),
+    ))
+  }
 
   slots.inject('conversation.input.dock', () => slots.register(
     { name: 'conversation.input.dock', id: 'interview-timeline', order: 25 },

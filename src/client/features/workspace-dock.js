@@ -114,3 +114,26 @@ export function WorkspaceDock({ sessionId, wide = true }) {
       ) : null,
     notice ? h('div', { className: 'di-local-toast', role: 'status' }, notice) : null)
 }
+
+/**
+ * 右侧栏内的常驻版本：没有遮罩、没有关闭按钮，由 better-sidebar 的页签容器承载。
+ * 只复用 WorkspaceContent 与页签定义，布局改成顶部横向页签，适配窄栏。
+ */
+export function WorkspacePanel({ sessionId }) {
+  const tabState = React.useState('active')
+  const tab = tabState[0]
+  const setTab = tabState[1]
+
+  return h('div', { className: 'di-workspace-inline' },
+    h('div', { className: 'di-workspace-inline-tabs', role: 'tablist' },
+      WORKSPACE_TABS.map((item) => h('button', {
+        key: item.id,
+        type: 'button',
+        role: 'tab',
+        'aria-selected': tab === item.id,
+        className: tab === item.id ? 'is-active' : '',
+        onClick: () => setTab(item.id),
+      }, h(Icon, { name: item.icon, size: 14 }), h('span', null, item.label)))),
+    h('div', { className: 'di-workspace-inline-body' },
+      h(WorkspaceContent, { tab, sessionId, practiceId: null })))
+}

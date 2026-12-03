@@ -91,10 +91,18 @@ body[data-ds-dark-theme]{--di-py-bg:#1e1e1e;--di-py-text:#d4d4d4;--di-py-gutter:
 @media(max-width:520px){.di-lc-row.is-selectable{grid-template-columns:20px 18px 24px minmax(0,1fr) 44px 64px;gap:6px}}
 `
 
+const INLINE_CSS = `.di-workspace-inline{display:flex;flex-direction:column;height:100%;min-height:0;font-family:"Segoe UI Variable","Segoe UI","Microsoft YaHei",sans-serif;color:var(--di-ink)}
+.di-workspace-inline-tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--di-line);background:var(--di-veil);flex:0 0 auto}
+.di-workspace-inline-tabs button{appearance:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:6px 10px;background:transparent;color:var(--di-muted);font:inherit;font-size:12px;cursor:pointer}
+.di-workspace-inline-tabs button:hover{background:var(--di-sunken);color:var(--di-ink)}
+.di-workspace-inline-tabs button.is-active{background:var(--di-accent-soft);color:var(--di-accent)}
+.di-workspace-inline-body{flex:1 1 auto;min-height:0;overflow:auto;padding:12px}
+.di-workspace-inline-body>.di-card,.di-workspace-inline-body>.di-ledger,.di-workspace-inline-body>.di-lc-catalog{width:100%;margin-top:0;box-shadow:none}`
+
 export function installStyles() {
   if (document.getElementById('dsh-interview-styles')) return
   const style = document.createElement('style')
   style.id = 'dsh-interview-styles'
-  style.textContent = STYLE_TEXT
+  style.textContent = STYLE_TEXT + INLINE_CSS
   document.head.appendChild(style)
 }
