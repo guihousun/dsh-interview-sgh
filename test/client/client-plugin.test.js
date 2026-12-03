@@ -67,7 +67,8 @@ test('Client 只使用 DSH 当前会话身份且不共享练习游标', () => {
   assert.doesNotMatch(source, /sessionId\s*\|\|\s*['"]global['"]/)
   assert.doesNotMatch(leetcode, /sessionId\s*=\s*['"]global['"]/)
   assert.match(source, /sessionId: props\.sessionId/)
-  assert.match(source, /useSessions: props\.useSessions/)
+  // 强依赖 better-sidebar：缺少时只提示安装，不再提供降级工作台
+  assert.match(source, /MissingDependencyEntry/)
 })
 
 test('工具视图只按结构化 artifact 渲染用户可见卡片', () => {

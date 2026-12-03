@@ -22,6 +22,27 @@ function WorkspaceContent({ tab, sessionId, practiceId, currentPracticeId, onOpe
   return null
 }
 
+const INSTALL_HINT = [
+  '面试训练需要 dsh-better-sidebar 插件才能使用。',
+  '',
+  '安装方式：',
+  '· 插件市场搜索 dsh-better-sidebar 安装，然后重启 DSH；',
+  '· 或命令行：dsh plugin --profile <你的 profile> add dsh-better-sidebar',
+  '',
+  '装好后「面试训练」会出现在右侧栏的面板列表里。',
+].join('\n')
+
+// 缺少 better-sidebar 时的提示入口：只告诉用户怎么装，不提供降级界面。
+export function MissingDependencyEntry({ wide = true }) {
+  return h('button', {
+    type: 'button',
+    className: 'di-workspace-entry',
+    title: '需要安装 dsh-better-sidebar',
+    'aria-label': '面试训练需要安装 dsh-better-sidebar',
+    onClick: () => { try { window.alert(INSTALL_HINT) } catch {} },
+  }, h(Icon, { name: 'alert', size: wide ? 16 : 18 }), wide ? h('span', null, '面试训练 · 需装 better-sidebar') : null)
+}
+
 export function WorkspaceSidebarEntry({ wide = true, useSessions }) {
   const sessionId = useSessions(currentInterviewSession)
   return h(WorkspaceDock, { sessionId, wide })

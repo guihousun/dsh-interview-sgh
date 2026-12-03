@@ -82,5 +82,13 @@
   "dependencies": {
     "mammoth": "1.13.0",
     "unpdf": "1.8.1"
+  },
+  "peerDependencies": {
+    "dsh-better-sidebar": ">=0.32.0"
+  },
+  "peerDependenciesMeta": {
+    "dsh-better-sidebar": {
+      "optional": false
+    }
   }
 }

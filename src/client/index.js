@@ -10,7 +10,7 @@ import { InsightsCard, PracticeLibrary } from './features/practice-library.js'
 import { PracticeSetupCard } from './features/practice-config.js'
 import { TimelinePanel } from './features/timeline.js'
 import { LeetcodeCatalog } from './features/leetcode.js'
-import { WorkspacePanel, WorkspaceSidebarEntry } from './features/workspace-dock.js'
+import { MissingDependencyEntry, WorkspacePanel, WorkspaceSidebarEntry } from './features/workspace-dock.js'
 import { INTERVIEW_TOOL_NAMES } from '../protocol/interview-tool-names.js'
 import { installStyles } from './shared/styles.js'
 import { h, parseInteractionResult, toolCallState, toolErrorAudience, toolErrorMessage } from './shared/ui.js'
@@ -105,7 +105,8 @@ export function apply(ctx) {
     (props) => {
       registerRightTab()
       if (registeredTab) return null
-      return h(WorkspaceSidebarEntry, { wide: props.wide, useSessions: props.useSessions })
+      // 强依赖：没有 better-sidebar 时不提供降级界面，只提示安装。
+      return h(MissingDependencyEntry, { wide: props.wide })
     },
   ))
 

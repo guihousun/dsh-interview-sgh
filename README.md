@@ -117,13 +117,15 @@ node scripts/import-leetcode-reference.mjs --notes "D:\path\to\Hot100_题解" --
 |---|---|---|
 | DSH | 0.2.2-rc.5 及以上 | 在桌面版 0.2.2-rc.5 上开发与验证 |
 | Node.js | 22.5+ | 宿主自带，插件不改运行环境 |
-| `dsh-better-sidebar` | **可选**，但强烈推荐 | 装了才能以**右侧栏常驻页签**的形式使用；没装会自动退回左栏底部入口 + 弹出式工作台 |
+| **`dsh-better-sidebar`** | **必需**（peerDependency） | 「面试训练」以右侧栏常驻页签的形式提供；未安装时入口只显示安装提示，不提供降级界面 |
 | Python | 不需要 | 插件本身不依赖 Python，题库与练习数据都存在 DSH 自己的 SQLite 里 |
 
-**关于 better-sidebar**：插件启动时会探测 `ctx.get('betterSidebar')`——
+安装顺序：**先装 `dsh-better-sidebar`，再装本插件**，然后重启 DSH。若只装了本插件，左栏底部会出现一行「面试训练 · 需装 better-sidebar」，点它会显示安装指引。
 
-- **装了**：注册一个右侧栏页签「面试训练」，包含 进行中 / 练习 / 题库 三个子页签、会话绑定条、以及「做这题」后的跳转。
-- **没装**：自动退回左栏底部的入口按钮，点开是一个浮动工作台窗口。列表、题库、AI 引导、作答与点评都能用，但**「进行中」页和绑定条在浮动版里尚未接全**（那部分是按右侧栏版布局实现的）。想让两端完全一致，可以提 issue 或用 PR 补齐。
+```bash
+dsh plugin --profile <你的 profile> add dsh-better-sidebar
+dsh plugin --profile <你的 profile> add github:guihousun/dsh-interview-sgh
+```
 
 ## 安装
 
