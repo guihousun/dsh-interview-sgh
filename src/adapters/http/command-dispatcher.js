@@ -159,6 +159,11 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
       })
       return current.result
     }
+    case 'practice.rename': {
+      const result = await application.renamePractice(payload.practiceId, payload.title)
+      refreshAgentTools(eventBridge, sessionId)
+      return result
+    }
     case 'practice.update': {
       const result = await application.updatePractice(payload.practiceId, practiceInput(payload))
       refreshAgentTools(eventBridge, sessionId)

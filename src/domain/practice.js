@@ -79,7 +79,12 @@ function practiceIdentity(definition, config) {
     return { topic: config.topic, source: { kind: 'topic', content: config.topic } }
   }
   if (definition.configuration === 'catalog') {
-    return { topic: LEETCODE_TOP_100_SOURCE.name, source: { kind: 'catalog', content: LEETCODE_TOP_100_SOURCE.url } }
+    // 一次力扣练习是一组题（专题 + 难度范围），名字按专题拼，避免用首题命名。
+    const parts = []
+    if (config.category) parts.push(config.category)
+    if (Array.isArray(config.difficulties) && config.difficulties.length) parts.push(config.difficulties.join('+'))
+    const topic = parts.length ? parts.join(' · ') : LEETCODE_TOP_100_SOURCE.name
+    return { topic, source: { kind: 'catalog', content: LEETCODE_TOP_100_SOURCE.url } }
   }
   return { topic: definition.label, source: { kind: 'resume', content: config.resume } }
 }
@@ -104,14 +109,19 @@ export function createPractice({ id, mode, config, now }) {
   }
 }
 
+export function renamePractice(practice, { title, now }) {
+  assertDomain(practice && typeof practice === 'object', 'PRACTICE_REQUIRED', '练习不能为空')
+  const text = typeof title === 'string' ? title.trim() : ''
+  assertDomain(text.length > 0, 'INVALID_PRACTICE_TITLE', '练习名称不能为空')
+  assertDomain(text.length <= 60, 'INVALID_PRACTICE_TITLE', '练习名称最多 60 个字')
+  return withUpdatedAt(practice, now, { title: text })
+}
+
 export function updatePractice(practice, { mode, config, now }) {
   assertDomain(practice && typeof practice === 'object', 'PRACTICE_REQUIRED', '练习不能为空')
   const definition = modeDefinition(mode)
   const normalizedConfig = normalizeConfiguration(definition, config)
-  const currentLeetcode = mode === 'leetcode' ? practice.questions?.[0]?.leetcode : null
-  const identity = currentLeetcode
-    ? { topic: currentLeetcode.title, source: { kind: 'leetcode', content: currentLeetcode.url } }
-    : practiceIdentity(definition, normalizedConfig)
+  const identity = practiceIdentity(definition, normalizedConfig)
   return withUpdatedAt(practice, now, {
     mode,
     topic: identity.topic,
@@ -178,7 +188,6 @@ export function askQuestion(practice, { id, prompt, leetcode, hot100, now }) {
     practice: withUpdatedAt(practice, now, {
       questions: [...practice.questions, question],
       ...(normalizedLeetcode ? {
-        topic: normalizedLeetcode.title,
         source: { kind: 'leetcode', content: normalizedLeetcode.url },
       } : {}),
     }),

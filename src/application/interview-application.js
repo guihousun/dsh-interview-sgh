@@ -598,6 +598,13 @@ export class InterviewApplication {
     return this.#result('session-context', toSessionContextDto(drawn.binding, drawn.practice), drawn.binding)
   }
 
+  async renamePractice(practiceId, title) {
+    const now = this.clock.now()
+    const practice = renamePractice(await this.#practice(practiceId), { title, now })
+    await this.repository.commit({ practice })
+    return this.#result('practice-detail', toPracticeDetailDto(practice), null, { references: { practiceId: practice.id } })
+  }
+
   async updatePractice(practiceId, input) {
     const now = this.clock.now()
     const practice = updatePractice(await this.#practice(practiceId), { ...input, now })

@@ -80,7 +80,7 @@ function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, initialCod
   }
   return h('section', { className: 'di-detail', ref: detailRef },
     h('div', { className: 'di-detail-heading' },
-      h('h3', { className: 'di-ledger-title' }, practice.topic),
+      h('h3', { className: 'di-ledger-title' }, displayName(practice)),
       h('span', { className: 'di-meta' }, practice.mode === 'leetcode'
         ? `${practice.modeLabel} · ${leetcodeLanguageLabel(practice.config.language)} · ${leetcodeGuidanceLabel(practice.config.guidance)}`
         : `${practice.modeLabel} · ${practice.questionCount} 题 · ${practice.evaluatedCount} 次已评价 · 均分 ${practice.averageScore ?? '—'}`)),
@@ -162,6 +162,11 @@ function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, initialCod
     }) : h(Empty, { title: '这条练习还没有题目' }))
 }
 
+function displayName(practice) {
+  const base = practice.title || practice.topic
+  return practice.questionCount > 1 ? `${base} · ${practice.questionCount} 题` : base
+}
+
 export function PracticeLibrary({
   sessionId,
   initialPracticeId = null,
@@ -212,6 +217,14 @@ export function PracticeLibrary({
     setSelectedId(session.practice.id)
   }
   const run = (name, payload) => command.run(name, payload).catch(() => null)
+  const renamePractice = async (practice) => {
+    const next = window.prompt('给这次练习起个名字（取消则保留原名）', practice.title || practice.topic)
+    if (next === null) return
+    const title = next.trim()
+    if (!title) return
+    await run('practice.rename', { practiceId: practice.id, title })
+    setSelectedId(practice.id)
+  }
   const createPractice = async (payload) => {
     const result = await run('session.start', payload)
     if (!result) return
@@ -246,7 +259,7 @@ export function PracticeLibrary({
     ? { title: '没有进行中的练习', detail: '新建练习后会显示在这里。' }
     : { title: '练习档案为空', detail: '结束练习后会归档到这里。' }
   const rows = visiblePractices.map((practice) => h('tr', { key: practice.id, className: visibleSelectedId === practice.id ? 'is-selected' : '' },
-    h('td', null, h('button', { className: 'di-history-topic', onClick: () => setSelectedId(visibleSelectedId === practice.id ? null : practice.id) }, practice.topic)),
+    h('td', null, h('button', { className: 'di-history-topic', onClick: () => setSelectedId(visibleSelectedId === practice.id ? null : practice.id) }, displayName(practice))),
     h('td', null, h('span', { className: `di-mode-badge is-${practice.mode}` }, practice.modeLabel)),
     h('td', { className: 'di-history-time' }, dateText(practice.updatedAt)),
     h('td', null, h('span', {
@@ -261,6 +274,7 @@ export function PracticeLibrary({
         onClick: () => activate(practice),
       }, h(Icon, { name: 'swap' })),
       h(Button, { className: 'di-icon-button is-delete', title: '删除', 'aria-label': `删除${practice.topic}`, onClick: () => setConfirmingId(practice.id) }, h(Icon, { name: 'trash' })),
+      h(Button, { className: 'di-icon-button', title: '重命名', 'aria-label': `重命名${practice.topic}`, onClick: () => renamePractice(practice) }, h('span', { 'aria-hidden': 'true' }, '✎')),
       h(Button, { className: 'di-icon-button', title: '导出', 'aria-label': `导出${practice.topic}`, onClick: () => exportOne(practice) }, h(Icon, { name: 'download' }))))))
 
   return h('section', { className: 'di-ledger di-history', 'aria-label': title },

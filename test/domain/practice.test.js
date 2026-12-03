@@ -183,7 +183,8 @@ test('刷力扣题目只能引用固定题库并保留规范元数据', () => {
     now: 2,
   })
   practice = asked.practice
-  assert.equal(practice.topic, '两数之和')
+  assert.equal(practice.topic, 'LeetCode 热题 100')   // 加题不改练习名
+  assert.equal(practice.questions[0].leetcode.title, '两数之和')
   assert.deepEqual(practice.source, { kind: 'leetcode', content: 'https://leetcode.cn/problems/two-sum/' })
   assert.deepEqual(asked.question.leetcode, {
     id: '1',

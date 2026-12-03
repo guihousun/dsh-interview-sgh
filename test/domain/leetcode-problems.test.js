@@ -82,7 +82,8 @@ test('自定义题目按原样保存元数据并参与刷题汇总', () => {
     leetcode: { number: '剑指 Offer 09', title: '用两个栈实现队列', custom: true }, now: 2,
   })
   assert.equal(asked.question.leetcode.custom, true)
-  assert.equal(asked.practice.topic, '用两个栈实现队列')
+  assert.equal(asked.practice.topic, 'LeetCode 热题 100')   // 练习名保持专题不变
+  assert.equal(asked.question.leetcode.title, '用两个栈实现队列')
   assert.match(asked.practice.source.content, /problemset\/\?search=/)
 })
 
