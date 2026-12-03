@@ -181,14 +181,15 @@ export function PracticeLibrary({
   const [downloads, setDownloads] = React.useState([])
   const [creating, setCreating] = React.useState(false)
   const [showOlder, setShowOlder] = React.useState(false)
+  const [statusFilter, setStatusFilter] = React.useState(statusScope === 'completed' ? 'completed' : 'active')
   const [advancedSession, setAdvancedSession] = React.useState(null)
   const command = useCommand(sessionId)
-  const effectiveStatus = statusScope === 'active' ? 'active' : 'completed'
+  const effectiveStatus = statusFilter === 'all' ? undefined : statusFilter
   const normalizedQuery = queryText.trim()
   const modeFilter = PRACTICE_MODE_OPTIONS.some((option) => option.value === mode) ? mode : undefined
-  const filters = { query: normalizedQuery || undefined, mode: modeFilter, status: effectiveStatus }
+  const filters = { query: normalizedQuery || undefined, mode: modeFilter, ...(effectiveStatus ? { status: effectiveStatus } : {}) }
   const list = useInterviewQuery(
-    `practices:${normalizedQuery}:${modeFilter || 'all'}:${effectiveStatus}`,
+    `practices:${normalizedQuery}:${modeFilter || 'all'}:${effectiveStatus || 'all'}`,
     () => interviewApi.practices(filters),
     [normalizedQuery, modeFilter, effectiveStatus],
     { cache: false },
@@ -198,9 +199,9 @@ export function PracticeLibrary({
   // 进行中容易堆积长期不动的练习：近 7 天的直接列出，更早的默认折叠。
   const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000
   const freshCutoff = Date.now() - SEVEN_DAYS
-  const recentPractices = statusScope === 'active' ? practices.filter((item) => (item.updatedAt || 0) >= freshCutoff) : practices
-  const olderPractices = statusScope === 'active' ? practices.filter((item) => (item.updatedAt || 0) < freshCutoff) : []
-  const visiblePractices = statusScope === 'active' && !showOlder ? recentPractices : practices
+  const recentPractices = effectiveStatus === 'active' ? practices.filter((item) => (item.updatedAt || 0) >= freshCutoff) : practices
+  const olderPractices = effectiveStatus === 'active' ? practices.filter((item) => (item.updatedAt || 0) < freshCutoff) : []
+  const visiblePractices = effectiveStatus === 'active' && !showOlder ? recentPractices : practices
   const advancedPractice = advancedSession?.session?.practice
   const advancePending = advancedPractice?.id === selectedId && advancedPractice.status === effectiveStatus && (!modeFilter || advancedPractice.mode === modeFilter)
   const visibleSelectedId = practices.some((practice) => practice.id === selectedId) || advancePending ? selectedId : null
@@ -284,6 +285,11 @@ export function PracticeLibrary({
     allowCreate && creating ? h(PracticeConfigForm, { busy: command.busy === 'session.start', onSubmit: createPractice, onCancel: () => setCreating(false) }) : null,
     h('div', { className: 'di-history-filters' },
       h('input', { className: 'di-input', value: queryText, onChange: (event) => setQueryText(event.target.value), placeholder: '搜索练习主题', 'aria-label': '搜索练习主题' }),
+      h(Select, { className: 'di-history-status-select', value: statusFilter, options: [
+        { value: 'active', label: '进行中' },
+        { value: 'completed', label: '已完成' },
+        { value: 'all', label: '全部状态' },
+      ], onChange: setStatusFilter }),
       h(Select, { className: 'di-history-mode-select', value: mode, options: [{ value: '', label: '全部模式' }, ...PRACTICE_MODE_OPTIONS], onChange: setMode, 'aria-label': '筛选模式' })),
     h(ErrorNotice, null, list.error),
     downloads.length ? h('div', { className: 'di-notice' }, downloads.map((file) =>

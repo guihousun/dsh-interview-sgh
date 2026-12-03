@@ -8,16 +8,12 @@ import { currentInterviewSession } from '../shared/current-session.js'
 
 const WORKSPACE_TABS = Object.freeze([
   { id: 'active', label: '进行中', icon: 'clock' },
-  { id: 'library', label: '练习档案', icon: 'archive' },
   { id: 'leetcode', label: '题库', icon: 'flame' },
 ])
 
 function WorkspaceContent({ tab, sessionId, practiceId }) {
   if (tab === 'active') return h(PracticeLibrary, {
-    sessionId, initialPracticeId: practiceId, statusScope: 'active', title: '进行中', allowCreate: true,
-  })
-  if (tab === 'library') return h(PracticeLibrary, {
-    sessionId, statusScope: 'completed', title: '练习档案', allowCreate: false,
+    sessionId, initialPracticeId: practiceId, statusScope: 'active', title: '练习', allowCreate: true,
   })
   if (tab === 'leetcode') return h(LeetcodeCatalog, { sessionId })
   return null
