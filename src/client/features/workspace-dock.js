@@ -13,8 +13,8 @@ const WORKSPACE_TABS = Object.freeze([
   { id: 'leetcode', label: '题库', icon: 'flame' },
 ])
 
-function WorkspaceContent({ tab, sessionId, practiceId, currentPracticeId, onOpenPractice, boundPracticeId, onBind, onUnbind }) {
-  if (tab === 'current') return h(PracticeCurrent, { practiceId: currentPracticeId, sessionId, boundPracticeId, onBind, onUnbind })
+function WorkspaceContent({ tab, sessionId, practiceId, currentPracticeId, onOpenPractice, boundPracticeId, onBind, onUnbind, preview, onAdvanced }) {
+  if (tab === 'current') return h(PracticeCurrent, { practiceId: currentPracticeId, sessionId, boundPracticeId, onBind, onUnbind, preview, onAdvanced })
   if (tab === 'active') return h(PracticeLibrary, {
     sessionId, initialPracticeId: practiceId, statusScope: 'active', title: '练习', allowCreate: true, onOpenPractice,
   })
@@ -125,6 +125,9 @@ export function WorkspacePanel({ sessionId }) {
   const currentState = React.useState(null)
   const currentPracticeId = currentState[0]
   const setCurrentPracticeId = currentState[1]
+  const previewState = React.useState(null)
+  const preview = previewState[0]
+  const setPreview = previewState[1]
   const bindState = React.useState(null)
   const boundPracticeId = bindState[0]
   const setBoundPracticeId = bindState[1]
@@ -149,6 +152,15 @@ export function WorkspacePanel({ sessionId }) {
   }, [sessionId])
   React.useEffect(() => { refreshBinding() }, [refreshBinding])
 
+  // 「下一题」直接带回新的练习详情：立刻渲染，不再回查接口。
+  const advancePractice = (next) => {
+    if (!next || !next.practice || !next.practice.id) return
+    setPreview(next)
+    setCurrentPracticeId(next.practice.id)
+    setTab('current')
+    refreshBinding()
+  }
+
   const bindPractice = async (practiceId) => {
     try {
       await command.run('session.select', { practiceId })
@@ -171,6 +183,7 @@ export function WorkspacePanel({ sessionId }) {
   }
   // 列表里点一条练习：切到「进行中」并展示它的详情，而不是在列表下方展开。
   const openPractice = (practice) => {
+    setPreview(null)
     setCurrentPracticeId(practice.id)
     setTab('current')
   }
@@ -197,5 +210,5 @@ export function WorkspacePanel({ sessionId }) {
         onClick: () => setTab(item.id),
       }, h(Icon, { name: item.icon, size: 14 }), h('span', null, item.label)))),
     h('div', { className: 'di-workspace-inline-body' },
-      h(WorkspaceContent, { tab, sessionId, practiceId: null, currentPracticeId, onOpenPractice: openPractice, boundPracticeId, onBind: bindPractice, onUnbind: unbindPractice })))
+      h(WorkspaceContent, { tab, sessionId, practiceId: null, currentPracticeId, onOpenPractice: openPractice, boundPracticeId, onBind: bindPractice, onUnbind: unbindPractice, preview, onAdvanced: advancePractice })))
 }

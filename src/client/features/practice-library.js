@@ -162,11 +162,13 @@ export function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, ini
     }) : h(Empty, { title: '这条练习还没有题目' }))
 }
 
-export function PracticeCurrent({ practiceId, sessionId, onDeleted, boundPracticeId, onBind, onUnbind }) {
+export function PracticeCurrent({ practiceId, sessionId, onDeleted, onAdvanced, preview, boundPracticeId, onBind, onUnbind }) {
+  // preview 是「下一题」等命令直接返回的练习详情：有它就不必再查一次接口。
+  const cached = preview && preview.practice && preview.practice.id === practiceId ? preview.practice : null
   const detail = useInterviewQuery(
-    `practice-current:${practiceId || 'none'}`,
-    () => (practiceId ? interviewApi.practice(practiceId) : Promise.resolve(null)),
-    [practiceId],
+    `practice-current:${practiceId || 'none'}:${cached ? 'preview' : 'fetch'}`,
+    () => (cached ? Promise.resolve({ resource: { data: cached } }) : practiceId ? interviewApi.practice(practiceId) : Promise.resolve(null)),
+    [practiceId, Boolean(cached)],
     { cache: false },
   )
   const bound = Boolean(boundPracticeId)
@@ -180,11 +182,11 @@ export function PracticeCurrent({ practiceId, sessionId, onDeleted, boundPractic
 
   if (!practiceId) return h('div', { className: 'di-current-empty' }, notice,
     h(Empty, { title: '还没有正在进行的练习', detail: '到「练习」里点一条练习预览，再点「绑定到当前会话」。' }))
-  const practice = detail.data?.resource?.data
-  if (detail.error) return h(ErrorNotice, null, detail.error)
+  const practice = cached || detail.data?.resource?.data
+  if (detail.error && !cached) return h(ErrorNotice, null, detail.error)
   if (!practice) return h(Loading, { label: '正在读取练习…' })
   return h('section', { className: 'di-ledger di-current' }, notice,
-    h(PracticeDetail, { practice, sessionId, onDeleted }))
+    h(PracticeDetail, { practice, sessionId, onDeleted, onAdvanced }))
 }
 
 function displayName(practice) {
