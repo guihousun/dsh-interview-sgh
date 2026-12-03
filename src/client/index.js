@@ -75,7 +75,7 @@ export function apply(ctx) {
           id: 'dsh-interview:workspace',
           title: '面试训练',
           description: '进行中的练习、练习档案与力扣题库',
-          order: 110,
+          order: 40,
           single: true,
           component: (props) => h(WorkspacePanel, { sessionId: props && props.scope && props.scope.sessionId }),
         })
