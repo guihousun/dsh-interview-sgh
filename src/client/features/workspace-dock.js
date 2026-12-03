@@ -7,7 +7,7 @@ import { h, Icon } from '../shared/ui.js'
 import { currentInterviewSession } from '../shared/current-session.js'
 
 const WORKSPACE_TABS = Object.freeze([
-  { id: 'active', label: '进行中', icon: 'clock' },
+  { id: 'active', label: '练习', icon: 'clock' },
   { id: 'leetcode', label: '题库', icon: 'flame' },
 ])
 

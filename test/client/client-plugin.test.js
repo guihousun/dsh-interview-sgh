@@ -264,7 +264,7 @@ test('工作台把进行中与已完成合并为一个列表，用状态筛选�
   const entry = readFileSync(new URL('../../src/client/index.js', import.meta.url), 'utf8')
   const interactionArtifact = readFileSync(new URL('../../src/application/interaction-artifact.js', import.meta.url), 'utf8')
 
-  assert.match(workspace, /id: 'active', label: '进行中'/)
+  assert.match(workspace, /id: 'active', label: '练习'/)
   assert.match(workspace, /statusScope: 'active'/)
   assert.doesNotMatch(workspace, /label: '当前练习'/)
   assert.doesNotMatch(workspace, /LiveInterviewCard/)
