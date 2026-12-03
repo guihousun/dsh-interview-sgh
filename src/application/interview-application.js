@@ -223,6 +223,12 @@ export class InterviewApplication {
     return this.#result('session-context', toSessionContextDto(binding, practice), binding)
   }
 
+  async unbindAtomicPractice(sessionId) {
+    const id = requiredId(sessionId, 'sessionId')
+    await this.repository.clearSessionBinding(id)
+    return this.#result('session-context', toSessionContextDto(null, null))
+  }
+
   async bindAtomicPractice(sessionId, practiceId) {
     const now = this.clock.now()
     const practice = await this.#practice(practiceId)

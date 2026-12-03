@@ -103,6 +103,12 @@ const INLINE_CSS = `.di-workspace-inline{display:flex;flex-direction:column;heig
 .di-workspace-inline-body .di-history-filters,
 .di-workspace-inline-body .di-history-scroll,
 .di-workspace-inline-body .di-lc-problems{margin-left:10px;margin-right:10px}
+.di-binding-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border:1px solid var(--di-line-2);border-radius:10px;background:var(--di-veil);font-size:12px}
+.di-binding-label{color:var(--di-ink-2)}
+.di-binding-ok{color:var(--di-success);font-weight:var(--di-weight-title)}
+.di-binding-hint{color:var(--di-faint);font-size:11px}
+.di-binding-action{height:26px;padding:0 10px;border-radius:8px;font-size:12px}
+.di-current-empty{display:flex;flex-direction:column;gap:12px}
 /* AI 引导是 grid 容器，默认 min-width:auto 会被长内容撑出横向滚动；显式收口 */
 .di-guided-panel{grid-template-columns:minmax(0,1fr)}
 .di-guided-panel>*{min-width:0;max-width:100%}

@@ -2,6 +2,7 @@ import React from 'react'
 import { PracticeCurrent, PracticeLibrary } from './practice-library.js'
 import { LeetcodeCatalog } from './leetcode.js'
 import { interviewApi } from '../shared/api.js'
+import { useCommand } from '../shared/hooks.js'
 import { useInterviewQuery } from '../shared/hooks.js'
 import { h, Icon } from '../shared/ui.js'
 import { currentInterviewSession } from '../shared/current-session.js'
@@ -12,8 +13,8 @@ const WORKSPACE_TABS = Object.freeze([
   { id: 'leetcode', label: '题库', icon: 'flame' },
 ])
 
-function WorkspaceContent({ tab, sessionId, practiceId, currentPracticeId, onOpenPractice }) {
-  if (tab === 'current') return h(PracticeCurrent, { practiceId: currentPracticeId, sessionId })
+function WorkspaceContent({ tab, sessionId, practiceId, currentPracticeId, onOpenPractice, boundPracticeId, onBind, onUnbind }) {
+  if (tab === 'current') return h(PracticeCurrent, { practiceId: currentPracticeId, sessionId, boundPracticeId, onBind, onUnbind })
   if (tab === 'active') return h(PracticeLibrary, {
     sessionId, initialPracticeId: practiceId, statusScope: 'active', title: '练习', allowCreate: true, onOpenPractice,
   })
@@ -124,6 +125,29 @@ export function WorkspacePanel({ sessionId }) {
   const currentState = React.useState(null)
   const currentPracticeId = currentState[0]
   const setCurrentPracticeId = currentState[1]
+  const bindState = React.useState(null)
+  const boundPracticeId = bindState[0]
+  const setBoundPracticeId = bindState[1]
+  const command = useCommand(sessionId)
+  const run = (name, payload) => command.run(name, payload).catch(() => null)
+
+  // 绑定状态以会话为准，面板自己不做真相。
+  const refreshBinding = React.useCallback(() => {
+    interviewApi.session(sessionId).then((result) => {
+      const context = result && result.resource && result.resource.data
+      setBoundPracticeId(context && context.selected ? context.practice.id : null)
+    }).catch(() => {})
+  }, [sessionId])
+  React.useEffect(() => { refreshBinding() }, [refreshBinding])
+
+  const bindPractice = async (practiceId) => {
+    const result = await run('session.select', { practiceId })
+    if (result) { setBoundPracticeId(practiceId); setCurrentPracticeId(practiceId); setTab('current') }
+  }
+  const unbindPractice = async () => {
+    const result = await run('session.unbind', {})
+    if (result) setBoundPracticeId(null)
+  }
   // 列表里点一条练习：切到「进行中」并展示它的详情，而不是在列表下方展开。
   const openPractice = (practice) => {
     setCurrentPracticeId(practice.id)
@@ -152,5 +176,5 @@ export function WorkspacePanel({ sessionId }) {
         onClick: () => setTab(item.id),
       }, h(Icon, { name: item.icon, size: 14 }), h('span', null, item.label)))),
     h('div', { className: 'di-workspace-inline-body' },
-      h(WorkspaceContent, { tab, sessionId, practiceId: null, currentPracticeId, onOpenPractice: openPractice })))
+      h(WorkspaceContent, { tab, sessionId, practiceId: null, currentPracticeId, onOpenPractice: openPractice, boundPracticeId, onBind: bindPractice, onUnbind: unbindPractice })))
 }

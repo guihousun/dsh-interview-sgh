@@ -162,18 +162,28 @@ export function PracticeDetail({ practice, sessionId, onDeleted, onAdvanced, ini
     }) : h(Empty, { title: '这条练习还没有题目' }))
 }
 
-export function PracticeCurrent({ practiceId, sessionId, onDeleted }) {
+export function PracticeCurrent({ practiceId, sessionId, onDeleted, boundPracticeId, onBind, onUnbind }) {
   const detail = useInterviewQuery(
     `practice-current:${practiceId || 'none'}`,
     () => (practiceId ? interviewApi.practice(practiceId) : Promise.resolve(null)),
     [practiceId],
     { cache: false },
   )
-  if (!practiceId) return h(Empty, { title: '还没有正在进行的练习', detail: '到「练习」里点一条练习就开始。' })
+  const bound = Boolean(boundPracticeId)
+  const notice = h('div', { className: 'di-binding-bar' },
+    h('span', { className: 'di-binding-label' }, bound ? '当前会话已绑定练习' : '当前会话未绑定练习'),
+    bound && boundPracticeId === practiceId
+      ? h('span', { className: 'di-binding-ok' }, '✓ 就是这一条')
+      : h(Button, { className: 'di-binding-action', onClick: () => onBind && onBind(practiceId) }, '绑定到当前会话'),
+    bound ? h(Button, { className: 'di-binding-action', onClick: () => onUnbind && onUnbind() }, '解绑') : null,
+    h('span', { className: 'di-binding-hint' }, '绑定后模型才知道你在练哪条；只浏览不会绑定。'))
+
+  if (!practiceId) return h('div', { className: 'di-current-empty' }, notice,
+    h(Empty, { title: '还没有正在进行的练习', detail: '到「练习」里点一条练习预览，再点「绑定到当前会话」。' }))
   const practice = detail.data?.resource?.data
   if (detail.error) return h(ErrorNotice, null, detail.error)
   if (!practice) return h(Loading, { label: '正在读取练习…' })
-  return h('section', { className: 'di-ledger di-current' },
+  return h('section', { className: 'di-ledger di-current' }, notice,
     h(PracticeDetail, { practice, sessionId, onDeleted }))
 }
 

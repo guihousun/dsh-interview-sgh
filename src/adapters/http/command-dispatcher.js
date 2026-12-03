@@ -130,6 +130,8 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
       })
       return current.result
     }
+    case 'session.unbind':
+      return application.unbindAtomicPractice(sessionId)
     case 'session.select': {
       const result = await application.bindAtomicPractice(sessionId, payload.practiceId)
       dispatchAgent(eventBridge, sessionId, {
