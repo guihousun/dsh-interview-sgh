@@ -21,13 +21,13 @@ if (!existsSync(databasePath)) {
 
 const database = new DatabaseSync(databasePath, { readOnly: true })
 const rows = database.prepare(
-  "SELECT slug, language, kind, variant, payload_json FROM leetcode_learning_cache WHERE request_status = 'ready' ORDER BY slug, kind, language",
+  "SELECT cache_key, slug, language, kind, variant, fingerprint, payload_json FROM leetcode_learning_cache WHERE request_status = 'ready' ORDER BY slug, kind, language",
 ).all()
 
 const entries = rows.map((row) => {
   let payload = null
   try { payload = JSON.parse(row.payload_json) } catch { payload = null }
-  return { slug: row.slug, language: row.language, kind: row.kind, variant: row.variant, payload }
+  return { key: row.cache_key, slug: row.slug, language: row.language, kind: row.kind, variant: row.variant, fingerprint: row.fingerprint, payload }
 }).filter((entry) => entry.payload)
 
 const guidance = entries.filter((entry) => entry.kind === 'guidance')

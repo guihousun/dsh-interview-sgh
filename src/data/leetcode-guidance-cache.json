@@ -3,10 +3,12 @@
   "exportedAt": "2026-12-03",
   "guidance": [
     {
+      "key": "3sum:python:guidance:guided:5fd871eb0762b1252bbd6f4c287af5b302081b4eba14b117ac3f93527ae305aa",
       "slug": "3sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "5fd871eb0762b1252bbd6f4c287af5b302081b4eba14b117ac3f93527ae305aa",
       "payload": {
         "statement": "给你一个整数数组 nums，找出所有满足「三个下标 i、j、k 两两不同，且 nums[i] + nums[j] + nums[k] == 0」的三元组，并返回这些三元组。注意：答案里不能包含重复的三元组（数值组合相同就算重复，例如 [-1,0,1] 与 [0,1,-1] 是同一个），输出的先后顺序不做要求。",
         "guidanceIntro": "这道题的目标是让你自己想清楚两件事，而不是背模板。第一件是「语义」：什么叫下标互不相同、什么叫三元组不重复，为什么同一个数值组合可能被算出来好几次。第二件是「规模」：先亲手估一下三重枚举的运算量，确认它为什么不可行，再把「三个数的和为 0」这个要求逐步改写成你能用两个位置一起移动来完成的搜索，并说清楚每一步凭什么可以排除掉一整批候选。最后你要自己处理去重和边界，并逐个手工验证。",
@@ -92,10 +94,12 @@
       }
     },
     {
+      "key": "3sum:python:guidance:guided:b160b18f06b93be35f261812adac02f857c98658be52d9bb78f523dd361b21cf",
       "slug": "3sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "b160b18f06b93be35f261812adac02f857c98658be52d9bb78f523dd361b21cf",
       "payload": {
         "statement": "给你一个整数数组 nums ，判断是否存在三元组 [nums[i], nums[j], nums[k]] 满足 i != j、i != k 且 j != k ，同时还满足 nums[i] + nums[j] + nums[k] == 0 。请你返回所有和为 0 且不重复的三元组。\n\n注意：答案中不可以包含重复的三元组。",
         "guidanceIntro": "本题是「排序 + 对撞双指针」的入门样板：先想清楚三层枚举为什么必然超时，再理解固定第一个数之后剩下的两数之和为什么能用两个指针在 O(n) 内解决，最后把去重规则准确落到代码里。四步走完后，你应当能独立解释指针为什么只会单向移动。",
@@ -183,10 +187,12 @@
       }
     },
     {
+      "key": "binary-tree-inorder-traversal:python:guidance:guided:41e2ef2d60c6c32b628aece282a1c1e937a67f105cb536d3bacad2802b886841",
       "slug": "binary-tree-inorder-traversal",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "41e2ef2d60c6c32b628aece282a1c1e937a67f105cb536d3bacad2802b886841",
       "payload": {
         "statement": "给定一个二叉树的根节点 root，返回它的**中序遍历**结果（一个按中序顺序排列的节点值列表）。中序遍历的顺序是：先遍历左子树，再访问当前节点，最后遍历右子树；空树返回空列表。",
         "guidanceIntro": "目标是让你自己推出中序遍历的写法。四步：第一，把「中序」的顺序说清楚——对**每一个节点**都成立的那条规则，并用一棵三层的小树手推出结果；第二，想清楚为什么这里不能像数组那样顺序扫描，以及「先处理完整棵左子树」这件事对代码结构意味着什么；第三，写出递归函数，并用一句话说明每次调用结束之后结果列表里多了什么（也就是不变量）；第四，处理空树、单节点、只有左子或只有右子的退化情况，并说清递归的额外空间为什么和树高有关。",
@@ -274,10 +280,12 @@
       }
     },
     {
+      "key": "binary-tree-inorder-traversal:python:guidance:guided:1d6e307900b46afd51a77fdfb05dd584d8629fc30a25a6ece11b65f51b2e6d38",
       "slug": "binary-tree-inorder-traversal",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "1d6e307900b46afd51a77fdfb05dd584d8629fc30a25a6ece11b65f51b2e6d38",
       "payload": {
         "statement": "给定一棵二叉树的根节点 `root`，返回它的**中序遍历**结果：把每个节点的值按「左子树 → 根节点 → 右子树」的顺序排成一个列表。\n\n这条规则对**每一个节点**都成立：访问某个节点之前，必须先把它的整棵左子树走完；访问完它自己，再去走整棵右子树。树可以是空树（`root` 为 `null`），这时返回空列表。\n\n进阶：递归写法很简单，能否用非递归（迭代）的方式完成？",
         "guidanceIntro": "这道题练的是：在一棵树上按固定顺序走一遍，以及「走到最深处之后怎么回到上一层」这件事该怎么表达。它需要的预备认识很少——节点有左右孩子、空节点表示走到头——但它是后面几乎所有二叉树题的骨架。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码。",
@@ -356,10 +364,12 @@
       }
     },
     {
+      "key": "binary-tree-level-order-traversal:python:guidance:guided:fcfa1dfc9546b8f3b558ea8e9cc4a00abd0eb090dbf044b59b463385dc0146cf",
       "slug": "binary-tree-level-order-traversal",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "fcfa1dfc9546b8f3b558ea8e9cc4a00abd0eb090dbf044b59b463385dc0146cf",
       "payload": {
         "statement": "给你二叉树的根节点 root，返回它的**层序遍历**：从根所在层开始，逐层往下访问；同一层内从左到右。返回值是**二维列表**，每个子列表对应一层（例：`[[3],[9,20],[15,7]]`）。空树返回 `[]`。",
         "guidanceIntro": "目标是让你自己推出 BFS 分层遍历的写法。四步：第一，把返回值的形状抠清楚——为什么是二维列表、空树和单节点分别返回什么；第二，想清楚「按层」为什么不能靠一条递归路径自然得到，以及队列「先进先出」为什么正好合适；第三，回答关键问题「怎么知道当前这一层处理完了」——写出每轮用来固定次数的那个量，并说明不变量；第四，写出代码（空树、deque、孩子入队规则），再用空树、单节点、只有一侧孩子这些边界逐个验证。",
@@ -447,10 +457,12 @@
       }
     },
     {
+      "key": "binary-tree-level-order-traversal:python:guidance:guided:70c8af0e227c7d4829d267d1986127db8b4f94d6753860c7120239adbf764c2c",
       "slug": "binary-tree-level-order-traversal",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "70c8af0e227c7d4829d267d1986127db8b4f94d6753860c7120239adbf764c2c",
       "payload": {
         "statement": "输入一棵二叉树的根结点 root（0 到 2000 个结点，值在 -1000 到 1000），返回它的**层序遍历**结果：一个二维列表，第 i 个子列表放第 i 层的所有结点值，层内按从左到右排列。空树返回空列表 `[]`（不是 `[[]]`）。",
         "guidanceIntro": "任务是把树按「一层一组」输出。四步路线：拆解「二维结果」的形状和空树边界、用一个例子想清怎样在遍历中切出层边界、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清返回值的形状，再考虑用队列怎么走。",
@@ -535,10 +547,12 @@
       }
     },
     {
+      "key": "binary-tree-right-side-view:python:guidance:guided:cdb9f0684668e610d0c9d7bb3700445e9a4fef6639281672bbc0eb3a38580596",
       "slug": "binary-tree-right-side-view",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "cdb9f0684668e610d0c9d7bb3700445e9a4fef6639281672bbc0eb3a38580596",
       "payload": {
         "statement": "给定一棵二叉树的根节点 root，想象自己站在树的**右侧**，按**从顶部到底部**的顺序返回从右侧能看到的节点值。也就是说：每一层只看得见**最右边**的那个节点，结果的长度就是树的层数。",
         "guidanceIntro": "目标是让你自己推出「层序每层取最右」的做法。四步：第一，把「站在右侧看」翻译成一句关于每一层的话，并确认结果的长度等于什么；第二，先试试「一直沿着右孩子走」为什么不对，想出一个具体的反例；第三，回答「用队列逐层处理时，怎么能确定手中的节点就是本层最右」，写出分层要用到的那个量，并说明入队顺序为什么重要；第四，写出代码（空树、孩子入队、取最右的时机），再用空树、只有右子、最右节点来自左子树这些边界逐个验证。",
@@ -631,10 +645,12 @@
       }
     },
     {
+      "key": "climbing-stairs:python:guidance:guided:a611bb9f5f270b644d9c405237fcc112dd035e4a62da8b42b1b9a4adfbbd3af0",
       "slug": "climbing-stairs",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "a611bb9f5f270b644d9c405237fcc112dd035e4a62da8b42b1b9a4adfbbd3af0",
       "payload": {
         "statement": "每次可以上 1 阶或 2 阶，给定总阶数 n（1 到 45），返回从地面爬到第 n 阶一共有多少种不同的走法。走法按「每一步跨几阶」的顺序区分：先 1 后 2 与先 2 后 1 算两种。",
         "guidanceIntro": "任务是把「爬到第 n 阶有多少种走法」算出来。四步路线：拆解「不同走法」怎么区分、从「最后一步」反推出递推关系、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清 n=1、n=2 这两个最小情况各是几。",
@@ -713,10 +729,12 @@
       }
     },
     {
+      "key": "coin-change:python:guidance:guided:e897eade990dd084813c1bccbfd704880c77fa7ab7f7b40acca0560c528fe97a",
       "slug": "coin-change",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "e897eade990dd084813c1bccbfd704880c77fa7ab7f7b40acca0560c528fe97a",
       "payload": {
         "statement": "输入若干种硬币面额 coins（1 到 12 种，每种面额 ≥ 1）和目标金额 amount（0 到 10^4），每种硬币可以用无限多枚，返回凑出 amount 所需的**最少硬币枚数**；如果无论如何都凑不出，返回 -1。amount 为 0 时返回 0（不需要任何硬币）。",
         "guidanceIntro": "任务是求「凑出某个金额最少几枚硬币」。四步路线：拆解「最少枚数」和「凑不出」两种结果、从「最后一枚是谁」推出递推关系、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清 amount=0 和凑不出分别该返回什么。",
@@ -802,10 +820,12 @@
       }
     },
     {
+      "key": "combination-sum:python:guidance:guided:3d0389d48355d04a65c22b2bb3e921317e48257aaed1b1cc5fbfe10411d23447",
       "slug": "combination-sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "3d0389d48355d04a65c22b2bb3e921317e48257aaed1b1cc5fbfe10411d23447",
       "payload": {
         "statement": "给定一个**没有重复元素**的整数数组 `candidates`（每个数在 `2..40`）和目标值 `target`（`1..40`），找出所有**数字之和正好等于 target** 的组合，返回成「列表的列表」。\n\n三条规则要记清：\n\n- `candidates` 里的同一个数**可以重复使用任意多次**；\n- 两种组合只有在「每个数字被选了几次」不同时才算不同——所以 `[2,2,3]` 和 `[3,2,2]` 是**同一个**组合，不能重复返回；\n- 返回顺序任意。\n\n题目保证符合条件的不同组合少于 150 个。",
         "guidanceIntro": "这道题练的是「把一次挑选拆成一层一层的决定，并保证同一种结果只被生成一次」。它需要两个预备认识：组合和排列的区别，以及递归搜索时怎么在退回上一层时把现场恢复。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码。",
@@ -886,10 +906,12 @@
       }
     },
     {
+      "key": "container-with-most-water:python:guidance:guided:6fe32f7f343a8482c3e66c8802f50667a521c5f25ff3dac54f6baf7674763f88",
       "slug": "container-with-most-water",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "6fe32f7f343a8482c3e66c8802f50667a521c5f25ff3dac54f6baf7674763f88",
       "payload": {
         "statement": "给定一个长度为 n 的整数数组 height：第 i 条垂线的两个端点是 (i, 0) 和 (i, height[i])。请从中挑出两条线，使它们与 x 轴围成的容器能装最多的水，返回这个最大水量。容器不能倾斜，所以实际水面高度由两条线里较短的那条决定，宽度就是两条线下标的距离。",
         "guidanceIntro": "目标是让你自己推出「对撞双指针」，而不是记住一句口诀。四步：第一，把「容器能装多少水」翻译成一个可以逐项计算的公式，并找出容易被忽略的边界（高度含 0、两条线等高、最优解不在两端）；第二，估算「枚举所有两条线的组合」的运算量，确认它在本题规模下不可行；第三，想清楚如果从宽度最大的一对开始往中间收缩，每一步凭什么可以放心地丢掉某一侧的全部候选——这是本题真正的难点；第四，自己写出循环里的移动决策，并用几组手工推演逐个验证。",
@@ -973,10 +995,12 @@
       }
     },
     {
+      "key": "container-with-most-water:python:guidance:guided:337e816da1d6b7cb1945fb9b0d072dbac1e614be8415a960299d7d1c276d3f94",
       "slug": "container-with-most-water",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "337e816da1d6b7cb1945fb9b0d072dbac1e614be8415a960299d7d1c276d3f94",
       "payload": {
         "statement": "输入长度为 n（2 到 10^5）的整数数组 height，第 i 个数表示 x=i 处一根竖直挡板的高度。任选两根挡板与 x 轴围成一个「容器」，返回这些容器能装的最大水量（面积）。面积 = 两根挡板的水平距离 × 两板中较矮者的高度；数组本身不能改动。",
         "guidanceIntro": "任务是找出两根挡板能围出的最大面积。四步路线：拆解「面积由谁决定」、用一个具体数组想清怎样把不可能变好的组合整批跳过、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清决定面积的两个因素哪个更容易拖后腿。",
@@ -1057,10 +1081,12 @@
       }
     },
     {
+      "key": "convert-sorted-array-to-binary-search-tree:python:guidance:guided:0c0455ecd0a4e06b22f482d52113189e65e5fe2875aed47f219e3d5e06ead234",
       "slug": "convert-sorted-array-to-binary-search-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "0c0455ecd0a4e06b22f482d52113189e65e5fe2875aed47f219e3d5e06ead234",
       "payload": {
         "statement": "给你一个元素**已经按升序排好**的整数数组 nums（严格递增），请把它转换成一棵**高度平衡的二叉搜索树**（BST），返回树根。答案不唯一：只要同时满足「BST」和「高度平衡」两个条件，任何形状都会被接受。",
         "guidanceIntro": "目标是让你自己推出「取中点做根、左右递归」的建树过程。四步：第一，把两个条件抠清楚——BST 要求什么、高度平衡要求什么，并接受「答案不唯一」这件事；第二，想清楚如果随便挑一个元素当根会发生什么（为什么必须关心中点）；第三，给递归函数写一句话定义（它接收什么、返回什么），说明为什么「左边一段都比根小、右边一段都比根大」能自动成立，以及为什么这样做出来的树是平衡的；第四，写出递归（注意区间边界和不要用数组切片），再用单元素、两元素、奇数长度、偶数长度这些输入逐个验证。",
@@ -1144,10 +1170,12 @@
       }
     },
     {
+      "key": "convert-sorted-array-to-binary-search-tree:python:guidance:guided:5266ae040176fac79891441adf35a2dc4d8bddd606ddc9f1cc0c279f34af7755",
       "slug": "convert-sorted-array-to-binary-search-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "5266ae040176fac79891441adf35a2dc4d8bddd606ddc9f1cc0c279f34af7755",
       "payload": {
         "statement": "给定一个**严格递增**（已升序、无重复）的整数数组 `nums`，把它转换成**一棵高度平衡的二叉搜索树**，返回这棵树的根节点。\n\n两个约束同时成立：\n\n- **二叉搜索树（BST）**：任意节点的左子树里所有值都小于它，右子树里所有值都大于它；\n- **高度平衡**：每个节点左右两棵子树的高度差不超过 1。\n\n注意：答案**不唯一**——同样一组数，可以有多种符合条件的树，判题接受任意一种。",
         "guidanceIntro": "这道题给的是「一组已经排好序的数」，要你反过来造出一棵同时满足「搜索树」和「高度平衡」两个要求的二叉树。它考的不是遍历，而是「树的结构和有序序列之间是什么关系」。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码。",
@@ -1222,10 +1250,12 @@
       }
     },
     {
+      "key": "course-schedule:python:guidance:guided:0f0bce9f7f1e7f2f961a2de689698077791fdeca67fceff85f3ae662f10c305f",
       "slug": "course-schedule",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "0f0bce9f7f1e7f2f961a2de689698077791fdeca67fceff85f3ae662f10c305f",
       "payload": {
         "statement": "你必须修完 numCourses 门课（编号 0 到 numCourses−1）。prerequisites[i] = [a, b] 表示：**想学 a 必须先学完 b**。请判断是否有可能学完全部课程：可以返回 true，不可能返回 false。本质上就是问「这些依赖关系里有没有死循环」。",
         "guidanceIntro": "目标是让你自己推出「入度法拓扑排序（Kahn）」的做法。四步：第一，把 prerequisites[i] = [a, b] 的方向读准——谁是前置、谁是后继，并说清「可能」和「不可能」分别对应图的什么特征；第二，比较「直接枚举所有学习顺序」和「模拟上课」两种想法，想清楚为什么前者不可行；第三，回答「什么样的课现在就能学」，写出入度这个量的含义与算法的不变量，并说明最后怎么用它判断答案；第四，写出代码（建图方向、多起点入队、计数），再用无依赖、单链、二元环、三元环这些边界逐个验证。",
@@ -1311,10 +1341,12 @@
       }
     },
     {
+      "key": "course-schedule:python:guidance:guided:dbcf62555bb3bfbadc2d078192ec38899ef9ee32e58f7dec5ddb17b13c76bb02",
       "slug": "course-schedule",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "dbcf62555bb3bfbadc2d078192ec38899ef9ee32e58f7dec5ddb17b13c76bb02",
       "payload": {
         "statement": "必须修完 numCourses 门课（编号 0 到 numCourses−1）。prerequisites[i] = [a, b] 表示：想学 a 必须先学完 b。判断能否学完全部课程：能则返回 true，否则返回 false。课程之间可能有任意多条依赖，也可能完全没有任何依赖。",
         "guidanceIntro": "任务是判断这些「先修」要求能否被全部满足。四步路线：拆解输入方向与语义边界、从「挑能学的课」推导出可行结构、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先把依赖方向读准，再考虑怎么判断「卡住」。",
@@ -1397,10 +1429,12 @@
       }
     },
     {
+      "key": "daily-temperatures:python:guidance:guided:6cb154aa9c3c9225651f33922f00185a823c6adfa3e4c95b5d53e29e53cbd51f",
       "slug": "daily-temperatures",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "6cb154aa9c3c9225651f33922f00185a823c6adfa3e4c95b5d53e29e53cbd51f",
       "payload": {
         "statement": "输入整数数组 temperatures（1 到 10^5 天，温度在 30 到 100 之间），返回同样长度的数组 answer：answer[i] 表示「从第 i 天往后数，第一次出现更高温度是几天后」；如果后面再也不会更高，就填 0。注意「更高」是严格大于，同温不算。",
         "guidanceIntro": "任务是给每一天找出「下一次升温」要等几天。四步路线：拆解「严格更高」和「没有就填 0」、用一个例子想清怎样让一批天一起等着被结算、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清答案为什么可以一次扫描就填完。",
@@ -1485,10 +1519,12 @@
       }
     },
     {
+      "key": "decode-string:python:guidance:guided:635629447cbb4ff427ba6fabd7ed6b5dc0fdfdd92727c10ba243fbf167255905",
       "slug": "decode-string",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "635629447cbb4ff427ba6fabd7ed6b5dc0fdfdd92727c10ba243fbf167255905",
       "payload": {
         "statement": "给你一个经过编码的字符串 s，返回它解码后的字符串。编码规则是 k[encoded_string]：方括号里的内容要原样重复 k 次，k 一定是正整数。输入保证有效，方括号成对且格式正确，没有多余空格；原始数据里不含数字，数字只表示重复次数（所以不会出现 3a、2[4] 这种输入）。重复次数可以嵌套，比如 3[a2[c]] 表示 a 后面跟 2 个 c 组成一段，再把这段整体重复 3 次。",
         "examples": [
@@ -1579,10 +1615,12 @@
       }
     },
     {
+      "key": "decode-string:python:guidance:guided:d439eab25b1bbdc60c9eecbbafb609064dc4032f0943b5f1763a0bb190892d97",
       "slug": "decode-string",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "d439eab25b1bbdc60c9eecbbafb609064dc4032f0943b5f1763a0bb190892d97",
       "payload": {
         "statement": "输入一个合法的编码字符串 s（长度 1 到 30，只含小写字母、数字、方括号），按规则 k[内容] 把方括号里的内容重复 k 次解码，返回解码后的字符串。k 是 1 到 300 的正整数，可能多位；括号可以嵌套；括号外也可能有普通字母；解码后总长度不超过 10^5。",
         "guidanceIntro": "任务是按「括号内重复 k 次」的规则把编码还原成明文。四步路线：拆解 k[] 的含义与嵌套为什么会卡住、用一个嵌套例子想清怎样「先存档、后展开」、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清括号外字母和多位数分别怎么处理。",
@@ -1674,10 +1712,12 @@
       }
     },
     {
+      "key": "diameter-of-binary-tree:python:guidance:guided:f815bceb88f66d90aba776b43d7244ac9e5bf104ce6e02abbfe3ef92683803cd",
       "slug": "diameter-of-binary-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "f815bceb88f66d90aba776b43d7244ac9e5bf104ce6e02abbfe3ef92683803cd",
       "payload": {
         "statement": "给你一棵二叉树的根节点 root，返回这棵树的**直径**。直径指树中任意两个节点之间最长路径的**长度**，而长度按两节点之间的**边数**计（不是节点数）。这条最长路径可能经过根节点，也可能完全不经过它。",
         "guidanceIntro": "目标是让你自己推出「每个节点都当一次最高点」的做法。四步：第一，把「直径」的定义抠清楚——长度按边数还是节点数、单节点是多少、路径能不能不经过根；第二，想清楚「枚举所有点对」为什么慢，以及一条路径能不能被拆成更简单的结构；第三，回答「以某个节点为最高点的最长路径，能用它的左右子树里的什么信息算出来」，并说清递归函数要同时承担哪两件事（向上交什么、更新什么）；第四，写出代码并处理全局答案的更新方式，再用单节点、两节点、链状树这些边界逐个验证。",
@@ -1760,10 +1800,12 @@
       }
     },
     {
+      "key": "diameter-of-binary-tree:python:guidance:guided:ce6229cf894e4b5dc06828a13ad8559d0ac3a52e74ec41ae6537f3e537735735",
       "slug": "diameter-of-binary-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "ce6229cf894e4b5dc06828a13ad8559d0ac3a52e74ec41ae6537f3e537735735",
       "payload": {
         "statement": "给定一棵二叉树的根节点，返回这棵树的**直径**。\n\n直径的定义：树中**任意两个节点之间最长路径的长度**，而「长度」按这条路径跨过的**边数**计算（不是节点个数）。这条路径可能经过根节点，也可能完全藏在某棵子树里、不经过根。\n\n节点数范围 `1..10^4`，节点值不影响答案（本题只看结构）。",
         "guidanceIntro": "这道题练的是：把「树上任意两点间的最长路径」拆成「过某个点的两条下行链」，并学会在递归里做两件不同的事——一边把结果往上传，一边就地更新一个全局最优。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码。",
@@ -1837,10 +1879,12 @@
       }
     },
     {
+      "key": "find-all-anagrams-in-a-string:python:guidance:guided:8cb3e42cfccb874a84703037528c68763640b9572ab7e880551e04d5ac05b882",
       "slug": "find-all-anagrams-in-a-string",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "8cb3e42cfccb874a84703037528c68763640b9572ab7e880551e04d5ac05b882",
       "payload": {
         "statement": "给定两个字符串 s 和 p，找出 s 中所有「p 的异位词」子串，返回这些子串的起始索引（顺序不限）。异位词指字符种类和每种字符的个数都完全相同、只是排列顺序不同的字符串；起始索引是子串第一个字符在 s 中的下标。",
         "guidanceIntro": "目标是让你自己推出「定长窗口 + 计数比较」这个套路，而不是背代码。四步：先把「异位词」翻译成可逐项核对的判定标准，想清楚长度条件的作用；再估算「每个起点单独统计一次」的代价，确认它在本题规模下不可行；然后观察长度固定时相邻窗口之间到底差了什么，想清楚哪些信息可以接着用；最后自己设计计数结构的更新步骤，并用手工推演验证几个边界输入。",
@@ -1921,10 +1965,12 @@
       }
     },
     {
+      "key": "generate-parentheses:python:guidance:guided:b4d93bbd02c485e5bf7c80bc3413d938b252ab85d47c1d80f9d50ea2032f5d5e",
       "slug": "generate-parentheses",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "b4d93bbd02c485e5bf7c80bc3413d938b252ab85d47c1d80f9d50ea2032f5d5e",
       "payload": {
         "statement": "给定括号对数 `n`（`1 <= n <= 8`），返回**所有**由 `n` 对括号组成的、**有效**的括号组合（例如 `n = 3` 时共 5 个）。`n` 对括号正好构成长度 `2n` 的字符串，每个字符只能是 `(` 或 `)`，要求每个组合都合法，且重复的组合只出现一次，返回顺序不作要求。",
         "guidanceIntro": "这道题练的是「枚举所有方案，同时直接排除掉走不通的分支」。它需要两个预备概念：什么样的括号串算合法、以及递归搜索时怎么在退回上一层时把现场恢复回去。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码——每一步都由你主动点开。",
@@ -1997,10 +2043,12 @@
       }
     },
     {
+      "key": "group-anagrams:python:guidance:guided:dffa54f540c55a7f59c60a66a57ebd3fb75a912da6ef5b3816d835a34c9cf8c6",
       "slug": "group-anagrams",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "dffa54f540c55a7f59c60a66a57ebd3fb75a912da6ef5b3816d835a34c9cf8c6",
       "payload": {
         "statement": "给你一个字符串数组 strs，请把其中互为字母异位词的字符串分到同一组，返回所有分组。字母异位词指字母种类和数量都相同、只是顺序不同的字符串；分组内部与分组之间的顺序都可以任意。",
         "examples": [
@@ -2078,10 +2126,12 @@
       }
     },
     {
+      "key": "group-anagrams:python:guidance:guided:143fe28ea60c8f2a4b409d13f73d4db1ec0dc04a26194763cf90a2c77331cedb",
       "slug": "group-anagrams",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "143fe28ea60c8f2a4b409d13f73d4db1ec0dc04a26194763cf90a2c77331cedb",
       "payload": {
         "statement": "输入一个字符串数组 strs（1 到 10^4 个，每个长度 0 到 100，只含小写字母），把互为字母异位词的字符串放进同一组，返回「所有组的列表」，组的顺序和组内顺序都不限。字母异位词指字母种类与个数完全相同、只是排列顺序不同。空字符串单独成组。",
         "guidanceIntro": "任务是把互为异位词的字符串归成一组。四步路线：拆解「异位词」的判定标准、用一个具体数组想清怎样让同类自动落到同一堆、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清两个词怎样才算同一组。",
@@ -2167,10 +2217,12 @@
       }
     },
     {
+      "key": "implement-trie-prefix-tree:python:guidance:guided:a1dd14b37b53fce2c98a22f0e6abd23d62963bf4ffd4e0fb88ad865b1bd5b308",
       "slug": "implement-trie-prefix-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "a1dd14b37b53fce2c98a22f0e6abd23d62963bf4ffd4e0fb88ad865b1bd5b308",
       "payload": {
         "statement": "实现一个 Trie 类，支持四个操作：`Trie()` 初始化空树；`insert(word)` 把单词加入；`search(word)` 判断这个完整单词是否被插入过；`startsWith(prefix)` 判断是否存在某个已插入单词以 prefix 开头。search 与 startsWith 语义不同：前者要求「完整单词」，后者只要求「路径存在」。所有单词只含小写字母。",
         "guidanceIntro": "这道题考的是数据结构设计：把一堆字符串按前缀共享地存起来。四步路线：拆解接口与语义、从朴素存法推导出前缀共享、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先分清三个方法的判定标准，再考虑用什么结构存。",
@@ -2246,10 +2298,12 @@
       }
     },
     {
+      "key": "intersection-of-two-linked-lists:python:guidance:guided:b3ffdf51f072e171e13a0de70d9aa0a10c64570631da827991fc15786d71eb2b",
       "slug": "intersection-of-two-linked-lists",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "b3ffdf51f072e171e13a0de70d9aa0a10c64570631da827991fc15786d71eb2b",
       "payload": {
         "statement": "给你两条单链表的头节点 headA、headB，请找出并返回它们**相交的起始节点**；如果不相交，返回 None。注意「相交」指两条链**共享同一批节点对象**（内存里是同一个节点），而不是节点的值相同；返回后链表必须保持原结构。",
         "guidanceIntro": "目标是让你自己推出「双指针走完自己走对方」的做法。四步：第一，把「相交」的含义抠清楚——共享节点对象和值相等有什么本质区别、相交后两条链的形状是什么样；第二，先想一个「用集合存下一条链的所有节点」的做法，说明它为什么不满足 O(1) 空间的进阶要求；第三，回答「两条链长度不同时，怎么让两个指针同时到达交点」，写出切换链表的时机与要比较的东西，并说明不相交时为什么不会死循环；第四，写出代码（比较节点身份、切换时机、不修改结构），再用不相交、交点在头部、交点在末尾这些边界逐个验证。",
@@ -2343,10 +2397,12 @@
       }
     },
     {
+      "key": "intersection-of-two-linked-lists:python:guidance:guided:345af7139da4c0937ebff0f86e65ffc8b5bf99dcbcf9ded18fe9c343f2e3497a",
       "slug": "intersection-of-two-linked-lists",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "345af7139da4c0937ebff0f86e65ffc8b5bf99dcbcf9ded18fe9c343f2e3497a",
       "payload": {
         "statement": "给你两个单链表的头节点 headA 和 headB，请找出并返回两个链表**相交的起始节点**；如果两条链表没有相交节点，返回 `null`。\n\n「相交」指两条链表在内存里共用了同一段尾部，也就是**同一个节点对象**被两条链同时引用，而不是节点里的值相等。题目保证整个链式结构中不存在环，并且要求函数返回之后链表保持原始结构（不能修改 `next`，也不能反转链表）。\n\n注意：`intersectVal`、`skipA`、`skipB` 只是评测系统造数据用的参数，你的函数只会收到两个头节点。",
         "guidanceIntro": "这道题练的是：两条只能单向走的链表，怎么判断它们是否共用同一段尾部、并在不额外占用空间的前提下找到那个起点。路线分四步：先拆清题意与基础概念，再自己推出可执行方案，然后写完整伪代码，最后才写真实代码——每一步都由你主动点开。",
@@ -2431,10 +2487,12 @@
       }
     },
     {
+      "key": "invert-binary-tree:python:guidance:guided:01b9c34b01b3db565505bc80b99ab0befc6b6041daf34571b1cdd5d5c033e8a8",
       "slug": "invert-binary-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "01b9c34b01b3db565505bc80b99ab0befc6b6041daf34571b1cdd5d5c033e8a8",
       "payload": {
         "statement": "给你一棵二叉树的根节点 root，把整棵二叉树**翻转**（每个节点的左右孩子互换，形成镜像），并返回翻转后的根节点。翻转是直接改这棵树本身的结构，不是只改节点的值。",
         "guidanceIntro": "目标是让你自己推出翻转二叉树的写法。四步：第一，把「翻转」的含义说清楚——换的是值还是结构、是不是每个节点都要换；第二，想清楚「只交换根的两个孩子」为什么不够；第三，给递归函数写一句定义，回答「整棵树的翻转」和「左右子树的翻转」是什么关系，并说明两种处理顺序是否等价；第四，写出代码（交换必须一步完成、递归要判空并返回根），再用空树、单节点、只有一侧孩子这些边界逐个验证。",
@@ -2522,10 +2580,12 @@
       }
     },
     {
+      "key": "invert-binary-tree:python:guidance:guided:7fb0bef15dd300036ee17c6d59ddc35e280d3adba2b600a4384c3464230c3e77",
       "slug": "invert-binary-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "7fb0bef15dd300036ee17c6d59ddc35e280d3adba2b600a4384c3464230c3e77",
       "payload": {
         "statement": "给你一棵二叉树的根节点 `root`，把它**翻转**（左右镜像），然后返回翻转后的根节点。\n\n「翻转」的意思是：树上**每一个**节点，都把自己的左孩子和右孩子互换位置——不是把值重新排序，也不是只换根节点。树可以是空树（`root` 为 `null`），这时返回 `null`。\n\n节点可以原地修改（题目没有要求保留原来的树），但返回的必须是一棵结构正确的新形态的树。",
         "guidanceIntro": "这道题练的是：用「整棵树」和「子树」是同一件事这个特点，把一个问题拆成规模更小的同类问题；顺带练一个很具体的坑——交换两个位置时，先读还是先写。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码。",
@@ -2604,10 +2664,12 @@
       }
     },
     {
+      "key": "kth-largest-element-in-an-array:python:guidance:guided:45ba1bc1bfbfdf762497582777626b66125d7ecc47c44070ef109ee46331d6d4",
       "slug": "kth-largest-element-in-an-array",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "45ba1bc1bfbfdf762497582777626b66125d7ecc47c44070ef109ee46331d6d4",
       "payload": {
         "statement": "输入整数数组 nums 和整数 k（1 ≤ k ≤ nums.length ≤ 10^5，元素在 -10^4 到 10^4 之间），返回把所有元素从大到小排序后位于第 k 个位置的元素。重复值各占一个名次，不是「第 k 个不同的值」。题目要求线性时间 O(n)。",
         "guidanceIntro": "任务是找出「从大到小排第 k 位」的那个数。四步路线：拆解名次与重复值的含义、用一套易懂的例子找出可复用的计数方式、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清 k 从几开始数、重复值算几个名次。",
@@ -2687,10 +2749,12 @@
       }
     },
     {
+      "key": "kth-smallest-element-in-a-bst:python:guidance:guided:690aeedbccd23365d65da1994596c9f74e389c9f69966edb1a0dd76a6a0d30fa",
       "slug": "kth-smallest-element-in-a-bst",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "690aeedbccd23365d65da1994596c9f74e389c9f69966edb1a0dd76a6a0d30fa",
       "payload": {
         "statement": "给定一棵**二叉搜索树（BST）**的根节点 root 和一个整数 k，请找出其中**第 k 小**的元素并返回它的值（k 从 1 开始计数，题目保证 1 ≤ k ≤ 节点数）。",
         "guidanceIntro": "目标是让你自己推出「BST 中序数到第 k 个」的做法。四步：第一，把「第 k 小」翻译成一句关于节点值顺序的话，并确认 k 从 1 开始；第二，想清楚「把所有值收集起来再排序」和「利用 BST 的性质」各自要花多少代价；第三，回答「BST 的中序遍历序列有什么性质」，把「第 k 小」改写成「中序遍历中第几个被访问的节点」，并写出用来计数的那个变量；第四，写出代码（注意计数只加一次、找到就停、深树用什么方式遍历），再用 k=1、k=n、链状树这些边界逐个验证。",
@@ -2774,10 +2838,12 @@
       }
     },
     {
+      "key": "kth-smallest-element-in-a-bst:python:guidance:guided:0012508480ce847571f1209d99a5b5754d10807345f7708cd31890327045a7ce",
       "slug": "kth-smallest-element-in-a-bst",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "0012508480ce847571f1209d99a5b5754d10807345f7708cd31890327045a7ce",
       "payload": {
         "statement": "给定一棵**二叉搜索树**的根节点 `root` 和一个整数 `k`，返回这棵树里**第 k 小**的元素值。\n\n注意 `k` 是**从 1 开始数**的：`k = 1` 表示最小的那个，`k = 2` 表示第二小。题目保证 `1 <= k <= 节点数`，所以答案一定存在。\n\n不需要修改树，也不需要返回节点的位置，只要那个值。",
         "guidanceIntro": "这道题考的是「二叉搜索树的结构本身就能给出顺序」：不需要排序，只要按对的顺序把节点走一遍。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码。",
@@ -2852,10 +2918,12 @@
       }
     },
     {
+      "key": "letter-combinations-of-a-phone-number:python:guidance:guided:086f1ab81f511812f73fcf50139c5b3651224c7df7e9edf07abcf8d089916698",
       "slug": "letter-combinations-of-a-phone-number",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "086f1ab81f511812f73fcf50139c5b3651224c7df7e9edf07abcf8d089916698",
       "payload": {
         "statement": "输入一个只含数字 2 到 9 的字符串 digits（长度 1 到 4），按电话按键的映射把每一位换成它对应的字母，返回所有可能的字母组合。每个组合长度都等于 digits 的长度，第 i 位只能取自 digits[i] 那一组字母；答案顺序任意，但不能重复或遗漏。",
         "guidanceIntro": "任务是把每位数字展开成字母，再做「每位各挑一个」的组合。四步路线：拆解映射与结果个数、从逐位选择推导出枚举方式、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清每一位的候选从哪来，再考虑怎样把所有组合列全。",
@@ -2935,10 +3003,12 @@
       }
     },
     {
+      "key": "linked-list-cycle:python:guidance:guided:fd6571d88a68e19ee372ec0324ac5ba4349a5518a67c6de6832b8c18c418906f",
       "slug": "linked-list-cycle",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "fd6571d88a68e19ee372ec0324ac5ba4349a5518a67c6de6832b8c18c418906f",
       "payload": {
         "statement": "给你一个链表的头节点 head，判断链表中**是否有环**（沿着 `next` 一直走，如果能再次到达某个已经访问过的节点，就说明有环）。有环返回 true，无环返回 false。进阶要求：用 **O(1) 额外空间** 解决。",
         "guidanceIntro": "目标是让你自己推出「快慢指针判环（Floyd 判圈）」的做法。四步：第一，把「有环」的定义抠清楚——它和「节点值重复」有什么区别、`pos` 能不能用；第二，先想一个「用集合记录访问过的节点」的做法，说明它为什么不满足 O(1) 空间的进阶要求；第三，回答「为什么一个人走 1 步、一个人走 2 步，在环里一定会相遇」，写出循环条件与它们相遇的判定时机，并说明初始位置为什么要错开；第四，写出代码（两层判空、先移动再比较），再用空链表、单节点、自环、无环长链这些边界逐个验证。",
@@ -3027,10 +3097,12 @@
       }
     },
     {
+      "key": "linked-list-cycle:python:guidance:guided:bc97243fa095dc0f19b6cea89d9b8a5a117a86a1709bdd5d363375b49f6b0b2a",
       "slug": "linked-list-cycle",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "bc97243fa095dc0f19b6cea89d9b8a5a117a86a1709bdd5d363375b49f6b0b2a",
       "payload": {
         "statement": "给你一个单链表的头节点 `head`，判断这条链表里**是否存在环**：如果顺着 `next` 一直走，能再次走到某个已经走过的节点，就是有环，返回 `true`；否则返回 `false`。\n\n题面里提到的整数 `pos` 只是评测系统内部用来**造数据**的标记（表示尾节点连回第几个节点），**不会作为参数传给你的函数**——你的函数只能拿到 `head`。\n\n进阶：能否只用 `O(1)` 的额外空间完成？",
         "guidanceIntro": "这道题练的是：在一条只能顺着 `next` 走的链表上，判断「会不会又走回原处」。它需要两个预备认识——节点和它的 `next` 是什么、以及「走两个指针」为什么能拿到位置关系。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码——每一步都由你主动点开。",
@@ -3110,10 +3182,12 @@
       }
     },
     {
+      "key": "longest-consecutive-sequence:python:guidance:guided:d8dbacb26db5052462dec0b746c72f7cda3d0577f252217942b6534e01b32a61",
       "slug": "longest-consecutive-sequence",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "d8dbacb26db5052462dec0b746c72f7cda3d0577f252217942b6534e01b32a61",
       "payload": {
         "statement": "给定一个未排序的整数数组 nums，找出「数字连续」的最长序列的长度。这里的连续是数值上一个接一个（x、x+1、x+2……），这些数在原数组中不必相邻、顺序也无所谓。题目要求时间复杂度为 O(n)。",
         "guidanceIntro": "目标是让你自己把 O(n) 的做法推出来。四步：第一，把「数值连续」和「下标连续」彻底分开，并想清楚重复元素、空数组这些语义边界；第二，估算两种朴素做法（排序、对每个数都往后数）的代价，说清它们分别慢在哪里；第三，回答「从哪个位置开始扫描才不会重复劳动」这个问题，并证明这样做以后内层循环的累计次数仍是线性的；第四，自己写出循环，用空数组、重复值、负数、整段连续这四类输入逐个手工验证。",
@@ -3199,10 +3273,12 @@
       }
     },
     {
+      "key": "longest-consecutive-sequence:python:guidance:guided:60dc0b559267338dad0cfd690241b739064809ebad1fd6dd46bc19482965bc7b",
       "slug": "longest-consecutive-sequence",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "60dc0b559267338dad0cfd690241b739064809ebad1fd6dd46bc19482965bc7b",
       "payload": {
         "statement": "输入一个未排序的整数数组 nums（长度 0 到 10^5，值在 -10^9 到 10^9，可能有重复），找出「数值上连续」的最长一段整数序列的长度并返回。序列不要求在数组中相邻，只要求数值连续（如 1,2,3,4）；重复值不增加长度。要求 O(n) 时间。",
         "guidanceIntro": "任务是找出数值连续的最长一段有多长。四步路线：拆解「连续」指的是数值还是下标、用一个具体数组想清怎样才能不重复地量每一段、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清重复元素和空数组该怎么算。",
@@ -3287,10 +3363,12 @@
       }
     },
     {
+      "key": "longest-increasing-subsequence:python:guidance:guided:c713700fe1470991637f86d769ae2feaa6cf3aea1b01f8ca71c90f0cb8e49c20",
       "slug": "longest-increasing-subsequence",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "c713700fe1470991637f86d769ae2feaa6cf3aea1b01f8ca71c90f0cb8e49c20",
       "payload": {
         "statement": "输入整数数组 nums（1 到 2500 个元素，值在 -10^4 到 10^4 之间），返回其中最长的**严格递增子序列**的长度。子序列不要求连续，但必须保持原来的相对顺序；严格递增意味着相邻两个值必须「后一个 > 前一个」，相等不算。",
         "guidanceIntro": "任务是找出最长的「往上走」的子序列有多长。四步路线：拆解「子序列」和「严格递增」的区别、用一个例子想清「以某个数结尾」这个视角、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清相等元素算不算递增。",
@@ -3375,10 +3453,12 @@
       }
     },
     {
+      "key": "longest-substring-without-repeating-characters:python:guidance:guided:027860098c255b0ad5c213233f187bfa7533b400f228e9adba9c63ddea4033fd",
       "slug": "longest-substring-without-repeating-characters",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "027860098c255b0ad5c213233f187bfa7533b400f228e9adba9c63ddea4033fd",
       "payload": {
         "statement": "给定一个字符串 s，请找出其中不含重复字符的最长子串，返回它的长度。注意是「子串」（连续的一段），不是「子序列」。",
         "examples": [
@@ -3460,10 +3540,12 @@
       }
     },
     {
+      "key": "longest-substring-without-repeating-characters:python:guidance:guided:57e7ff5bd8bba5e652a2320d954516fca30e6288f4dde764cd7a70a5e65b4646",
       "slug": "longest-substring-without-repeating-characters",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "57e7ff5bd8bba5e652a2320d954516fca30e6288f4dde764cd7a70a5e65b4646",
       "payload": {
         "statement": "输入一个字符串 s（长度 0 到 10^5，可能包含字母、数字、符号、空格），返回「不含重复字符的最长连续子串」的长度。子串必须连续；返回的是长度（整数），不是子串本身。",
         "guidanceIntro": "任务是量出最长的一段「字符互不重复」的连续子串有多长。四步路线：拆解「子串」「无重复」的准确含义、用一个具体字符串想清窗口怎么伸缩、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清空格和空串该怎么处理。",
@@ -3548,10 +3630,12 @@
       }
     },
     {
+      "key": "lru-cache:python:guidance:guided:4e58ccf95af7bae7691260fe9c2b8c2794dfc8b69bb2bdccd4510e476d3fb051",
       "slug": "lru-cache",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "4e58ccf95af7bae7691260fe9c2b8c2794dfc8b69bb2bdccd4510e476d3fb051",
       "payload": {
         "statement": "设计一个 LRU（最近最少使用）缓存类：用 capacity 初始化；`get(key)` 命中返回值、未命中返回 -1，且命中算作「刚被使用」；`put(key, value)` 已有 key 就更新值并算作刚使用，没有就插入，若插入后数量超过 capacity 则淘汰**最久未被使用**的 key。要求 get 和 put 的平均时间复杂度都是 O(1)。",
         "guidanceIntro": "任务是自己造一个「满了就淘汰最久没用那个」的缓存。四步路线：拆解两个操作各自要维护什么、用一个容量 2 的例子想清「顺序」怎么记录、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清「最近使用」这件事用什么结构记最省事。",
@@ -3628,10 +3712,12 @@
       }
     },
     {
+      "key": "maximum-depth-of-binary-tree:python:guidance:guided:9cead6d91fd4ca7eb786592cc378e5b0da9028a390ca137956ddd0a02efab080",
       "slug": "maximum-depth-of-binary-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "9cead6d91fd4ca7eb786592cc378e5b0da9028a390ca137956ddd0a02efab080",
       "payload": {
         "statement": "给定一个二叉树 root，返回它的**最大深度**。最大深度指从根节点到最远叶子节点的最长路径上的**节点数**（注意数的是节点数，不是边数）；空树深度为 0。",
         "guidanceIntro": "目标是让你自己推出最大深度的求法。四步：第一，把「深度」的定义抠清楚——数的是节点数还是边数、空树算几、单节点算几，并用官方示例手推一遍；第二，想清楚为什么「把所有路径都列出来」不现实，以及本题可以用什么方式一次遍历就得到答案；第三，回答「以某个节点为根的子树，它的最大深度和左右子树有什么关系」，写出这条关系式；第四，把关系式写成代码（并考虑 n 最大 10^4 时链状树带来的递归深度问题），再用空树、单节点、单边链这几个边界逐个验证。",
@@ -3714,10 +3800,12 @@
       }
     },
     {
+      "key": "maximum-depth-of-binary-tree:python:guidance:guided:bf4490d8869d62618b46fafa7dfa3fcf23ddee42cbccd3abd7d610e195cbbb29",
       "slug": "maximum-depth-of-binary-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "bf4490d8869d62618b46fafa7dfa3fcf23ddee42cbccd3abd7d610e195cbbb29",
       "payload": {
         "statement": "输入一棵二叉树的根结点 root（0 到 10^4 个结点，值在 -100 到 100），返回它的最大深度——从根到最远叶子路径上的**结点个数**（不是边数）。空树深度为 0，只有根结点深度为 1。结点值不影响深度。",
         "guidanceIntro": "任务是量出一棵树最高有几层。四步路线：拆解「深度数结点还是数边」、用一棵小树想清怎样把「左右子树的答案」合成根结点的答案、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清空树和单结点分别应该是几。",
@@ -3797,10 +3885,12 @@
       }
     },
     {
+      "key": "maximum-subarray:python:guidance:guided:f39ebe333607cec0d7da35e5d4937e134983fe278e5dda1369b2dfdbeee9ac06",
       "slug": "maximum-subarray",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "f39ebe333607cec0d7da35e5d4937e134983fe278e5dda1369b2dfdbeee9ac06",
       "payload": {
         "statement": "给你一个整数数组 nums，请找出一个具有最大和的**连续非空**子数组，返回它的最大和。注意返回的是「和」这个数，不是子数组本身；子数组至少要包含一个元素。",
         "guidanceIntro": "目标是让你自己推出「只保留一个『以当前位置结尾的最优和』」这个做法。四步：第一，把「连续、非空、返回和」这三件事抠清楚，特别是全负数数组该怎么算；第二，估算「枚举所有子数组」的代价，确认它在本题规模下不可行；第三，想清楚一个问题——以某个位置结尾的所有子数组里，真正需要记住的是哪一个信息，并写出它与前一个位置的关系；第四，写出循环（含初始值）并用几组边界输入（单个元素、全负数、全正数、正负交替）逐个手工验证。",
@@ -3888,10 +3978,12 @@
       }
     },
     {
+      "key": "maximum-subarray:python:guidance:guided:dab601d4ae305dea6e2cf2779a2da58b6c5096234628236c5e88ae7ed1510649",
       "slug": "maximum-subarray",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "dab601d4ae305dea6e2cf2779a2da58b6c5096234628236c5e88ae7ed1510649",
       "payload": {
         "statement": "输入整数数组 nums（长度 1 到 10^5，元素可正可负），找出和最大的连续非空子数组，返回这个最大和。返回的是「和」这个整数，不是子数组本身；子数组至少包含一个元素，可以为负。",
         "guidanceIntro": "任务是求出所有连续片段里最大的那个和。四步路线：拆解「连续、非空、返回和」的语义、从暴力枚举找出可压缩的状态、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清全负数时答案是什么，再考虑怎样避免重复计算。",
@@ -3976,10 +4068,12 @@
       }
     },
     {
+      "key": "merge-intervals:python:guidance:guided:bfc09aec29481b3006c82ede14120a5b5098afcb038948c1ffb6ab33bd0477ae",
       "slug": "merge-intervals",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "bfc09aec29481b3006c82ede14120a5b5098afcb038948c1ffb6ab33bd0477ae",
       "payload": {
         "statement": "以数组 intervals 表示若干个区间的集合，其中 intervals[i] = [start_i, end_i]。请合并所有重叠的区间，返回一个两两不重叠的区间数组，并且它恰好覆盖输入中的全部区间（不能多也不能少）。",
         "guidanceIntro": "目标是让你自己推出「先排序、再线性扫描合并」这个做法。四步：第一，把「重叠」这个词的边界抠清楚——端点相接算不算重叠、一个区间包住另一个时结果是什么；第二，想一想「两两比较、反复合并」为什么会变慢，以及连锁重叠（合并出来的新区间又和别人重叠）意味着什么；第三，回答「按起点排好序之后，还需要和几个区间比较」这个问题，并写出合并时两个端点的更新规则；第四，自己写出循环，并用几组边界输入（单个区间、端点相接、包含关系、完全不重叠、三连重叠）逐个手工验证。",
@@ -4068,10 +4162,12 @@
       }
     },
     {
+      "key": "merge-intervals:python:guidance:guided:c2d59bbc4483ff0ec931dd562fcff679557b4aa7a02cb621b2ccea0ab63a54ea",
       "slug": "merge-intervals",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "c2d59bbc4483ff0ec931dd562fcff679557b4aa7a02cb621b2ccea0ab63a54ea",
       "payload": {
         "statement": "输入若干区间 intervals（1 到 10^4 个，每个是 [start, end] 且 start ≤ end，输入**未排序**），把所有有重叠或端点相接的区间合并，返回一组**互不重叠**的区间，并保证它们合起来恰好覆盖输入涉及的所有位置。返回结果可按起点升序。",
         "guidanceIntro": "任务是把重叠的区间并成尽量少的几段。四步路线：拆解「重叠」的判定标准、用一个具体数组想清为什么排序后只需看最后一个区间、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清端点正好相接算不算重叠。",
@@ -4157,10 +4253,12 @@
       }
     },
     {
+      "key": "merge-two-sorted-lists:python:guidance:guided:33d687109e59889b00be2c46e5545157db401e6a968396c4cc479583d8a0ebbe",
       "slug": "merge-two-sorted-lists",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "33d687109e59889b00be2c46e5545157db401e6a968396c4cc479583d8a0ebbe",
       "payload": {
         "statement": "给你两条**非递减有序**的链表 list1、list2，请把它们合并成一条新的非递减链表并返回。所谓「合并」是**拼接原来那些节点**（只改 `next` 指针，不新建节点、不复制值），结果要包含两条链表的全部节点。空链表也算合法输入。",
         "guidanceIntro": "目标是让你自己推出「dummy 虚拟头 + 双指针拼接」的做法。四步：第一，把要求抠清楚——是复用原来的节点还是新建节点、相等值怎么处理、空链表算什么；第二，先想一个「把值取出来排序再重建链表」的做法，说明它浪费了什么信息；第三，回答「结果链表的第一个节点该怎样接」，写出 dummy 与 cur 各自的含义，并说明每轮做什么、循环结束后剩下什么；第四，写出代码（返回谁、指针何时后移、剩余段怎么接），再用两条都空、一条空、含相等值这些边界逐个验证。",
@@ -4249,10 +4347,12 @@
       }
     },
     {
+      "key": "merge-two-sorted-lists:python:guidance:guided:77e6b9f0ec75d49325734888dd820e8aa2b9ddc288dee907027af6a9bbd40f18",
       "slug": "merge-two-sorted-lists",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "77e6b9f0ec75d49325734888dd820e8aa2b9ddc288dee907027af6a9bbd40f18",
       "payload": {
         "statement": "输入两条**非递减**有序的单链表 list1 和 list2（各 0 到 50 个结点，值在 -100 到 100），把它们的所有结点按升序串成一条链表并返回新链表的头。结点复用，不新建结点；其中一条为空时直接返回另一条。",
         "guidanceIntro": "任务是把两条已经排好序的链并成一条有序链。四步路线：拆解「复用结点」「保持升序」的要求、用一个具体例子想清两个指针怎么轮流前进、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清一条链走完之后剩下那段怎么处理。",
@@ -4338,10 +4438,12 @@
       }
     },
     {
+      "key": "minimum-path-sum:python:guidance:guided:8e5e6b3de514b71089d76d4e7d318332b62045ce3636191fd504548b3923be3e",
       "slug": "minimum-path-sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "8e5e6b3de514b71089d76d4e7d318332b62045ce3636191fd504548b3923be3e",
       "payload": {
         "statement": "给定一个 m×n 的网格 grid（1 到 200 行、1 到 200 列，每格是非负整数且不超过 200），机器人从左上角出发，每次只能向右或向下走一步，走到右下角。返回路径经过的所有格子数字之和的**最小值**（起点和终点的数字都要算进去）。",
         "guidanceIntro": "任务是在网格上找一条「数字之和最小」的走法。四步路线：拆解「和」包含哪些格子、用一个小网格想清每个格子的最小值从哪来、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清第一行和第一列为什么只有一种走法。",
@@ -4423,10 +4525,12 @@
       }
     },
     {
+      "key": "move-zeroes:python:guidance:guided:d2207ba12b48decf0468719275513704f53bc1fd7c3835e4f4f3eb614e50856e",
       "slug": "move-zeroes",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "d2207ba12b48decf0468719275513704f53bc1fd7c3835e4f4f3eb614e50856e",
       "payload": {
         "statement": "给定一个数组 nums，编写一个函数把所有 0 移动到数组的末尾，同时保持非零元素的相对顺序不变。注意：必须**原地**操作，不能复制出一个新数组；函数直接改写 nums 本身即可，不需要返回新数组。",
         "guidanceIntro": "目标是让你自己推出「用下标原地整理数组」这类题的通用视角。你会依次完成四件事：第一，把「移动 0」翻译成一句可以逐项核对的等价说法，并列出容易被忽略的边界；第二，分析两种直觉做法（反复把 0 往后搬、另开数组收集非零数）分别贵在哪里、违反了哪条约束；第三，想清楚如果要一边扫描一边把非零数放到前面，需要用一个变量记住什么、这个变量在整个过程中要满足什么性质；第四，自己决定「写入」那一步怎么写，并用手工推演验证几个边界输入。",
@@ -4509,10 +4613,12 @@
       }
     },
     {
+      "key": "move-zeroes:python:guidance:guided:d08b2f36d22fc99d6d7e91244fca8a69df40f8c512c2bb0f9aa530e6f0bb3086",
       "slug": "move-zeroes",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "d08b2f36d22fc99d6d7e91244fca8a69df40f8c512c2bb0f9aa530e6f0bb3086",
       "payload": {
         "statement": "输入一个整数数组 nums（长度 1 到 10^4），把所有 0 挪到数组末尾，同时保持所有非零元素的相对顺序不变。必须**原地**修改 nums（不能新建一个数组再返回），函数直接改传入的列表即可。",
         "guidanceIntro": "任务是把数组里的 0 全部推到末尾，非零元素保持原来的先后顺序。四步路线：拆解「原地」和「相对顺序」这两个要求、用一个具体数组想清怎样一次扫描就放对位置、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清为什么不能靠排序。",
@@ -4592,10 +4698,12 @@
       }
     },
     {
+      "key": "number-of-islands:python:guidance:guided:13038c946f9c48189a621360b8b20c076256c4e2337ffc268eace43b256fa5cb",
       "slug": "number-of-islands",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "13038c946f9c48189a621360b8b20c076256c4e2337ffc268eace43b256fa5cb",
       "payload": {
         "statement": "给你一个由字符 '1'（陆地）和 '0'（水）组成的二维网格 grid，请计算网格中**岛屿的数量**。一座岛屿由**水平或竖直方向相邻**的陆地连成（斜对角不算相邻），网格四周可以认为都是水，所以不需要考虑越界出去的问题。",
         "guidanceIntro": "目标是让你自己推出「扫到一块新陆地就把它整块抹掉」的做法。四步：第一，把「岛屿」的定义抠清楚——相邻指哪四个方向、斜对角算不算、格子里的值是字符还是数字；第二，想清楚「怎么判定两块陆地属于同一座岛」，以及为什么发现新陆地后必须把它**整块标记掉**；第三，回答「为什么每个岛屿恰好被计数一次」，写出外层扫描时保持的不变量，并说明「入栈时就标记」和「弹出时才标记」的区别；第四，写出代码（用显式栈而不是深递归、边界检查、原地标记的取舍），再用全水、单个陆地、斜对角、连成一片这些边界逐个验证。",
@@ -4680,10 +4788,12 @@
       }
     },
     {
+      "key": "number-of-islands:python:guidance:guided:485bfaaa003856af5bf0fe924862b15ed56ec4006453d395ae8569e6b85c3e0a",
       "slug": "number-of-islands",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "485bfaaa003856af5bf0fe924862b15ed56ec4006453d395ae8569e6b85c3e0a",
       "payload": {
         "statement": "输入 m×n 的字符网格 grid，'1' 表示陆地、'0' 表示水。上下左右四方向（不含斜对角）相连的陆地算同一座岛，返回岛屿总数。网格四周都被水包围，可以按水看待边界外。返回的是「几座岛」这个整数，不是陆地格子数量；允许修改 grid。",
         "guidanceIntro": "任务是数清网格里「连成一片的陆地」有几块。四步路线：拆解题目与基础知识、从直观计数逐步理清思路、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先确认相邻关系和返回值的含义，再推导如何避免重复计同一块岛。",
@@ -4765,10 +4875,12 @@
       }
     },
     {
+      "key": "palindrome-linked-list:python:guidance:guided:02bc37aeb0d8e35c9dfe2d1e7fb597ba5507a4805dfe4a28122d2e10c6a2d347",
       "slug": "palindrome-linked-list",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "02bc37aeb0d8e35c9dfe2d1e7fb597ba5507a4805dfe4a28122d2e10c6a2d347",
       "payload": {
         "statement": "给你一个单链表的头节点 head，请判断它是不是**回文链表**（从前往后读和从后往前读完全一样）。是则返回 true，否则返回 false。进阶要求：用 **O(n) 时间、O(1) 额外空间** 完成。",
         "guidanceIntro": "目标是让你自己推出「找中点 + 反转后半段 + 逐一比较」的做法。四步：第一，把「回文」的定义抠清楚——奇数和偶数长度分别怎么比、中间那个节点要不要参与比较；第二，先想一个「把值复制到数组再对撞」的做法，说明它为什么不满足题目的 O(1) 空间要求；第三，回答「怎么在不知道长度的情况下找到中间位置」，写出快慢指针的循环条件与结束时 slow 的落点，并说清比较时为什么以后半段为准；第四，写出代码（反转用「先存后路」的三指针、比较完把链表恢复），再用单节点、两节点、奇数长度、偶数长度这些边界逐个验证。",
@@ -4851,10 +4963,12 @@
       }
     },
     {
+      "key": "partition-equal-subset-sum:python:guidance:guided:46f3c937a94e8173e8c8f217b646627eec77b84427a78c4de9618cd702049bdb",
       "slug": "partition-equal-subset-sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "46f3c937a94e8173e8c8f217b646627eec77b84427a78c4de9618cd702049bdb",
       "payload": {
         "statement": "输入一个只含正整数、非空的数组 nums（1 到 200 个数，每个在 1 到 100 之间），判断能否把它分成两个子集，使两部分元素和相等，返回 true 或 false。每个元素必须恰好属于其中一边。",
         "guidanceIntro": "任务是判断能不能把一组数刚好对半分。四步路线：拆解「对半分」什么时候根本不可能、把问题转化成一个更小的判断题、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清总和是奇数时该怎么办。",
@@ -4934,10 +5048,12 @@
       }
     },
     {
+      "key": "permutations:python:guidance:guided:c7477393a15de8ab86b2629316fe5d2b160db2e967ebea672dde9f68a7a0ed60",
       "slug": "permutations",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "c7477393a15de8ab86b2629316fe5d2b160db2e967ebea672dde9f68a7a0ed60",
       "payload": {
         "statement": "输入一个不含重复整数的数组 nums（长度 1 到 6），返回它所有可能的全排列。每个排列长度都等于 n，由 nums 的全部元素组成且每个元素恰好用一次；答案顺序任意，但不允许缺少或重复同一排列。",
         "guidanceIntro": "任务是把所有排列方式都列出来。四步路线：拆解输入与结果规模、从「逐个位置填数」推导出枚举方式、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清一个排列由哪些决定，再考虑怎么不重不漏地枚举。",
@@ -5023,10 +5139,12 @@
       }
     },
     {
+      "key": "product-of-array-except-self:python:guidance:guided:4ef070796ec8c4b3e2ef3e7f069d97a2ad407100af35aebbf4703c6887971742",
       "slug": "product-of-array-except-self",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "4ef070796ec8c4b3e2ef3e7f069d97a2ad407100af35aebbf4703c6887971742",
       "payload": {
         "statement": "给定整数数组 nums，返回同长度数组 answer，其中 answer[i] 是除下标 i 这一项以外所有元素的乘积。不能使用除法，必须在 O(n) 时间内完成。元素可能为零、负数或重复值。进阶要求 O(1) 额外空间，按题目约定不计输出数组；前缀、后缀乘积和答案满足题面给出的 32 位整数范围保证。",
         "guidanceIntro": "本题考察如何复用相邻位置的乘积信息。学习目标是分清“排除一个位置”和“排除某个值”，找出重复计算的来源，再推导不含当前元素的左右信息如何组合，最后验证累乘变量的含义、更新时机和零值边界。先准备数组遍历、乘法累计及复杂度分析的基础知识。",
@@ -5107,10 +5225,12 @@
       }
     },
     {
+      "key": "remove-nth-node-from-end-of-list:python:guidance:guided:ea3b9d1aee8bf2e8b7cf93cbe75ecce50b7b07a973dc6790a3bf573e023a8d9a",
       "slug": "remove-nth-node-from-end-of-list",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "ea3b9d1aee8bf2e8b7cf93cbe75ecce50b7b07a973dc6790a3bf573e023a8d9a",
       "payload": {
         "statement": "给一个单链表，请删掉「从末尾数第 n 个」结点，再返回删完后的链表头。n 从 1 开始（n=1 表示最后一个结点），且 1 ≤ n ≤ 链表长度。删的可能是头结点（此时返回新的头，链表可能变空）。单链表只能往后走，不能回头。",
         "guidanceIntro": "任务是删掉倒数第 n 个结点。四步路线：拆解「倒数第 n 个」「删头结点」的含义、用一个直观的例子想清指针该怎么走、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清单链表删结点靠的是前一个结点，而不是自己。",
@@ -5197,10 +5317,12 @@
       }
     },
     {
+      "key": "reverse-linked-list:python:guidance:guided:65d034ceefbb6ce08bf0a32f60c1e62221610cbba3a718ff4d9606ded04cbe56",
       "slug": "reverse-linked-list",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "65d034ceefbb6ce08bf0a32f60c1e62221610cbba3a718ff4d9606ded04cbe56",
       "payload": {
         "statement": "给你一个单链表的头节点 head，请把整条链表**反转**，并返回反转后的链表头节点。注意反转的是**指针指向**（`next` 的方向），不是把节点的值取出来倒着填回去；空链表返回 `None`（空链表）。",
         "guidanceIntro": "目标是让你自己推出「三指针原地反转」的做法。四步：第一，把「反转」的含义抠清楚——改的是值还是指针、返回的是哪个节点、空链表怎么处理；第二，想清楚为什么「直接把当前节点的 next 指向前面」会出问题，以及动手前必须先保存什么；第三，给三个指针各自写一句含义（谁代表已反转段、谁代表待处理段、谁用来暂存），写出每轮四个动作的顺序与不变量；第四，写出代码（顺序、返回值、边界），再用空链表、单节点、两节点这些边界逐个验证。",
@@ -5288,10 +5410,12 @@
       }
     },
     {
+      "key": "reverse-linked-list:python:guidance:guided:c43637d3b967fdcf6096a6440fd2b588975a8d88e9624952a1bca803e6544b27",
       "slug": "reverse-linked-list",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "c43637d3b967fdcf6096a6440fd2b588975a8d88e9624952a1bca803e6544b27",
       "payload": {
         "statement": "输入单链表的头结点 head（结点数 0 到 5000，值在 -5000 到 5000），把整条链的方向反过来，返回**新的头结点**。反转改的是结点之间的 next 指向，不新建结点、不改结点的值；空链表返回 None。",
         "guidanceIntro": "任务是让整条链「掉头」。四步路线：拆解「反转」到底改的是什么、用一个短链表逐轮看清三个指针各自负责什么、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清为什么不能直接改 next。",
@@ -5376,10 +5500,12 @@
       }
     },
     {
+      "key": "rotate-array:python:guidance:guided:6e12d50f62e32f9d91f14e51a734da20ee2f6dad7aab7344e5c9289a8f1db0c8",
       "slug": "rotate-array",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "6e12d50f62e32f9d91f14e51a734da20ee2f6dad7aab7344e5c9289a8f1db0c8",
       "payload": {
         "statement": "给定整数数组 nums 和非负整数 k，把所有元素向右轮转 k 个位置：越过右端的元素从左端重新进入。需要修改传入的 nums，而不是只返回另一个数组。进阶挑战是使用 O(1) 额外空间的原地算法；元素不能丢失，各元素的相对轮转位置必须正确。",
         "guidanceIntro": "本题考察数组位置变换与原地修改。学习目标是分清右移方向和轮转周期，比较逐步搬动与额外数组的成本，再推导如何改变两段元素的位置而保持段内顺序，最后验证下标边界及 Python 操作的真实空间成本。",
@@ -5460,10 +5586,12 @@
       }
     },
     {
+      "key": "rotate-image:python:guidance:guided:bb914dcb4f12723f3d6183b7d8030311df10da1a09c87f540fe2457158917f16",
       "slug": "rotate-image",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "bb914dcb4f12723f3d6183b7d8030311df10da1a09c87f540fe2457158917f16",
       "payload": {
         "statement": "给定 n×n 的整数矩阵 matrix，直接在原矩阵中将图像顺时针旋转 90 度。不能另外创建一个矩阵存放旋转结果。函数不需要返回新矩阵，调用后 matrix 本身应成为旋转后的图像。",
         "guidanceIntro": "本题要求改变矩阵中的位置关系，并保持原地修改。四步路线：拆解题目与基础知识、从直观搬移逐步理清思路、写完整伪代码、写带注释的 Python 实现。每步由你主动展开，先确定旋转方向和约束，再推导变换、实现并核对边界。",
@@ -5544,10 +5672,12 @@
       }
     },
     {
+      "key": "rotting-oranges:python:guidance:guided:33c47572341508481cb618585ce66d40c3db78f7a73cae5cd57d575d8fce4412",
       "slug": "rotting-oranges",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "33c47572341508481cb618585ce66d40c3db78f7a73cae5cd57d575d8fce4412",
       "payload": {
         "statement": "在 m × n 的网格 grid 中，0 表示空单元格、1 表示新鲜橘子、2 表示腐烂的橘子。**每一分钟**，所有腐烂橘子会同时让它**上下左右四个相邻**的新鲜橘子腐烂。请返回「直到网格中没有新鲜橘子为止所经过的最小分钟数」；如果存在永远无法腐烂的新鲜橘子，返回 -1。",
         "guidanceIntro": "目标是让你自己推出「多源 BFS，一层即一分钟」的做法。四步：第一，把规则抠清楚——「每分钟所有腐烂橘子同时感染四方向邻居」意味着什么、没有新鲜橘子时答案是多少、什么情况返回 -1；第二，比较「一轮轮手动模拟」和「一条路走到黑」两种想法，想清楚为什么必须保持「同时性」；第三，回答「问题里的时间与 BFS 的层数是什么关系」，写出每一轮要用的分层量与需要额外统计的计数；第四，写出代码（提前返回、每轮结束再加时间、感染时标记），再用没有烂橘子、没有新鲜橘子、孤立橘子这些边界逐个验证。",
@@ -5637,10 +5767,12 @@
       }
     },
     {
+      "key": "rotting-oranges:python:guidance:guided:55bfbe604a8409a479d8ff1340b3a4d151d17915eeb7cc8eec119b415e9e18d2",
       "slug": "rotting-oranges",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "55bfbe604a8409a479d8ff1340b3a4d151d17915eeb7cc8eec119b415e9e18d2",
       "payload": {
         "statement": "输入 m×n 网格 grid：0 表示空格，1 表示新鲜橘子，2 表示腐烂橘子。每分钟，所有腐烂橘子同时感染上下左右相邻的新鲜橘子；本分钟刚腐烂的橘子到下一分钟才能继续传播。返回没有新鲜橘子所需的最小分钟数，无法全部腐烂则返回 -1；最初就没有新鲜橘子时返回 0。本题不要求保持网格原样。",
         "guidanceIntro": "任务是准确模拟四方向、同时发生的腐烂过程，并判断是否有橘子永远无法感染。四步路线：拆解题目与基础知识、从直观模拟理清思路、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先确认分钟和边界含义，再逐步推导、实现与验证。",
@@ -5727,10 +5859,12 @@
       }
     },
     {
+      "key": "search-a-2d-matrix-ii:python:guidance:guided:ae06faee6d548c57700a7b2d6547d6ceb4d664bced2df292b9f3b9e5398268f8",
       "slug": "search-a-2d-matrix-ii",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "ae06faee6d548c57700a7b2d6547d6ceb4d664bced2df292b9f3b9e5398268f8",
       "payload": {
         "statement": "输入 m×n 的整数矩阵 matrix 和整数 target。每行从左到右升序，每列从上到下升序，判断矩阵中是否存在 target，存在返回 true，否则返回 false。只需判断存在性，不必返回坐标，也不需要修改矩阵。不要额外假设每行末尾小于下一行开头。",
         "guidanceIntro": "本题任务是在行、列分别有序的矩阵中判断目标值是否存在。四步学习路线：拆解题目与基础知识、从直接查找逐步理清思路、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先确认有序条件和返回值，再推导搜索过程并验证边界。",
@@ -5815,10 +5949,12 @@
       }
     },
     {
+      "key": "search-insert-position:python:guidance:guided:5d931b6b4f8ed33a4b72dbba27cb15ef0b32bc30d46ef369e6c02006e33b1210",
       "slug": "search-insert-position",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "5d931b6b4f8ed33a4b72dbba27cb15ef0b32bc30d46ef369e6c02006e33b1210",
       "payload": {
         "statement": "给定一个**升序排列、没有重复元素**的整数数组 `nums`，和一个目标值 `target`：\n\n- 如果 `target` 在数组里，返回它所在的下标；\n- 如果不在，返回它**按顺序插入**后应该在的下标（插入后数组依然升序）。\n\n要求时间复杂度为 `O(log n)`。注意答案可能是 `0`（比所有元素都小）也可能是 `n`（比所有元素都大），所以返回值的取值范围是 `0..n`。",
         "guidanceIntro": "这道题练的是「有序数组上的一次定位」：先弄清「插入位置」到底是什么，再在满足 `O(log n)` 的前提下把它找出来。路线四步：先拆题意与基础、再自己推出方案、然后写完整伪代码、最后才写真实代码——每一步都由你主动点开。",
@@ -5899,10 +6035,12 @@
       }
     },
     {
+      "key": "set-matrix-zeroes:python:guidance:guided:71de4aa29e28be79d25a8c37f03f4d3c9712fcee674d08e866188d63ae6eb9b5",
       "slug": "set-matrix-zeroes",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "71de4aa29e28be79d25a8c37f03f4d3c9712fcee674d08e866188d63ae6eb9b5",
       "payload": {
         "statement": "给定 m×n 的整数矩阵 matrix，对原矩阵中每一个值为 0 的位置，把它所在的整行和整列设为 0。根据原有零的位置决定修改范围，新产生的零不能继续触发清零。需要直接修改传入的矩阵；进阶挑战是只使用 O(1) 额外空间。",
         "guidanceIntro": "本题考察矩阵原地修改时如何保留原始信息。学习目标是区分原有零与修改产生的零，比较复制矩阵和记录行列的空间成本，再推导能否把标记寄存在矩阵内部，最后验证信息读取与覆盖的先后顺序、首行首列和单行单列边界。",
@@ -5984,10 +6122,12 @@
       }
     },
     {
+      "key": "set-matrix-zeroes:python:guidance:guided:e0fc1a4b66e06e9d1c2614f33156380b6d552fd965aecab674a4055efea1c4dc",
       "slug": "set-matrix-zeroes",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "e0fc1a4b66e06e9d1c2614f33156380b6d552fd965aecab674a4055efea1c4dc",
       "payload": {
         "statement": "输入一个 m×n 的整数矩阵 matrix。凡是原矩阵中值为 0 的格子，都要求将它所在的整行、整列设为 0；修改产生的新零不再触发其他行列清零。直接修改传入的矩阵，不需要返回新矩阵。进阶挑战是只使用 O(1) 额外空间。",
         "guidanceIntro": "任务是根据原有零的位置修改矩阵，且不能误扩大清零范围。四步学习路线：拆解题目与基础知识、理清思路、写完整伪代码、写真实代码。每一步由你主动展开，先确认输入输出和边界，再逐步完成推导与实现。",
@@ -6069,10 +6209,12 @@
       }
     },
     {
+      "key": "sliding-window-maximum:python:guidance:guided:d8fdaf1b59ca68b9777c1d531c1941f284cce501dfabc762038a4dd74e607f7e",
       "slug": "sliding-window-maximum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "d8fdaf1b59ca68b9777c1d531c1941f284cce501dfabc762038a4dd74e607f7e",
       "payload": {
         "statement": "输入整数数组 nums 和窗口大小 k（1 ≤ k ≤ nums.length），窗口从最左端开始，每次右移一位，覆盖所有长度为 k 的连续片段。返回每个窗口内的最大值，结果数组长度应为 n−k+1。只需要最大值本身，不需要下标；元素可以为负。",
         "guidanceIntro": "任务是求每个长度为 k 的连续窗口里的最大值。四步路线：拆解窗口数量与返回形式、从「每个窗口扫一遍」推导出可复用的信息、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清一共要输出几个值，再考虑怎样避免重复比较。",
@@ -6153,10 +6295,12 @@
       }
     },
     {
+      "key": "sort-list:python:guidance:guided:df023994425143910d16d3aaa7241652911fb55459ae79e91968fecffdbcded9",
       "slug": "sort-list",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "df023994425143910d16d3aaa7241652911fb55459ae79e91968fecffdbcded9",
       "payload": {
         "statement": "输入单链表的头结点 head（长度 0 到 5×10^4，值在 -10^5 到 10^5），把结点按值升序重新串起来，返回排序后的头结点。空链表返回 None。要改的是结点之间的 next 指向，节点本身不新建、值也不改；目标时间复杂度 O(n log n)。",
         "guidanceIntro": "任务是把乱序链表排好。四步路线：拆解「改指针而不是改值」的含义、用一个对半分的例子想清怎么拆和怎么并、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清链表排序为什么不能照搬数组排序。",
@@ -6241,10 +6385,12 @@
       }
     },
     {
+      "key": "spiral-matrix:python:guidance:guided:c3be0be089c313714a76985a9787b97e672ee6f558955ac1fcbf8d66252a607a",
       "slug": "spiral-matrix",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "c3be0be089c313714a76985a9787b97e672ee6f558955ac1fcbf8d66252a607a",
       "payload": {
         "statement": "输入 m 行 n 列的整数矩阵 matrix，从左上角开始，按顺时针螺旋顺序由外向内读取所有元素，返回一维列表。每个位置恰好读取一次；相同数值出现在不同位置时都要保留。本题不要求原地修改矩阵，可以保持输入不变。",
         "guidanceIntro": "任务是把矩阵中的所有位置按指定顺序排成列表。四步学习路线：拆解题目并补基础知识、从直观模拟逐步理清思路、写完整伪代码、转成带注释的 Python 实现。各步由你主动展开，先确认访问顺序，再处理实现和边界。",
@@ -6326,10 +6472,12 @@
       }
     },
     {
+      "key": "subarray-sum-equals-k:python:guidance:guided:6d61088ec8a4d1404a320abe69f8887ecbe588e00faf1879b43306a9ec8d0dfb",
       "slug": "subarray-sum-equals-k",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "6d61088ec8a4d1404a320abe69f8887ecbe588e00faf1879b43306a9ec8d0dfb",
       "payload": {
         "statement": "给你一个整数数组 nums 和一个整数 k，请统计并返回该数组中和为 k 的子数组的**个数**。子数组是数组中元素的连续非空序列。",
         "guidanceIntro": "目标是让你自己推出「前缀和 + 哈希计数」这个套路。四步：第一，把「子数组」和「个数」这两个词抠清楚，并注意到元素可以是负数、导致区间和并不单调；第二，估算「枚举所有子数组」的代价，确认它在本题规模下不可行；第三，把「某段子数组的和」改写成「两个前缀和之差」，从而把问题变成「找一个值此前出现过多少次」，并说清字典里要存的到底是存在性还是出现次数；第四，写出「先查询、后记录」的更新顺序，并用几组边界输入（单个元素、k 为负、全 0 数组）逐个手工验证。",
@@ -6413,10 +6561,12 @@
       }
     },
     {
+      "key": "subarray-sum-equals-k:python:guidance:guided:cd4cbcb805aa37de61f7c8767dc8e336f283df0c62710ed0440808d62d7639d9",
       "slug": "subarray-sum-equals-k",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "cd4cbcb805aa37de61f7c8767dc8e336f283df0c62710ed0440808d62d7639d9",
       "payload": {
         "statement": "输入整数数组 nums 和整数 k，统计并返回「和恰好等于 k」的连续非空子数组的个数。子数组必须是原数组中一段连续元素；元素可以为负，所以和不一定随下标增长而变大。只要求个数，不需要输出具体下标。",
         "guidanceIntro": "任务是数出所有和为 k 的连续片段。四步路线：拆解「连续、非空、可为负」的含义、从暴力枚举推导出更省时的关系、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清为什么不能靠「和变大就停」来剪枝。",
@@ -6497,10 +6647,12 @@
       }
     },
     {
+      "key": "subsets:python:guidance:guided:8366e09a574eb828eb62eadd34b1c4246c77f496c45ba14d2552476e2c130ded",
       "slug": "subsets",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "8366e09a574eb828eb62eadd34b1c4246c77f496c45ba14d2552476e2c130ded",
       "payload": {
         "statement": "输入一个元素互不相同的整数数组 nums（长度 1 到 10），返回它的幂集：所有可能的子集。空集也要包含；同一个子集不能重复出现，但子集内部的元素顺序不重要。答案整体可以按任意顺序给出。",
         "guidanceIntro": "任务是把 2^n 个子集全部列出来。四步路线：拆解「子集」与顺序的关系、从逐元素决策推导出枚举方式、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清为什么不能按排列那样枚举，再考虑怎么不重不漏。",
@@ -6581,10 +6733,12 @@
       }
     },
     {
+      "key": "symmetric-tree:python:guidance:guided:7b0b085a861d2d2056c2333a581a21b2e0f57d5349922793b3cc11c7358ff513",
       "slug": "symmetric-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "7b0b085a861d2d2056c2333a581a21b2e0f57d5349922793b3cc11c7358ff513",
       "payload": {
         "statement": "给定一棵二叉树的根节点 root，判断这棵树是否**轴对称**（以根节点所在的竖线为轴，左右两侧互为镜像）。是则返回 true，否则返回 false。",
         "guidanceIntro": "目标是让你自己推出对称二叉树的判定方法。四步：第一，把「轴对称」的含义抠清楚——它和「左右两棵子树完全相同」是不是一回事；第二，找出一组「看起来左右一样、但其实不对称」的例子，想清楚为什么会判错；第三，写出「判断两棵子树是否互为镜像」的递归函数（含空节点的处理规则），说清每层要配对的到底是哪两个孩子；第四，写出代码（递归 + 迭代两种），再用空树、单节点、只有一侧孩子这些边界逐个验证。",
@@ -6663,10 +6817,12 @@
       }
     },
     {
+      "key": "symmetric-tree:python:guidance:guided:f44c4e9163b21341a5f5118b52182660ff0ad0714a7bc819587fc6a870bdf585",
       "slug": "symmetric-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "f44c4e9163b21341a5f5118b52182660ff0ad0714a7bc819587fc6a870bdf585",
       "payload": {
         "statement": "输入一棵二叉树的根结点 root（1 到 1000 个结点，值在 -100 到 100），判断它是否**轴对称**（左右互为镜像），返回 True 或 False。空树和只有一个结点的树都算对称；结点值不相等、或一边有孩子另一边没有，都不对称。",
         "guidanceIntro": "任务是判断一棵树左右是否「照镜子」。四步路线：拆解「对称」和「左右完全相同」的区别、用两个例子想清比较时该拿谁跟谁比、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清镜像到底是怎么配对的。",
@@ -6746,10 +6902,12 @@
       }
     },
     {
+      "key": "trapping-rain-water:python:guidance:guided:0a26db9089762db1ead0d2e3315d614a2d4091c3f21447981694aaae5b143894",
       "slug": "trapping-rain-water",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "0a26db9089762db1ead0d2e3315d614a2d4091c3f21447981694aaae5b143894",
       "payload": {
         "statement": "给定 n 个非负整数，表示每个宽度为 1 的柱子的高度图，计算按此排列的柱子在下雨之后一共能接多少单位的雨水。",
         "guidanceIntro": "目标是让你自己推出「一趟扫描 + 常数个变量」的接雨水做法，而不是背模板。四步：第一，把「某个位置上方有多少水」变成一句可以逐项核对的话，并检查哪些位置一定接不到水；第二，估算「对每个位置分别向左右各扫一遍」的代价，说清它慢在哪里；第三，回答「这个位置的水位到底由哪两个量共同决定」，进而想清楚能不能只维护左右两侧各自见过的最高柱子、边移动边结算；第四，自己写出循环里的更新顺序，并用几组边界输入（长度为 1、全相等、单调递增、两端高中间低）逐个手工验证。",
@@ -6833,10 +6991,12 @@
       }
     },
     {
+      "key": "two-sum:python:guidance:guided:fa47fe148dc4655ff1bdfaaa94e3e1db5dad50ca5acfab7107a741c502c1fce7",
       "slug": "two-sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "fa47fe148dc4655ff1bdfaaa94e3e1db5dad50ca5acfab7107a741c502c1fce7",
       "payload": {
         "statement": "给定一个整数数组 nums 和一个整数目标值 target，请找出数组中和为 target 的两个整数，并返回它们的数组下标。可以假设每种输入只会对应一个答案，同一个元素不能重复使用，返回下标的顺序任意。",
         "examples": [
@@ -6915,10 +7075,12 @@
       }
     },
     {
+      "key": "two-sum:python:guidance:guided:1910df6c3f7add85abf5536e3414c34a1c6a189819cf5f75395e6b90abe699fc",
       "slug": "two-sum",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "1910df6c3f7add85abf5536e3414c34a1c6a189819cf5f75395e6b90abe699fc",
       "payload": {
         "statement": "输入整数数组 nums 和目标值 target，在数组中找出和等于 target 的两个元素，返回它们的**下标**（长度 2 的列表，顺序任意）。题目保证恰好存在一组答案；同一个元素不能使用两次，但两个数值相同、位置不同的元素可以配对。",
         "guidanceIntro": "任务是在数组里找一对和为 target 的元素并返回下标。四步路线：拆解「返回下标、不能重复用同一元素」的语义、从两两枚举推导出更省时的查找方式、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清返回什么，再考虑如何避免重复扫描。",
@@ -7005,10 +7167,12 @@
       }
     },
     {
+      "key": "unique-paths:python:guidance:guided:a3f76e92a42008694469b107acf3d0d27efe52f2fd66637a76d0012ce71ebe60",
       "slug": "unique-paths",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "a3f76e92a42008694469b107acf3d0d27efe52f2fd66637a76d0012ce71ebe60",
       "payload": {
         "statement": "一个机器人从 m×n 网格的左上角出发，每次只能**向右**或**向下**走一步，要走到右下角。给定 m 和 n（都是 1 到 100），返回不同的路径总数。路径按「每一步的方向序列」区分，答案保证不超过 2×10^9。",
         "guidanceIntro": "任务是数出一张网格上从左上到右下有多少条走法。四步路线：拆解「只能向右或向下」意味着什么、用一个 3×3 的小网格想清每个格子的数字从哪来、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清最上面一行和最左边一列各是几。",
@@ -7098,10 +7262,12 @@
       }
     },
     {
+      "key": "validate-binary-search-tree:python:guidance:guided:4dc95eda31cb53be42922ecc70d37ff9874a2c00343e4d466679dac34f4331cc",
       "slug": "validate-binary-search-tree",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "4dc95eda31cb53be42922ecc70d37ff9874a2c00343e4d466679dac34f4331cc",
       "payload": {
         "statement": "给你一棵二叉树的根节点 root，判断它是不是**有效的二叉搜索树（BST）**。有效 BST 的定义是：每个节点的**左子树里所有值都严格小于它**、**右子树里所有值都严格大于它**，并且左右子树自身也必须是 BST。是则返回 true，否则返回 false；注意「严格」意味着相等也不行。",
         "guidanceIntro": "目标是让你自己推出「中序遍历必须严格递增」这条判定路线。四步：第一，把 BST 的定义抠清楚——它是全局约束还是只比父子、「严格」意味着什么；第二，找出一棵「父子关系都合法、但整棵树并不是 BST」的例子，想清楚为什么只比较父子会漏判；第三，回答「BST 和它的中序遍历序列有什么关系」，并写出用「上一个访问值」来检查的规则与不变量（另一种等价的上下界写法也可以想一想）；第四，写出代码（严格不等、初始值的处理、深树用什么方式遍历），再用单节点、相等值、祖先违规这些边界逐个验证。",
@@ -7184,10 +7350,12 @@
       }
     },
     {
+      "key": "word-break:python:guidance:guided:cc1c630ae35bbb039bff73439aae0cf43828a3abd1769f894f839b239181e599",
       "slug": "word-break",
       "language": "python",
       "kind": "guidance",
       "variant": "guided",
+      "fingerprint": "cc1c630ae35bbb039bff73439aae0cf43828a3abd1769f894f839b239181e599",
       "payload": {
         "statement": "输入一个字符串 s（长度 1 到 300，只含小写字母）和一个单词字典 wordDict（1 到 1000 个互不相同的单词，每个长度 1 到 20），判断能否用字典里的单词首尾相接地拼出整个 s，返回 true 或 false。字典里的单词可以重复使用，不要求全部用到。",
         "guidanceIntro": "任务是判断一个字符串能不能被字典里的词完整切开。四步路线：拆解「拼接」「可重复使用」的含义、用一个小例子想清「最后一刀切在哪」、写完整伪代码、写带中文注释的 Python 实现。各步由你主动展开，先弄清「切出来必须严丝合缝、不能留残余」是什么意思。",
@@ -7277,10 +7445,12 @@
   ],
   "solutions": [
     {
+      "key": "binary-tree-inorder-traversal:python:solution:reference:41e2ef2d60c6c32b628aece282a1c1e937a67f105cb536d3bacad2802b886841",
       "slug": "binary-tree-inorder-traversal",
       "language": "python",
       "kind": "solution",
       "variant": "reference",
+      "fingerprint": "41e2ef2d60c6c32b628aece282a1c1e937a67f105cb536d3bacad2802b886841",
       "payload": {
         "detail": "## 一、解题方向与关键观察\n\n**中序遍历 = 左 → 根 → 右**，而且这条规则对每一个节点都成立：访问一个节点之前，必须先把它的**整棵左子树**走完；访问完它自己，再去走整棵右子树。\n\n关键观察有三条：\n\n1. **「整棵树」和「子树」是同一个问题**，只是规模变小了——所以最适合用递归：一个函数 `dfs(node)` 的含义就是「把以 node 为根的子树的**中序序列**追加到结果里」。\n2. **递归需要一个「回来的地方」**。走到最左边之后要回到父节点继续，这件事由**函数调用栈**自动完成；如果不用递归，就得自己拿一个显式栈来记这条回来的路（题面的进阶要求就是把递归改写成显式栈）。\n3. **结果列表必须是共享的**。所有递归调用要往同一个列表里追加；如果每次递归都新建一个列表，最终只会剩下最后一次调用的结果。\n\n## 二、完整推导\n\n### 2.1 递归定义\n\n用文字写出中序遍历的含义（`[]` 表示空序列）：\n\n> `inorder(node) = []`，若 node 为空；\n> 否则 `inorder(node) = inorder(node.left) + [node.val] + inorder(node.right)`。\n\n**注意**：上面这种「把两个列表拼起来」的写法在 Python 里代价很高——`list1 + list2` 会新建一个列表并复制全部元素，套在递归里会让总代价退化到 O(n²)。所以工程上采用**共享结果列表 + 原地追加**的写法：递归函数把值 `append` 进同一个 `res`，不再返回列表。\n\n### 2.2 三段式递归写法\n\n```text\nres = []                    # 所有递归调用共用\ndef dfs(node):\n    若 node 为空：直接返回\n    dfs(node.left)          # 1. 整棵左子树\n    res.append(node.val)    # 2. 当前节点\n    dfs(node.right)         # 3. 整棵右子树\ndfs(root)                   # 真正启动一次\n返回 res\n```\n\n三条语句的顺序决定了这是哪种遍历：把「记录自己」放在最前面就是前序，放在中间是中序，放在最后是后序。\n\n### 2.3 手推官方示例\n\n`root = [1,null,2,3]`：根是 1，1 没有左子，右子是 2，2 的左子是 3。\n\n| 调用 | 动作 | res |\n|---|---|---|\n| `dfs(1)` | 先递归左子 `dfs(None)` → 直接返回 | [] |\n| 回到 1 | 记录 1 | [1] |\n| `dfs(2)` | 先递归左子 `dfs(3)` | [1] |\n| `dfs(3)` | 左右都空 → 记录 3 | [1,3] |\n| 回到 2 | 记录 2；右子为空 | [1,3,2] |\n| 回到 1 | 右子树已走完 | [1,3,2] |\n\n结果 `[1,3,2]` ✔ 与官方一致。\n\n### 2.4 迭代写法（题面的进阶要求）\n\n用一个**显式栈**代替函数调用栈，再配一个「当前指针」`cur`：\n\n- 只要 `cur` 不为空，就**一路向左**，把沿途节点压栈（这些节点都是「左子树还没走完」的）；\n- 没法再往左时（`cur` 为空），**弹出栈顶**：它此时就应该是下一个要访问的节点（它的左子树已经全部访问完了），记录它的值；\n- 然后把 `cur` 指向它的**右子**，重复上面的过程。\n\n**手推 `[1,null,2,3]`**：\n\n| 步骤 | cur | 栈 | 动作 | res |\n|---|---|---|---|---|\n| 1 | 1 | [1] | 压 1，向左 → None | [] |\n| 2 | None | [] | 弹出 1，记录 1，cur = 1.right = 2 | [1] |\n| 3 | 2 | [2] | 压 2，向左 → 3 | [1] |\n| 4 | 3 | [2,3] | 压 3，向左 → None | [1] |\n| 5 | None | [2] | 弹出 3，记录 3，cur = None | [1,3] |\n| 6 | None | [] | 弹出 2，记录 2，cur = None | [1,3,2] |\n| 7 | None | [] | cur 为空且栈为空 → 结束 | [1,3,2] |\n\n结果 `[1,3,2]` ✔\n\n## 三、正确性、边界条件与复杂度\n\n**递归版正确性（归纳法）**：假设 `dfs` 对高度小于 h 的子树都能正确产出中序序列。对于高度为 h 的树：先调用 `dfs(node.left)`，按归纳假设它追加了**左子树的中序序列**；再追加 `node.val`；最后调用 `dfs(node.right)` 追加**右子树的中序序列**。三段拼起来正好是「左 → 根 → 右」，所以整棵树正确。\n\n**迭代版正确性（不变量）**：循环过程中保持两条性质——① 栈里存的是那些「已经一路向左压入、但还没被访问」的节点，它们的顺序是从祖先到后代；② 每次弹出栈顶时，这个节点的**整棵左子树都已经访问完**（因为左子树里的节点是在它之后被压栈的，会先被弹出访问）。所以弹出瞬间访问它恰好满足「左 → 根」，之后转向右子树又恢复了同样的局面。\n\n**边界条件**：\n- `root = []`（空树）→ `[]`：`dfs(None)` 立刻返回；迭代版则栈和 cur 都为空，循环不执行。\n- `root = [1]`（单节点）→ `[1]`。\n- 只有左子的链（3 → 左 2 → 左 1）→ `[1,2,3]`：一路向左压到最深，最先访问最左端的 1。\n- 只有右子的链（1 → 右 2 → 右 3）→ `[1,2,3]`：每个节点都没有左子，所以「压栈后立刻弹出并访问」，然后转右。\n- 节点值可以重复、可以为负，这些都不影响遍历逻辑。\n\n**复杂度**：\n- 时间 `O(n)`：每个节点恰好进入/弹出递归调用或栈一次，`append` 是均摊 O(1)。\n- 空间 `O(h)`（h 为树高）：递归版占的是系统调用栈，迭代版占的是自己维护的栈，两者最大深度都等于树高；链状树 h = n，所以最坏是 `O(n)`；平衡树约为 `O(log n)`。另外返回的列表本身占 `O(n)`。\n\n## 四、完整可提交代码（Python，带中文注释）\n\n**写法一：递归**\n\n```python\nclass Solution:\n    def inorderTraversal(self, root):\n        # res 定义在所有递归调用外面：所有层共用同一个列表，\n        # 如果放进 dfs 内部，每次调用都会新建一个列表，最后只剩最后一层的结果。\n        res = []\n\n        def dfs(node):\n            # 空节点代表这条分支走到头了，必须先返回，\n            # 否则下面访问 node.val / node.left 会抛 AttributeError。\n            if node is None:\n                return\n\n            # 中序的三步顺序固定：左 → 根 → 右。\n            # 把这三行的顺序换掉，得到的就分别是后序、前序（这也是三种遍历唯一的区别）。\n            dfs(node.left)          # 1. 先把整棵左子树走完\n            res.append(node.val)    # 2. 再访问当前节点\n            dfs(node.right)         # 3. 最后走整棵右子树\n\n        # 别忘记真正启动一次：只定义不调用，返回的永远是空列表\n        dfs(root)\n        return res\n```\n\n**写法二：迭代（用显式栈，对应题目的进阶要求）**\n\n```python\nclass Solution:\n    def inorderTraversal(self, root):\n        res = []\n        stack = []      # 显式栈：替代递归的函数调用栈，保存「回来了要访问」的节点\n        cur = root      # 当前正在往下走的节点\n\n        # cur 不为空说明还有节点没走到；栈不为空说明还有节点没访问\n        while cur or stack:\n            # 第 1 步：一路向左，把沿途节点压栈。\n            # 这些节点的共同点是「左子树还没处理完」，所以现在不能访问它们。\n            while cur:\n                stack.append(cur)\n                cur = cur.left\n\n            # 第 2 步：无法再向左时，栈顶就是下一个该访问的节点\n            # （它的整棵左子树已经处理完了），弹出并记录它的值。\n            cur = stack.pop()\n            res.append(cur.val)\n\n            # 第 3 步：转向它的右子树，重复同样的过程。\n            # 右子树走完后，循环会回到栈里更上层的节点，相当于递归里的「返回」。\n            cur = cur.right\n\n        return res\n```\n\n两种写法的时间复杂度都是 `O(n)`；空间上递归版占系统调用栈、迭代版占自建栈，都是 `O(h)`，最坏 `O(n)`。\n\n## 五、本题涉及的前置知识\n\n1. **二叉树节点结构**：`node.val`、`node.left`、`node.right`；空节点是显式的 `None`，任何访问子节点的地方都要先判空。\n2. **三种遍历的区别**：前序「根左右」、中序「左根右」、后序「左右根」——递归骨架完全一样，区别只在记录当前节点的那一行放在哪里。\n3. **递归与调用栈**：递归的深度就是树高，所以空间是 `O(h)` 而不是 `O(1)`；显式栈写法只是把这份空间从系统搬到自己的变量里。\n4. **Python 列表操作的代价**：`append` 均摊 O(1)，而 `list1 + list2` 会复制元素（O(长度)），所以要避免在递归里用「拼接返回」的写法。\n\n## 六、常见误区\n\n- **顺序写混**：写成「根 → 左 → 右」就变成前序，「左 → 右 → 根」变成后序。\n- **忘记判空**：直接访问 `node.val` 或递归时忘了判 `None`，会抛 `AttributeError`。\n- **结果列表定义在递归函数内部**：每层各建一个列表，最终只剩最后一层的少量结果。\n- **只定义函数忘记调用**：`dfs(root)` 漏掉，返回空列表。\n- **空间复杂度写成 O(1)**：忽略递归调用栈（或自建栈）的深度。\n- **以为中序结果一定升序**：只有**二叉搜索树（BST）**才有这个性质，普通二叉树没有。\n- **用列表拼接返回**：`return left + [val] + right` 写法可读但会反复复制列表，n 大时退化成 O(n²)。\n\n## 七、同类型相似题推荐\n\n1. **144. 二叉树的前序遍历**（`binary-tree-preorder-traversal`）：同一套骨架，把「记录自己」挪到最前面。\n2. **145. 二叉树的后序遍历**（`binary-tree-postorder-traversal`）：记录挪到最后；迭代写法要更小心，需要额外记录右子是否已访问。\n3. **102. 二叉树的层序遍历**（`binary-tree-level-order-traversal`）：换成 BFS + 队列，按层输出，正好和 DFS 对照着练。",
         "memorizationPoints": "口诀：**左 → 根 → 右**，递归三行定死顺序：「先左子树、再记自己、后右子树」。\n\n必须记住的点：\n1. **递归骨架**：`if node is None: return` → `dfs(node.left)` → `res.append(node.val)` → `dfs(node.right)`；`res` 定义在递归函数**外面**，最后别忘了 `dfs(root)`。\n2. **迭代骨架**（进阶要求）：`while cur or stack:` → 内层 `while cur:` 一路向左压栈 → `cur = stack.pop()` 后 `res.append(cur.val)` → `cur = cur.right`。\n3. **区别三种遍历**：记录自己那一行放在两个递归调用的前面/中间/后面，分别是前序/中序/后序。\n4. **复杂度**：时间 `O(n)`；空间 `O(h)`（递归栈或显式栈，链状树最坏 `O(n)`），输出列表另占 `O(n)`。\n5. **易错**：忘记判空、`res` 放在函数内部、漏掉启动调用、把空间写成 O(1)、误以为中序一定升序（只有 BST 才保证）。\n\nPython 代码骨架：\n`res = []` → `def dfs(node):` → `if node is None: return` → `dfs(node.left)` → `res.append(node.val)` → `dfs(node.right)` → `dfs(root)` → `return res`。",
@@ -7291,10 +7461,12 @@
       }
     },
     {
+      "key": "binary-tree-level-order-traversal:python:solution:reference:fcfa1dfc9546b8f3b558ea8e9cc4a00abd0eb090dbf044b59b463385dc0146cf",
       "slug": "binary-tree-level-order-traversal",
       "language": "python",
       "kind": "solution",
       "variant": "reference",
+      "fingerprint": "fcfa1dfc9546b8f3b558ea8e9cc4a00abd0eb090dbf044b59b463385dc0146cf",
       "payload": {
         "detail": "## 一、解题方向与关键观察\n\n题目要的是**按层分组**的结果（二维列表），所以关键不在「访问顺序」本身，而在**怎么切出层边界**。\n\n1. **层序 = 按到根的距离分组**：根第 1 层，它的孩子第 2 层……每组内部从左到右。\n2. **BFS 用队列（先进先出）天然按层推进**：一层节点按从左到右入队，就会按同样顺序出队；出队时把它们的非空孩子追加到队尾，孩子自然排在下一层的位置。\n3. **「一层处理完了吗」靠每轮开始时量一次队列长度**：进入每轮前，队列里的节点**恰好就是当前这一层的全部节点**，个数记为 `k`；本轮只弹 `k` 次，新入队的孩子排在这 `k` 个之后，自然留到下一轮。\n\n## 二、完整推导\n\n### 2.1 为什么递归（DFS）不直接合适\n\nDFS 走的是一条路径：沿左子树钻到底再回头走右边，得到的是**一维**访问序列，天然不带层边界。若要用递归，需要给函数加一个「层号」参数，把值塞进 `res[层号]` 对应的子列表里（见 4.2 的写法二）。\n\n而 BFS 是「一层一层往外扩」，与题意完全同构，所以是首选。\n\n### 2.2 BFS 分层的核心技巧\n\n```text\nwhile 队列非空:\n    记下 k = len(队列)        # 本层宽度（此刻队列里全是同一层的节点）\n    level = []\n    重复 k 次:\n        弹出队首节点，把它的值放进 level\n        若左孩子存在 → 入队\n        若右孩子存在 → 入队\n    把 level 追加到结果\n```\n\n**不变量**：\n- 每轮开始前：队列里只包含**同一层**的节点，并按从左到右排列；\n- 每轮结束后：队列里恰好变成**下一层**的节点，同样从左到右。\n\n### 2.3 手推官方示例\n\n`root = [3,9,20,null,null,15,7]`（3 的左 9、右 20；20 的左 15、右 7）：\n\n| 轮次 | 进入时队列 | k | 弹出过程 | 是否有孩子入队 | 本轮 level | 结果 |\n|---|---|---|---|---|---|---|\n| 1 | `[3]` | 1 | 弹 3 | 9、20 入队 | `[3]` | `[[3]]` |\n| 2 | `[9,20]` | 2 | 弹 9（无孩子）、弹 20 | 15、7 入队 | `[9,20]` | `[[3],[9,20]]` |\n| 3 | `[15,7]` | 2 | 弹 15、弹 7 | 都无孩子 | `[15,7]` | `[[3],[9,20],[15,7]]` |\n\n第 3 轮结束后队列为空，循环结束 ✔ 与官方输出一致。\n\n## 三、正确性、边界条件与复杂度\n\n**正确性**：\n- **顺序正确**：队列是先进先出，同一层的节点按「父节点的左右顺序」入队，因此层内保持从左到右；不同层之间，上一层全部入队时间早于下一层，所以不会被插队。\n- **分层正确**：每轮固定弹 `k` 次（`k` 是轮初队列长度），本轮新入队的孩子都在队尾、不在 `k` 之内，不会混进本层。\n- **不重不漏**：每个节点恰好入队一次、出队一次；只有非空孩子入队，所以不会漏掉节点。\n\n**边界条件**：\n- `root = []` → `[]`（**空的一维列表**，不是 `[[]]`）。\n- `root = [1]` → `[[1]]`（只有一层，也要包成二维）。\n- `root = [1,2]` → `[[1],[2]]`；`root = [1,null,2]` → `[[1],[2]]`（左、右孩子的层归属相同）。\n- `root = [1,2,3]` → `[[1],[2,3]]`。\n- 左斜链 `1 → 2 → 3` → `[[1],[2],[3]]`（每层只有一个节点）。\n- 节点值可以为负，不影响分组。\n\n**复杂度**：\n- 时间 `O(n)`：每个节点入队、出队各一次（出队用 `deque.popleft()` 是 O(1)）。\n- 空间 `O(n)`：队列最宽时同时存下最宽那一层（满二叉树最宽层可达约 n/2 个节点），另外输出列表本身占 `O(n)`。\n- n 最大 2000，两种写法都不会有压力；若用 `list.pop(0)` 代替 `deque.popleft()`，出队变成 O(n)，整体会退化成 O(n²)。\n\n## 四、完整可提交代码（Python，带中文注释）\n\n**写法一：BFS + 队列（推荐）**\n\n```python\nfrom collections import deque\n\n\nclass Solution:\n    def levelOrder(self, root):\n        # 空树没有任何一层，按题意返回空的一维列表（注意不是 [[]]）\n        if root is None:\n            return []\n\n        # 队列保存「待访问的节点」。用 deque 是因为 popleft() 是 O(1)；\n        # 如果改用普通 list 的 pop(0)，每次都要整体前移元素，整体会退化成 O(n^2)。\n        queue = deque([root])\n        res = []                      # 最终结果：每个元素是一层的值列表\n\n        while queue:\n            level = []                # 本层的值先收集在这里\n            k = len(queue)            # 关键一步：轮初的队列长度就是「本层节点个数」\n            # 只循环 k 次：这一轮新入队的孩子排在队尾，不属于本层，会留到下一轮\n            for _ in range(k):\n                node = queue.popleft()\n                level.append(node.val)\n                # 只把非空孩子入队；把 None 也放进去，之后访问 node.val 会报错\n                if node.left is not None:\n                    queue.append(node.left)\n                if node.right is not None:\n                    queue.append(node.right)\n            # 整层都处理完后再加入答案，保证不同层的值不会混在一起\n            res.append(level)\n\n        return res\n```\n\n**写法二：DFS 递归 + 层号（另一种等价做法）**\n\n```python\nclass Solution:\n    def levelOrder(self, root):\n        res = []                      # res[d] 存第 d 层（从 0 开始编号）的值\n\n        def dfs(node, depth):\n            # 空节点直接返回；depth 表示 node 所在层的编号（根为 0）\n            if node is None:\n                return\n\n            # 第一次走到这一层时，先给这一层开一个空列表，\n            # 否则下面 res[depth] 会越界。\n            if depth == len(res):\n                res.append([])\n\n            res[depth].append(node.val)      # 把值放进它所属的那一层\n            dfs(node.left, depth + 1)        # 左孩子层号 +1\n            dfs(node.right, depth + 1)       # 右孩子层号 +1\n\n        dfs(root, 0)\n        return res\n```\n\n写法二的思路是「前序遍历 + 记录层号」：`res` 的下标就是层号，第一次到达某层时补一个空列表，往后再往里追加值。它同样是 `O(n)` 时间；空间上多了递归调用栈（`O(h)`），链状树最坏 `O(n)`。**注意**：DFS 版本每一层的值是按「前序顺序」追加的，但因为同一层内左孩子总是先于右孩子被访问，所以层内顺序仍然是从左到右，结果与 BFS 一致。\n\n## 五、本题涉及的前置知识\n\n1. **BFS 与队列**：先进先出保证「先入队的先被处理」，这与「一层一层往外扩」同构。\n2. **`deque` 与 `list` 的出队代价**：`popleft()` O(1) vs `pop(0)` O(n)。\n3. **分层技巧**：轮初固定 `k = len(queue)`，只弹 `k` 次。\n4. **二维列表的构造**：结果形状是「列表的列表」，空树要返回 `[]`。\n5. **DFS + 层号**：递归时多带一个 `depth` 参数，用下标直接定位层，是同一问题的另一种解法。\n\n## 六、常见误区\n\n- **空树返回 `[[]]`**：应该是 `[]`；单节点也要返回 `[[1]]` 而不是 `[1]`。\n- **不固定 `k`**：只写「队列非空就弹」，最后得到一维列表，层边界丢失。\n- **动态量长度**：在 `for` 里重新取 `len(queue)`，会把刚入队的孩子算进本层，层界错乱。\n- **`None` 入队**：之后访问 `node.val` 抛 `AttributeError`。\n- **每弹一个节点就追加结果**：应整层处理完毕再 `res.append(level)`。\n- **用 `list.pop(0)` 出队**：结果对，但整体复杂度退化到 `O(n²)`。\n- **DFS 版本忘记补层列表**：`res[depth]` 会下标越界。\n\n## 七、同类型相似题推荐\n\n1. **107. 二叉树的层序遍历 II**（`binary-tree-level-order-traversal-ii`）：同一套 BFS，只是最后把结果整体反转（自底向上）。\n2. **199. 二叉树的右视图**（`binary-tree-right-side-view`）：每层只取最右边那个节点，正好复用「每轮固定 `k` 次」的分层骨架。\n3. **103. 二叉树的锯齿形层序遍历**（`binary-tree-zigzag-level-order-traversal`）：奇数层反转，练习在分层基础上做额外处理。",
         "memorizationPoints": "口诀：**每轮先量宽度 `k = len(queue)`，只弹 `k` 次——弹完这一轮，队列里正好是下一层**。\n\n必须记住的点：\n1. **分层的关键一行**：`k = len(queue)` 放在 `for _ in range(k)` 前面（轮初固定），不能在循环里边弹边重新量。\n2. **队列用 `deque`**：`popleft()` 是 O(1)；`list.pop(0)` 是 O(n)，会让整体退化成 O(n²)。\n3. **只入队非空孩子**；每个节点入队一次、出队一次 → 时间 O(n)，空间 O(n)（最宽一层）。\n4. **边界**：空树 → `[]`（不是 `[[]]`）；单节点 → `[[1]]`；左右单边孩子同样算下一层。\n5. **替代写法**：DFS 递归多带一个 `depth` 参数，`res[depth]` 定位层，第一次到达该层时先 `append([])` 补位；层内顺序依旧是左在右前。\n\n代码骨架：`if root is None: return []` → `queue = deque([root])` → `while queue:` → `level = []; k = len(queue)` → `for _ in range(k): node = queue.popleft(); level.append(node.val); 非空孩子入队` → `res.append(level)` → `return res`。",
@@ -7305,10 +7477,12 @@
       }
     },
     {
+      "key": "diameter-of-binary-tree:python:solution:reference:f815bceb88f66d90aba776b43d7244ac9e5bf104ce6e02abbfe3ef92683803cd",
       "slug": "diameter-of-binary-tree",
       "language": "python",
       "kind": "solution",
       "variant": "reference",
+      "fingerprint": "f815bceb88f66d90aba776b43d7244ac9e5bf104ce6e02abbfe3ef92683803cd",
       "payload": {
         "detail": "## 一、解题方向与关键观察\n\n直径 = 树中**任意两个节点之间最长路径的边数**。三个关键观察：\n\n1. **每条路径都能找到唯一的「最高点」**：路径上最靠近根节点的那个节点。于是这条路径被这个最高点分成两条**向下**的链——一条朝左下、一条朝右下（如果最高点本身就是路径端点，那就只有一条链）。\n2. **以 node 为最高点的最长路径的边数 = 左子树高度 + 右子树高度**。这里约定 `height(node)` 按**节点数**计：空节点为 0、叶子为 1。理由是：从 node 往左下走到最深叶子，链上有 `height(node.left)` 个节点，也就跨过同样多的边；右侧同理，两边相加就是这条「倒 V 形」路径的总边数（**不需要再 +1**，因为数的是边）。\n3. **要对每个节点都算一次候选**，因为最长路径可能完全不经过根。做法是「后序遍历」：先拿到左右子树高度，一边就地更新全局答案，一边把本节点的高度交给父节点。\n\n## 二、完整推导\n\n### 2.1 两种直觉做法为什么不行\n\n- **枚举所有点对**：n 可达 10^4，点对数量约 n²/2 ≈ 5 × 10^7～10^8，而且每对还要算路径长度，整体偏慢。\n- **只看经过根的路径**：会漏答案。例如根只有一条向左的子树，而那条子树内部左右各有一条很长的链——最长路径的最高点其实位于子树内部，根本没有经过根。\n\n### 2.2 递归函数的两个职责（必须分开）\n\n写递归前先给函数定一句话：**`dfs(node)` 返回以 node 为根的子树高度（节点数口径）**。然后在函数内部额外做一件「顺带的事」：用 `l + r` 更新全局答案。\n\n```text\ndfs(node):\n    若 node 为空 → 返回 0\n    l = dfs(node.left)\n    r = dfs(node.right)\n    全局答案 = max(全局答案, l + r)      # 以 node 为最高点的路径（边数）\n    返回 1 + max(l, r)                   # 交给父节点的高度\n```\n\n两个细节：\n- **更新**用的是 `l + r`（两条链都走，因为这条路径的最高点就是 node，它可以向两边展开）；\n- **返回**用的是 `1 + max(l, r)`（只能选更长的一边，因为继续往上的路径不能分叉）。\n\n### 2.3 手推官方示例\n\n`root = [1,2,3,4,5]`：1 的左子 2、右子 3；2 的左子 4、右子 5。\n\n| 节点 | 左右高度 | 候选（l + r） | 返回给父节点 |\n|---|---|---|---|\n| 4（叶）、5（叶） | 0、0 | 0 | 1 |\n| 3（叶） | 0、0 | 0 | 1 |\n| 2 | l=1（4）、r=1（5） | **2** | 1 + max(1,1) = 2 |\n| 1 | l=2（2）、r=1（3） | **3** | 1 + max(2,1) = 3 |\n\n全局答案是 **3** ✔（路径 `4 → 2 → 1 → 3`）。\n\n再看 `root = [1,2,null,3]`（1 → 左 2 → 左 3 的链）：`height(3)=1`，在 2 处候选 = 1 + 0 = 1，返回 2；在 1 处候选 = 2 + 0 = **2** ✔ 与「3 个节点、2 条边」一致。\n\n### 2.4 迭代写法（可选，避免深递归）\n\n用栈模拟**后序遍历**：压入 `(node, False)`；弹出时若 `False`，把它改成 `(node, True)` 再压回去，并把左右孩子压入；若 `True`，说明两个孩子都已经算完，从字典里取出它们的高度（取不到按 0），用 `left + right` 更新答案，再把 `1 + max(left, right)` 写进字典。栈空时返回答案。\n\n## 三、正确性、边界条件与复杂度\n\n**正确性**：\n- 每条路径都对应唯一的最高点，候选 `l + r` 恰好等于「该最高点的左右两条最长下行链拼起来」的长度，因此**不会漏**（每条真实路径都有一个最高点被考虑到）。\n- 反过来，`l + r` 对应的确实是一条真实路径（左链 + node + 右链，没有重复节点），因此**不会多算**。\n- 全局答案取所有节点候选的最大值，就是整棵树的直径。\n\n**边界条件**：\n- `root = []` → 0（题目保证至少 1 个节点，但写法上要稳）。\n- `root = [1]` → 0（单节点没有边）。\n- `root = [1,2]` → 1；`root = [1,2,3]` → 2。\n- `root = [1,2,3,4,5]` → 3。\n- 一条 n 个节点的链 → n − 1。\n- 节点值不影响答案（本题只看结构）。\n\n**复杂度**：\n- 时间 `O(n)`：每个节点访问一次。\n- 空间 `O(h)`（h 为树高）：递归版占系统调用栈，链状树最坏 `O(n)`；迭代版用字典存高度，空间 `O(n)`。\n- **实践提醒**：n 最大 10^4，Python 默认递归上限约 1000，链状树用递归有触发 `RecursionError` 的风险；要么改写显式栈迭代，要么明确提高递归上限。\n\n## 四、完整可提交代码（Python，带中文注释）\n\n**写法一：递归（后序遍历）**\n\n```python\nclass Solution:\n    def diameterOfBinaryTree(self, root):\n        # ans 保存全局最优：目前找到的最长路径的边数。\n        # 放在 self 上（或用 nonlocal），这样所有递归层改的都是同一个值；\n        # 如果写成 dfs 内部的局部变量，每层各建一个，外层读不到结果。\n        self.ans = 0\n\n        def dfs(node):\n            # dfs 的职责：返回「以 node 为根的子树高度」，按节点数算：\n            # 空子树高度 0，叶子节点高度 1\n            if node is None:\n                return 0\n\n            # 第 1 步：先拿到左右子树的高度（后序：先算孩子，再算自己）\n            l = dfs(node.left)\n            r = dfs(node.right)\n\n            # 第 2 步：就地更新答案。\n            # 以 node 为「最高点」的最长路径 = 向左下走 l 条边 + 向右下走 r 条边，\n            # 因为高度是按节点数算的，节点数正好等于要跨过的边数，所以这里不 +1。\n            if l + r > self.ans:\n                self.ans = l + r\n\n            # 第 3 步：把本节点的高度交给父节点。\n            # 只能选更长的一边：继续往上的路径不能分叉。\n            return 1 + max(l, r)\n\n        dfs(root)\n        return self.ans\n```\n\n**写法二：迭代（显式后序遍历，避免深树递归超限）**\n\n```python\nclass Solution:\n    def diameterOfBinaryTree(self, root):\n        if root is None:\n            return 0\n\n        # 栈里放 (节点, 是否已处理完孩子)：\n        # False 表示「还要先下去处理孩子」，True 表示「孩子的结果已经就绪」\n        stack = [(root, False)]\n        height = {}          # 记录每个节点的高度，供父节点取用\n        ans = 0\n\n        while stack:\n            node, ready = stack.pop()\n\n            if not ready:\n                # 第一次弹出：把自己标记为「稍后再处理」压回去，\n                # 然后把孩子压进来（后序：孩子先出栈、先被算完）\n                stack.append((node, True))\n                if node.right is not None:\n                    stack.append((node.right, False))\n                if node.left is not None:\n                    stack.append((node.left, False))\n            else:\n                # 第二次弹出：孩子已经算完，可以结算自己了。\n                # 空孩子的高度按 0 处理，所以用 pop(..., 0) 的默认值。\n                left = height.pop(node.left, 0)\n                right = height.pop(node.right, 0)\n\n                # 以 node 为最高点的路径长度（边数）就是左右高度之和\n                if left + right > ans:\n                    ans = left + right\n\n                # 自己的高度（节点数口径）交给父节点；顺手用 pop 释放孩子的高度\n                height[node] = 1 + max(left, right)\n\n        return ans\n```\n\n两种写法时间都是 `O(n)`；递归版空间 `O(h)`，迭代版因为额外用了高度字典，空间是 `O(n)`。\n\n## 五、本题涉及的前置知识\n\n1. **路径长度按边数**：单节点树直径 0、两节点 1；它和「高度/深度按节点数」是两套口径，注意别混。\n2. **树高的定义**：本解采用「节点数」口径（空 0、叶 1），所以 `l + r` 恰好等于边数。\n3. **后序遍历**：先递归左右孩子、再处理自己，天然适合「需要孩子结果」的题。\n4. **闭包 / `nonlocal` / `self` 属性**：全局答案要在多层递归之间共享，不能是函数内的局部变量。\n5. **递归深度**：递归开销等于树高；Python 默认上限约 1000，本题 n 可达 10^4，链状树要考虑迭代写法。\n\n## 六、常见误区\n\n- **按节点数算直径**：本题是边数，单节点应为 0；老是把 `+1` 加上去就会整体偏大。\n- **只在根处算 `左高 + 右高`**：最长路径可能藏在子树里，必须每个节点都当一次最高点。\n- **返回父节点时写 `l + r`**：上行路径不能分叉，应该返回 `1 + max(l, r)`；写成 `l + r` 会让祖先拿到一个不存在的「路径高度」。\n- **全局答案写成局部变量**：每层各建一个，最后只剩最内层的结果。\n- **忘记空节点 / 单节点**：空返回 0；单节点答案 0。\n- **深树硬用递归**：可能 `RecursionError`。\n\n## 七、同类型相似题推荐\n\n1. **104. 二叉树的最大深度**（`maximum-depth-of-binary-tree`）：本题的「半个版本」，只求高度、不更新全局最优，是熟悉后序递归的起点。\n2. **124. 二叉树中的最大路径和**（`binary-tree-maximum-path-sum`）：和本题骨架完全一样，只是把「边数」换成「节点值之和」，而且候选可以为负、需要 `max(0, …)` 的门槛。\n3. **687. 最长同值路径**（`longest-univalue-path`）：路径有额外约束（相邻节点值要相同），依然沿用「向下交链、就地更新答案」的套路。",
         "memorizationPoints": "口诀：**每个节点都当一次「最高点」——候选 = 左高 + 右高，向上交 `1 + max(左高, 右高)`**。\n\n必须记住的点：\n1. **直径是边数**（不是节点数）：单节点 0、两节点 1；本解的高度按节点数算（空 0、叶 1），所以候选正好是 `l + r`，**不要再 +1**。\n2. **必须遍历所有节点**：最长路径可能不经过根；每条路径都有唯一的「最高点」，所以「每个节点算一次候选」既不漏也不多。\n3. **两个职责分开**：`ans = max(ans, l + r)` 就地更新；`return 1 + max(l, r)` 交给父节点（上行路径不能分叉）。全局答案要用 `self.ans` / `nonlocal`，不能写成本地变量。\n4. **复杂度**：时间 `O(n)`；递归空间 `O(h)`（链状树最坏 `O(n)`），迭代版用高度字典是 `O(n)`。\n5. **易错**：把直径按节点数算、只在根处算一次、返回 `l + r`、全局答案放错位置、链状深树递归超限。\n\n代码骨架：`self.ans = 0` → `dfs(node)`：`if node is None: return 0` → `l = dfs(node.left)` → `r = dfs(node.right)` → `self.ans = max(self.ans, l + r)` → `return 1 + max(l, r)` → `dfs(root)` → `return self.ans`。",
@@ -7319,10 +7493,12 @@
       }
     },
     {
+      "key": "maximum-depth-of-binary-tree:python:solution:reference:9cead6d91fd4ca7eb786592cc378e5b0da9028a390ca137956ddd0a02efab080",
       "slug": "maximum-depth-of-binary-tree",
       "language": "python",
       "kind": "solution",
       "variant": "reference",
+      "fingerprint": "9cead6d91fd4ca7eb786592cc378e5b0da9028a390ca137956ddd0a02efab080",
       "payload": {
         "detail": "## 一、解题方向与关键观察\n\n题目要的是「从根节点到最远叶子节点的最长路径上的**节点数**」。三个关键观察：\n\n1. **整棵树和它的子树是同一个问题**（只是规模变小），所以递归是天然的选择。写之前先给递归函数定一句话：**「返回以该节点为根的子树的最大深度」**。\n2. 这条定义立刻导出关系式：空节点返回 0；非空节点的深度 = **1 + max(左子树深度, 右子树深度)**。其中 **1 代表当前节点自己占的一层**，`max` 表示「要走最长的路，就在左右两边挑更深的那条」。\n3. **不需要真的把每条路径都枚举出来**。因为关系式只依赖左右子树的深度，所以一次遍历（DFS 或 BFS）就能把所有信息汇总成答案。换个说法：给每个节点标注「它在第几层」，遍历中记录出现过的最大层号即可。\n\n## 二、完整推导\n\n### 2.1 递归式的由来\n\n设 `depth(node)` 表示「以 node 为根的子树的最大深度」。\n\n- 若 `node` 是 `None`：这棵子树什么都没有，深度是 **0**；\n- 否则：从 `node` 出发到最远叶子，路径一定是 `node` → （左子树里的最长路）或（右子树里的最长路）。所以\n  > `depth(node) = 1 + max(depth(node.left), depth(node.right))`。\n\n用叶子节点验证：叶子左右都是空，于是 `1 + max(0, 0) = 1` ✔ 正好符合「单节点深度为 1」。用空树验证：`depth(None) = 0` ✔ 符合「空树深度为 0」。\n\n### 2.2 手推官方示例\n\n`root = [3,9,20,null,null,15,7]` 的树形：\n\n```text\n        3           第 1 层\n       / \\\n      9   20        第 2 层\n         /  \\\n        15   7      第 3 层\n```\n\n- `depth(9) = 1`（叶子）；`depth(15) = 1`；`depth(7) = 1`；\n- `depth(20) = 1 + max(1, 1) = 2`；\n- `depth(3) = 1 + max(depth(9)=1, depth(20)=2) = **3**` ✔\n\n再看 `root = [1,null,2]`：1 没有左子，右子是 2，所以 `depth(1) = 1 + max(0, 1) = 2` ✔\n\n### 2.3 两种一次遍历的写法\n\n**写法 A：DFS + 显式栈（推荐）**——栈里存 `(节点, 该节点所在层数)`。根是第 1 层；每弹出一个节点就用它的层数更新答案，再把它**非空**的孩子以「层数 + 1」压栈。遍历结束时答案就是最大层号。\n\n**写法 B：BFS + 队列（按层计数）**——队列里放当前这一层的所有节点；每处理完一层，`depth += 1`，直到队列为空。BFS 的好处是层数天然递增，不需要额外存层号；代价是最坏情况下队列里要同时放下一整层的节点。\n\n## 三、正确性、边界条件与复杂度\n\n**正确性（对树高归纳）**：设 `depth` 对高度小于 h 的子树都返回正确值。对高度为 h 的树：`depth(node.left)` 与 `depth(node.right)` 按归纳假设分别是左右子树的真实最大深度；任何从 `node` 出发到叶子的路径，要么先进入左子树、要么先进入右子树，长度分别是 `1 + depth(left)` 和 `1 + depth(right)`，所以最长路径的长度正好是 `1 + max(...)`，与公式一致。基线：空树返回 0，符合定义。\n\n**边界条件**：\n- `root = []` → **0**（没有任何层，不是 1）。\n- `root = [1]` → **1**（单节点就是 1 层）。\n- `root = [1,null,2]` → **2**（只有右子）。\n- 一条向左的链 `1 → 2 → 3` → **3**；一条向右的链 `1 → 2 → 3` → **3**（链状树的深度等于链上节点数）。\n- 满二叉树三层（7 个节点）→ **3**。\n- 节点值可以为负、可以为 0，都不影响深度（深度只看结构，不看值）。\n\n**复杂度**：\n- 时间 `O(n)`：每个节点恰好被访问一次。\n- 空间 `O(h)`，h 为树高：递归版占系统调用栈，迭代版占自建栈，两者的最大深度都等于树高；链状树最坏 `O(n)`，平衡树约 `O(log n)`。若用 BFS，队列最大长度是「最宽的一层」，最坏可达 `O(n)`。\n- **实践提醒**：Python 默认的递归层数上限大约是 1000，而本题节点数最多 10^4，链状树会让递归写法有触发 `RecursionError` 的风险。用显式栈（或 BFS）就没有这个问题，这也是本题值得顺手练迭代写法的原因。\n\n## 四、完整可提交代码（Python，带中文注释）\n\n**写法一：递归**\n\n```python\nclass Solution:\n    def maxDepth(self, root):\n        # dfs(node) 的含义：返回「以 node 为根的子树」的最大深度（节点数）\n        def dfs(node):\n            # 空子树什么都没有，深度是 0。\n            # 这一条是递归的「出口」，也保证了叶子节点会得到 1 + max(0, 0) = 1。\n            if node is None:\n                return 0\n\n            # 当前节点自己占 1 层；要走最长的路，就在左右子树里挑更深的那条。\n            # 注意必须用 max：换成 min 求的就是「最小深度」，是另一道题了。\n            return 1 + max(dfs(node.left), dfs(node.right))\n\n        return dfs(root)\n```\n\n**写法二：DFS 迭代（用显式栈保存层数，避免深树递归超限）**\n\n```python\nclass Solution:\n    def maxDepth(self, root):\n        # 空树没有任何层，直接返回 0\n        if root is None:\n            return 0\n\n        # 栈里存 (节点, 该节点所在层数)；根节点是第 1 层\n        stack = [(root, 1)]\n        ans = 0\n\n        while stack:\n            node, depth = stack.pop()   # 取出一个待处理节点和它的层号\n            # 见过的最深层号就是答案（当前节点自己的层号一定 ≥ 祖先的层号）\n            ans = max(ans, depth)\n\n            # 孩子的层数 = 父节点层数 + 1；\n            # 只把非空孩子压栈，避免后面访问 None 的孩子时抛 AttributeError\n            if node.left is not None:\n                stack.append((node.left, depth + 1))\n            if node.right is not None:\n                stack.append((node.right, depth + 1))\n\n        return ans\n```\n\n**写法三（可选）：BFS 按层计数**\n\n```python\nfrom collections import deque\n\nclass Solution:\n    def maxDepth(self, root):\n        if root is None:\n            return 0\n\n        queue = deque([root])   # 队列里放「当前这一层」的节点\n        depth = 0\n\n        while queue:\n            # 本层有多少个节点，就只处理这么多，处理完就进入下一层\n            for _ in range(len(queue)):\n                node = queue.popleft()\n                if node.left is not None:\n                    queue.append(node.left)\n                if node.right is not None:\n                    queue.append(node.right)\n            depth += 1          # 本层处理完，层数 +1\n\n        return depth\n```\n\n三种写法时间都是 `O(n)`；递归版与 DFS 迭代版的空间是 `O(h)`，BFS 版是「最宽一层」的规模（最坏 `O(n)`）。\n\n## 五、本题涉及的前置知识\n\n1. **深度的定义**：数的是**节点数**，不是边数；因此空树 0、单节点 1。\n2. **二叉树节点结构**：`val` / `left` / `right`，空孩子是显式的 `None`，访问前要判空。\n3. **递归函数的语义先行**：树题的第一步通常不是「怎么递归」，而是「这个函数返回什么信息」。定义清楚了，出口（空节点返回 0）和组合方式（`1 + max(...)`）就自然出来了。\n4. **DFS 与 BFS 的选择**：DFS（递归或显式栈）适合「一条路径走到底」的信息；BFS（队列）适合「按层」的信息，本题两者都能用。\n5. **递归深度与栈空间**：递归开销不是「免费」的，深度等于树高，最坏 `O(n)`；Python 默认上限约 1000，深树要改用迭代。\n\n## 六、常见误区\n\n- **把深度当边数**：答案会系统性少 1（本题要的是路径上的节点数）。\n- **空树返回 1**：正确的是 0；对应地，单节点应返回 1。\n- **把 `max` 写成 `min`**：那求的是「最小深度」，是另一道题（而且最小深度的空节点处理更绕）。\n- **递归不判空**：直接访问 `node.left`/`node.right` 会抛 `AttributeError`。\n- **深树硬用递归**：链状树（10^4 个节点）可能触发 `RecursionError`。\n- **迭代时把 `None` 也压栈**：弹出后访问它的孩子会崩；只压非空孩子。\n- **空间复杂度写成 `O(1)`**：递归栈、显式栈或 BFS 队列都占空间，最坏 `O(n)`。\n\n## 七、同类型相似题推荐\n\n1. **111. 二叉树的最小深度**（`minimum-depth-of-binary-tree`）：同样的骨架，但「只有一个孩子的节点」不能直接取 `min`（那条路并不是叶子），是练边界的好题。\n2. **543. 二叉树的直径**（`diameter-of-binary-tree`）：递归里同时「返回深度」和「更新全局答案」，正好体会「返回值」与「全局最优」的分工。\n3. **110. 平衡二叉树**（`balanced-binary-tree`）：本质是求深度的过程顺带判断左右高度差，是最大深度的直接应用。",
         "memorizationPoints": "口诀：**空树是 0，其余 `1 + max(左, 右)`**——那个 1 就是当前节点自己占的一层。\n\n必须记住的点：\n1. **深度数节点数**（不是边数）：空树 0、单节点 1、根加一个孩子是 2。\n2. **递归定义先行**：`dfs(node)` = 「以 node 为根的子树的最大深度」；空节点返回 0；非空 `return 1 + max(dfs(node.left), dfs(node.right))`。用 `min` 就变成最小深度了。\n3. **迭代写法**：栈里存 `(节点, 层数)`，根是 `(root, 1)`；每次弹出用层数更新答案，再把**非空**孩子以「层数 + 1」压栈；遍历结束返回答案。\n4. **BFS 写法**：队列按层处理，每处理完一层 `depth += 1`。\n5. **复杂度**：时间 `O(n)`；DFS 空间 `O(h)`（链状树最坏 `O(n)`），BFS 空间是最宽一层的规模（最坏 `O(n)`）。\n6. **易错**：把深度当边数、空树返回 1、把 `max` 写成 `min`、忘判空、深树硬用递归（Python 默认递归上限约 1000，本题 n 可达 10^4）。",
@@ -7333,10 +7509,12 @@
       }
     },
     {
+      "key": "merge-intervals:python:solution:reference:bfc09aec29481b3006c82ede14120a5b5098afcb038948c1ffb6ab33bd0477ae",
       "slug": "merge-intervals",
       "language": "python",
       "kind": "solution",
       "variant": "reference",
+      "fingerprint": "bfc09aec29481b3006c82ede14120a5b5098afcb038948c1ffb6ab33bd0477ae",
       "payload": {
         "detail": "## 一、解题方向与关键观察\n\n题目要求把所有重叠的区间合并，输出两两不重叠、且恰好覆盖输入的区间数组。先抠清三个语义事实：\n\n1. **区间是闭区间**，所以「重叠」的判定是：把两个区间按起点排成 `[a,b]`、`[c,d]`（`a ≤ c`），它们重叠 ⟺ **`c ≤ b`**。这条同时包含两种情况：有交集（`c < b`）与**端点相接**（`c = b`，例如 `[1,4]` 与 `[4,5]`）。\n2. **输入没有排序**（官方示例 `[[4,7],[1,4]]` 就是反序的），所以不能假设「相邻的才可能重叠」。\n3. **包含关系要当心**：`[1,10]` 与 `[2,3]` 合并后仍是 `[1,10]`，右端点不能被改小。\n\n由此得到本题的核心方向：\n\n- **先按起点排序**。排好序之后，一个区间只可能和「离它最近的那一段已合并区间」重叠，不需要回头和所有区间比较。\n- **再从左到右扫一遍**，用「当前正在合并的一段」和下一个区间比较：接得上就延长它，接不上就把它定型、另起一段。\n\n## 二、完整推导\n\n### 2.1 为什么不能靠两两比较反复合并\n\n直觉做法是「谁和谁重叠就合并，反复做直到不能再合」。麻烦在于**连锁重叠**：`[[1,3],[2,6],[5,8]]` 里，`[1,3]` 与 `[2,6]` 合成 `[1,6]` 之后，这个新的 `[1,6]` 又和 `[5,8]` 重叠，要再合成 `[1,8]`。每轮比较是 O(n²) 对，最坏要跑多轮；本题 n 最大 10^4，O(n²) 约 10^8 次比较，偏慢。\n\n### 2.2 排序带来的关键简化\n\n把所有区间**按起点从小到大排序**，然后依次处理，维护一个「正在合并的区间」`cur = [s, e]`（初始为第一个区间）。下一个区间是 `[a, b]`：\n\n- 若 **`a > e`**：它与 `cur` 完全不重叠。更关键的是，**后面所有区间的起点都 ≥ a > e**，所以它们也不可能再和 `cur` 重叠——`cur` 已经定型，放进结果，然后令 `cur = [a, b]`。\n- 若 **`a ≤ e`**：两者重叠或相接，合并成 **`[s, max(e, b)]`**（右端取较大值，处理包含关系）。\n\n**不变量**：处理到第 i 个区间时，结果里的区间都已定型、两两不重叠；而 `cur` 是「已处理过、尚未定型」的那些区间合并成的一段，它的右端是目前为止的最远延伸。因为每个区间只与 `cur` 比较一次，扫描是线性的。\n\n### 2.3 手推两个例子\n\n**示例一**：`intervals = [[1,3],[2,6],[8,10],[15,18]]`（已按起点排序）\n\n| 处理 | 判断 | 动作 | 结果列表 |\n|---|---|---|---|\n| `[1,3]` | 结果为空 | `cur = [1,3]` | [] |\n| `[2,6]` | 2 ≤ 3，重叠 | 合并成 `[1, max(3,6)] = [1,6]` | [] |\n| `[8,10]` | 8 > 6，不重叠 | `[1,6]` 定型；`cur = [8,10]` | [[1,6]] |\n| `[15,18]` | 15 > 10，不重叠 | `[8,10]` 定型；`cur = [15,18]` | [[1,6],[8,10]] |\n| 扫描结束 | — | `cur` 放入结果 | [[1,6],[8,10],[15,18]] |\n\n**示例二（连锁 + 相接）**：`[[1,3],[2,6],[5,8]]` → `[1,3]` 与 `[2,6]` 合成 `[1,6]`；`[5,8]` 的起点 5 ≤ 6，继续合并成 `[1,8]`，最终 `[[1,8]]`。\n**示例三（包含）**：`[[1,10],[2,3]]` → 2 ≤ 10，合并成 `[1, max(10,3)] = [1,10]`，最终 `[[1,10]]`。\n\n## 三、正确性、边界条件与复杂度\n\n**正确性证明（归纳）**：\n- **结果里的区间两两不重叠**：一个区间只有在其起点严格大于前一段右端时才被定型；而后续区间的起点只会更大，所以它不会再与任何后来的区间重叠。\n- **不遗漏任何覆盖范围**：当 `a ≤ e` 时，两个区间有公共部分（或至少相接），把右端更新为 `max(e, b)` 恰好覆盖两者并集；当 `a > e` 时二者无交集，拆成两段不会丢失任何点。\n- **每个区间都被处理且只处理一次**：循环遍历全部区间，判断分支只有「追加」和「延长」两种，都保持了已处理区间的完整覆盖。\n\n**边界条件**：\n- `[[1,3]]` → `[[1,3]]`：只有一个区间，直接返回。\n- `[[1,4],[4,5]]` → `[[1,5]]`：**端点相接必须合并**，判断里要写严格的 `start > res[-1][1]`。\n- `[[4,7],[1,4]]` → `[[1,7]]`：输入无序，排序后才是 `[1,4]`、`[4,7]`。\n- `[[1,2],[3,4]]` → 保持 `[[1,2],[3,4]]`：3 > 2，不重叠。\n- `[[1,10],[2,3]]` → `[[1,10]]`：包含关系，右端取 max 才不会被缩短。\n- 约束保证 `0 ≤ start_i ≤ end_i`，所以区间本身合法、不会出现起点大于终点的情况。\n\n**复杂度**：\n- 时间 `O(n log n)`：排序是主导项（`n ≤ 10^4` 时约 1.3 × 10^5 次比较量级），之后的扫描是 `O(n)`。\n- 空间 `O(n)`：结果列表最多包含 n 个区间；此外 Python 的 `list.sort`（Timsort）内部需要 `O(n)` 量级的辅助内存。若不想改动输入而用 `sorted(...)`，还会再多一份长度 n 的新列表。\n\n## 四、完整可提交代码（Python，带中文注释）\n\n```python\nclass Solution:\n    def merge(self, intervals):\n        # 第 1 步：按区间的左端点（起点）从小到大排序。\n        # 排好序之后，任意两个可能重叠的区间在顺序上一定挨在一起，\n        # 于是每个区间只需要和「已经合并出来的最后一个区间」比较一次。\n        # 注意 list.sort 是原地排序，会改变传入列表的顺序；如果不允许改动输入，\n        # 可以改成 intervals = sorted(intervals, key=lambda x: x[0])（代价是多占 O(n) 空间）。\n        intervals.sort(key=lambda x: x[0])\n\n        # res 保存已经定型、彼此不重叠的区间\n        res = []\n\n        # 第 2 步：从左到右扫一遍\n        for start, end in intervals:\n            # 情况一：res 为空（这是第一个区间），或者当前区间的起点「严格大于」\n            # 最后一个区间的右端点 —— 说明两者不重叠，当前区间独立成一段。\n            # 这里必须是严格大于：起点等于上一个右端点属于「端点相接」，\n            # 按题意应当合并（例如 [1,4] 与 [4,5] 要合成 [1,5]）。\n            if not res or start > res[-1][1]:\n                # 新建一个列表放进结果，而不是把输入里的子列表直接塞进去：\n                # 否则下面修改右端点时会连带改到调用方传入的数据。\n                res.append([start, end])\n            else:\n                # 情况二：重叠或端点相接，合并进最后一个区间。\n                # 右端点取两者较大值：如果当前区间被完全包含\n                # （例如已有 [1,10]，又来 [2,3]），右端点不能被改小。\n                res[-1][1] = max(res[-1][1], end)\n\n        # 每个区间只被处理一次；返回合并好的结果\n        return res\n```\n\n## 五、本题涉及的前置知识\n\n1. **闭区间的重叠判定**：两区间 `[a,b]`、`[c,d]`（`a ≤ c`）重叠 ⟺ `c ≤ b`；端点相接算重叠。\n2. **排序的作用与代价**：排序后重叠关系变成「局部」的，这是能把 O(n²) 降到 O(n log n) 的关键；Python 里 `list.sort()` 原地排序、`sorted()` 返回新列表。\n3. **Python 语法细节**：`for start, end in intervals` 是解包（每个元素的长度必须正好是 2，否则 `ValueError`）；`res[-1]` 是列表最后一个元素，`res[-1][1]` 是「最后一个区间的右端点」。\n4. **复杂度量级**：`n ≤ 10^4` 时 O(n²) 约 10^8 偏慢，O(n log n) 完全安全。\n\n## 六、常见误区\n\n- **把端点相接当成不重叠**：判断写成 `start >= res[-1][1]`，`[[1,4],[4,5]]` 会被拆成两段，与题意不符。\n- **合并时右端只写 `end`**：遇到包含关系会把区间缩短（`[[1,10],[2,3]]` 错成 `[1,3]`），必须取 `max`。\n- **忘记排序**：输入是无序的，不排序时「只和最后一个区间比较」的结论不成立。\n- **污染输入数据**：把输入里的子列表 append 进结果再原地改它的右端点，会改到调用方传入的数组。\n- **用暴力反复两两合并**：连锁重叠会迫使它跑多轮，最坏 O(n²)。\n\n## 七、同类型相似题推荐\n\n1. **57. 插入区间**（`insert-interval`）：在一组已排序且不重叠的区间里插入一个新区间，正好复用「找重叠段 → 合并 → 拼前后」的套路。\n2. **435. 无重叠区间**（`non-overlapping-intervals`）：同一套按起点排序的骨架，但要按右端点贪心选择，是「区间调度」的经典入门。\n3. **986. 区间列表的交集**（`interval-list-intersections`）：两个有序区间列表求交集，练习双指针在两个区间序列上同步推进。",
         "memorizationPoints": "口诀：**先按起点排序，再从左到右扫一遍——接得上就合并（右端取 max），接不上就另起一段**。\n\n四个必须记住的点：\n1. **重叠判定（闭区间）**：排序后比较 `start` 与「结果里最后一个区间的右端」；`start <= 右端` 就是重叠。**端点相接也算重叠**（`[1,4]` 与 `[4,5]` → `[1,5]`），所以判断新区间要用严格的 `start > res[-1][1]`。\n2. **合并规则**：`res[-1][1] = max(res[-1][1], end)`。取 max 是为了应对包含关系（已有 `[1,10]`，来了 `[2,3]`，结果仍是 `[1,10]`）。\n3. **为什么排序后只看最后一个区间**：`start` 已大于最后一个区间的右端时，后面所有区间的起点只会更大，因此都不可能再与它重叠——那一段就定型了。\n4. **复杂度**：排序 O(n log n) 主导，扫描 O(n)，总时间 O(n log n)；空间 O(n)（输出列表，加上 Timsort 的 O(n) 辅助内存）。\n\n代码骨架（Python）：\n`intervals.sort(key=lambda x: x[0])` → `res = []` → `for start, end in intervals:` → `if not res or start > res[-1][1]: res.append([start, end])` → `else: res[-1][1] = max(res[-1][1], end)` → `return res`。",
@@ -7347,10 +7525,12 @@
       }
     },
     {
+      "key": "number-of-islands:python:solution:reference:13038c946f9c48189a621360b8b20c076256c4e2337ffc268eace43b256fa5cb",
       "slug": "number-of-islands",
       "language": "python",
       "kind": "solution",
       "variant": "reference",
+      "fingerprint": "13038c946f9c48189a621360b8b20c076256c4e2337ffc268eace43b256fa5cb",
       "payload": {
         "detail": "## 一、解题方向与关键观察\n\n题目问的是「岛屿数量」，而岛屿的定义是「四方向相连的陆地连成的一块」——翻译成图论的语言就是：**把网格看成图（格子是点、上下左右相邻是边），一座岛就是 '1' 构成的一个连通块**，题目要数连通块的个数。\n\n三个关键观察：\n\n1. **不能用「数一共有多少个 '1'」代替**：一块连通的陆地无论多大都只算 1 座，所以必须能识别「这块陆地是否已经被数过」。\n2. **发现新陆地时，最好把它整块「抹掉」**：扫描时遇到一个没被处理过的 '1'，就说明发现了一座新岛（数量 +1），随后从这里出发沿四方向把整块陆地标记为已访问——这样后面再扫到它时就不会重复计数。\n3. **「抹掉整块」用 DFS（栈）或 BFS（队列）都行**，但**不要用递归 DFS**：m × n 最大 300 × 300 = 9 × 10^4，一条蛇形陆地会让递归深度接近 9 × 10^4，远超 Python 默认递归上限（约 1000），会直接抛 `RecursionError`。\n\n## 二、完整推导\n\n### 2.1 扫描 + 泛洪的框架\n\n```text\nans = 0\nfor i in range(rows):\n    for j in range(cols):\n        if grid[i][j] != '1':\n            continue\n        ans += 1                    # 发现一座还没被数过的岛\n        # 从 (i, j) 出发，把整块相连陆地标记掉（泛洪）\n        ...\nreturn ans\n```\n\n**为什么这个框架既不漏也不重**：每一座岛恰好有一个「最左上」的格子（按行优先扫描时它最先被扫到）。当外层循环扫到 `(i, j)` 且它是 `'1'` 时，说明这座岛**此前从未被处理过**——因为一旦处理过，它的所有格子都已经变成 `'0'`（或标记为 visited）了。\n\n**框架的不变量**：外层循环走到 `(i, j)` 时，所有「扫描顺序在它之前」的格子里的陆地都已被标记成已访问。\n\n### 2.2 泛洪（标记整块）怎么做\n\n从起点出发，把起点压入容器并**立即标记**；然后不断取出一个格子，检查它上下左右四个邻居：在界内且是 `'1'` 的，**先标记、再压入容器**。容器空时这一块就处理完了。\n\n- 用**栈** → 深度优先（DFS）：一次拿一个，先把最近发现的邻居处理掉；\n- 用**队列** → 广度优先（BFS）：按「离起点几步」的顺序一圈圈扩散。\n\n岛屿题只关心「把整块找出来」，不关心顺序或步数，所以两者完全等价。\n\n### 2.3 手推官方示例 2\n\n网格（用 1/0 简写）：\n\n```text\n1 1 0 0 0\n1 1 0 0 0\n0 0 1 0 0\n0 0 0 1 1\n```\n\n- 扫到 (0,0) 是 '1' → `ans = 1`，从它出发四方向泛洪，标记掉 (0,0)(0,1)(1,0)(1,1)；\n- 继续扫：全是 '0' 或已标记；\n- 扫到 (2,2) 是 '1' → `ans = 2`，泛洪只标记它自己（四个邻居都是水/边界）；\n- 扫到 (3,3) 是 '1' → `ans = 3`，泛洪标记 (3,3)(3,4)；\n- 扫描结束 → 答案 **3** ✔\n\n示例 1 中整块陆地连成一片，只在 (0,0) 处计数一次，其余格子都已被标记 → 答案 **1** ✔\n\n## 三、正确性、边界条件与复杂度\n\n**正确性**：\n- **不漏**：每座岛的所有格子都连通，泛洪会沿着边把整块走遍，所以每座岛至少被计数一次。\n- **不重**：计数只发生在外层循环遇到「尚未被标记的 '1'」时；而一座岛被计数后，泛洪立刻把它的全部格子标记掉，后续扫描不会再遇到它的 '1'。\n- **终止**：每次标记都发生在格子入容器之前，所以同一个格子最多入容器一次；容器元素有限，泛洪一定结束。\n\n**边界条件**：\n- 全水网格（如 `[['0']]`）→ 0；\n- 单个陆地（`[['1']]`）→ 1；\n- 斜对角不算相邻：`[['1','0'],['0','1']]` → **2**；\n- 一条蛇形陆地铺满网格 → 只有 1 座，但泛洪过程中容器会变得很大（这也是不能用递归的原因）；\n- 网格四边之外当作水，所以不需要特殊处理越界，只要在访问邻居前做 `0 <= nr < rows and 0 <= nc < cols` 检查即可。\n\n**复杂度**：\n- 时间 `O(mn)`：每个格子最多被压入容器一次，每次弹出只检查 4 个邻居（常数）；外层双循环也是 O(mn)。\n- 空间 `O(mn)`：最坏情况（一整块陆地）容器里会攒下大量格子；用 visited 数组也是 O(mn)。原地修改 grid 时除容器外不需要额外空间。\n\n## 四、完整可提交代码（Python，带中文注释）\n\n**写法一：显式栈 DFS（推荐，深网格也安全）**\n\n```python\nclass Solution:\n    def numIslands(self, grid):\n        # 防御性判断：空网格直接返回 0（本题保证非空，但这样更稳）\n        if not grid or not grid[0]:\n            return 0\n\n        rows, cols = len(grid), len(grid[0])\n        ans = 0                          # 岛屿数量\n\n        for i in range(rows):\n            for j in range(cols):\n                # 只有遇到还没被处理过的陆地，才是一座新岛\n                if grid[i][j] != '1':    # 注意：网格里存的是字符 '1'，不是数字 1\n                    continue\n\n                ans += 1                 # 发现一座新岛\n                stack = [(i, j)]\n                grid[i][j] = '0'         # 入栈即标记，避免同一格被多个邻居重复加入\n\n                # 泛洪：把与起点相连的整块陆地全部标记掉\n                while stack:\n                    r, c = stack.pop()\n                    # 只考虑上下左右四个方向（斜对角不算相邻）\n                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nr, nc = r + dr, c + dc\n                        # 边界检查 + 是未访问的陆地\n                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':\n                            grid[nr][nc] = '0'      # 先标记，再入栈\n                            stack.append((nr, nc))\n                # 用显式栈代替递归：蛇形陆地铺满 300×300 也不会超出递归深度\n\n        return ans\n```\n\n**写法二：BFS 队列（同样是 O(mn)，扩散顺序按「离起点几步」）**\n\n```python\nfrom collections import deque\n\n\nclass Solution:\n    def numIslands(self, grid):\n        if not grid or not grid[0]:\n            return 0\n\n        rows, cols = len(grid), len(grid[0])\n        ans = 0\n\n        for i in range(rows):\n            for j in range(cols):\n                if grid[i][j] != '1':\n                    continue\n\n                ans += 1\n                grid[i][j] = '0'\n                queue = deque([(i, j)])          # deque 的 popleft 是 O(1)\n\n                while queue:\n                    r, c = queue.popleft()\n                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nr, nc = r + dr, c + dc\n                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':\n                            grid[nr][nc] = '0'   # 入队即标记\n                            queue.append((nr, nc))\n\n        return ans\n```\n\n**关于「原地改」的取舍**：上面两份代码都把访问过的 `'1'` 改成了 `'0'`，也就是**原地修改了调用方传入的 grid**。如果调用方之后还要用原网格，就改成额外的 `visited` 二维布尔数组（多花 O(mn) 空间），把 `grid[nr][nc] == '1'` 换成 `grid[nr][nc] == '1' and not visited[nr][nc]`，并在入容器时置 `visited = True`。另外这道题也可以用**并查集**做（把相邻陆地合并，最后数连通块个数），思路等价但代码更长，作为进阶了解即可。\n\n## 五、本题涉及的前置知识\n\n1. **网格 → 图**：格子是点，上下左右相邻是边；「岛屿」= '1' 的连通块。\n2. **DFS 与 BFS**：栈（后进先出，一条路走到底）与队列（先进先出，一圈圈扩散）；连通块问题两者都行。\n3. **访问标记**：原地把 '1' 改成 '0'，或用 `visited` 数组；标记的时机应在「入容器时」。\n4. **边界检查**：访问 `(nr, nc)` 前确认 `0 <= nr < rows and 0 <= nc < cols`。\n5. **递归深度**：递归开销等于搜索深度，本题最坏可达 9 × 10^4，超过 Python 默认上限（约 1000），所以用显式栈/队列。\n\n## 六、常见误区\n\n- **把网格里的值当数字**：`grid[i][j] == 1` 永远不成立（存的是字符 `'1'`），结果会是 0 座岛。\n- **斜对角算相邻**：`[['1','0'],['0','1']]` 会被错判成 1 座。\n- **忘记标记/visited**：同一块陆地被反复计数；或者在泛洪里来回走，导致容器无限增长（死循环）。\n- **弹出时才标记**：同一格会被多个邻居重复压入容器，容器膨胀（结果仍对，但浪费内存）。\n- **用递归 DFS**：蛇形陆地会抛 `RecursionError`。\n- **忘记边界检查**：`grid[nr][nc]` 索引越界报 `IndexError`。\n- **没意识到改动了输入**：原地把 '1' 改成 '0' 之后，调用方拿到的网格已经变了。\n\n## 七、同类型相似题推荐\n\n1. **695. 岛屿的最大面积**（`max-area-of-island`）：完全相同的泛洪框架，只是把「计数」换成「统计每块的大小并取最大」，是本题最自然的延伸。\n2. **130. 被围绕的区域**（`surrounded-regions`）：从四条边上的 'O' 出发泛洪，标记出「与边界连通的部分」，再翻转剩下的；练「多起点 / 边界起点」的泛洪。\n3. **994. 腐烂的橘子**（`rotting-oranges`）：网格上的**多源 BFS**，要按「经过了几轮」计数，正好对照本题体会 DFS 与 BFS 的分工。",
         "memorizationPoints": "口诀：**遇到新陆地 → 计数 +1 → 四方向泛洪，把它整块标记掉**。\n\n必须记住的点：\n1. **本质**：网格即图，格子是点、上下左右是边；「岛屿数量」= '1' 的**连通块个数**。\n2. **框架**：外层双循环扫描（行优先）；`grid[i][j] != '1'` 就跳过；否则 `ans += 1` 并从该格泛洪标记整块。\n3. **泛洪细节**：容器用栈（DFS）或 `deque` 队列（BFS）；**入容器时立即标记**；只走四方向（斜对角不算）；访问邻居前做 `0 <= nr < rows and 0 <= nc < cols` 边界检查。\n4. **别用递归**：m × n 最大 9 × 10^4，递归深度可能超 Python 默认上限（约 1000），抛 RecursionError。\n5. **字符比较**：`grid[i][j] == '1'`（不是数字 1）。\n6. **复杂度**：时间 `O(mn)`；空间 `O(mn)`（容器最坏装下一整块陆地）。\n7. **取舍**：原地把 '1' 改成 '0' 会修改输入；要保留原网格就另开 `visited` 数组。\n\n代码骨架：`if not grid or not grid[0]: return 0` → `for i, for j:` → `if grid[i][j] != '1': continue` → `ans += 1; stack = [(i, j)]; grid[i][j] = '0'` → `while stack:` 弹出并用四方向检查邻居，`if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == '1':` 则标记并入容器 → `return ans`。",

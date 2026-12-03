@@ -1,6 +1,7 @@
 import { InterviewApplication } from '../../application/interview-application.js'
 import { MarkdownPracticeExporter } from '../../infrastructure/markdown-practice-exporter.js'
 import { SqliteInterviewRepository } from '../../infrastructure/sqlite-interview-repository.js'
+import { initializeBundledLearningCache } from '../../infrastructure/bundled-learning-cache.js'
 import { initializeBundledReferenceLibrary } from '../../infrastructure/bundled-reference-library.js'
 import { createSystemPorts } from '../../infrastructure/system-ports.js'
 import { registerApiRoutes } from '../http/api-routes.js'
@@ -15,6 +16,8 @@ export const inject = ['tools', 'agents']
 export function createRuntime(ctx, options = {}) {
   const repository = options.repository || new SqliteInterviewRepository(options.databasePath)
   initializeBundledReferenceLibrary(repository)
+  // 发布包自带的引导/解法快照：只补缺失行，失败不影响主流程。
+  Promise.resolve(initializeBundledLearningCache(repository)).catch(() => {})
   const exporter = options.exporter || new MarkdownPracticeExporter({ outputDirectory: options.exportDirectory })
   const system = createSystemPorts()
   const application = options.application || new InterviewApplication({
