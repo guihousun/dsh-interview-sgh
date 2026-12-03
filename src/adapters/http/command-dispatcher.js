@@ -153,20 +153,13 @@ export async function dispatchCommand({ application, eventBridge }, sessionId, c
     case 'session.unbind':
       return application.unbindAtomicPractice(sessionId)
     case 'session.select': {
-      const result = await application.bindAtomicPractice(sessionId, payload.practiceId)
-      dispatchAgent(eventBridge, sessionId, {
-        type: 'practice.selected', practiceId: result.resource.data.practice.id,
-        mode: result.resource.data.practice.mode, guidance: guidanceOf(result.resource.data.practice), includeModeContext: true,
-      })
-      return result
+      // 切换/绑定练习是静默动作：只改绑定，不向会话投递消息。
+      // 需要模型参与的步骤（提示、看答案、出题、继续）各自投递并携带模式上下文。
+      return application.bindAtomicPractice(sessionId, payload.practiceId)
     }
     case 'session.reopen': {
-      const result = await application.reopenAtomicPractice(sessionId, payload.practiceId)
-      dispatchAgent(eventBridge, sessionId, {
-        type: 'practice.continue', practiceId: result.resource.data.practice.id, mode: result.resource.data.practice.mode,
-        guidance: guidanceOf(result.resource.data.practice), includeModeContext: true,
-      })
-      return result
+      // 同上：重新打开一条练习也不投递消息。
+      return application.reopenAtomicPractice(sessionId, payload.practiceId)
     }
     case 'session.finish': {
       const current = await selected(application, sessionId)
