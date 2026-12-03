@@ -96,8 +96,8 @@ const INLINE_CSS = `.di-workspace-inline{display:flex;flex-direction:column;heig
 .di-workspace-inline-tabs button{appearance:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:6px 10px;background:transparent;color:var(--di-muted);font:inherit;font-size:12px;cursor:pointer}
 .di-workspace-inline-tabs button:hover{background:var(--di-sunken);color:var(--di-ink)}
 .di-workspace-inline-tabs button.is-active{background:var(--di-accent-soft);color:var(--di-accent)}
-.di-workspace-inline-body{flex:1 1 auto;min-height:0;overflow:auto;padding:20px 24px 24px}
-.di-workspace-inline-body>.di-card,.di-workspace-inline-body>.di-ledger,.di-workspace-inline-body>.di-lc-catalog{width:100%;margin-top:0;box-shadow:none}`
+.di-workspace-inline-body{flex:1 1 auto;min-height:0;overflow:auto;padding:12px}
+.di-workspace-inline-body>.di-card,.di-workspace-inline-body>.di-ledger,.di-workspace-inline-body>.di-lc-catalog{width:100%;margin-top:0;box-shadow:none;padding-left:16px;padding-right:16px;box-sizing:border-box}`
 
 export function installStyles() {
   if (document.getElementById('dsh-interview-styles')) return
