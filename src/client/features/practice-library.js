@@ -175,6 +175,7 @@ export function PracticeLibrary({
   const [confirmingId, setConfirmingId] = React.useState(null)
   const [downloads, setDownloads] = React.useState([])
   const [creating, setCreating] = React.useState(false)
+  const [showOlder, setShowOlder] = React.useState(false)
   const [advancedSession, setAdvancedSession] = React.useState(null)
   const command = useCommand(sessionId)
   const effectiveStatus = statusScope === 'active' ? 'active' : 'completed'
@@ -188,6 +189,13 @@ export function PracticeLibrary({
     { cache: false },
   )
   const practices = list.data?.resource?.data || []
+
+  // 进行中容易堆积长期不动的练习：近 7 天的直接列出，更早的默认折叠。
+  const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000
+  const freshCutoff = Date.now() - SEVEN_DAYS
+  const recentPractices = statusScope === 'active' ? practices.filter((item) => (item.updatedAt || 0) >= freshCutoff) : practices
+  const olderPractices = statusScope === 'active' ? practices.filter((item) => (item.updatedAt || 0) < freshCutoff) : []
+  const visiblePractices = statusScope === 'active' && !showOlder ? recentPractices : practices
   const advancedPractice = advancedSession?.session?.practice
   const advancePending = advancedPractice?.id === selectedId && advancedPractice.status === effectiveStatus && (!modeFilter || advancedPractice.mode === modeFilter)
   const visibleSelectedId = practices.some((practice) => practice.id === selectedId) || advancePending ? selectedId : null
@@ -237,7 +245,7 @@ export function PracticeLibrary({
   const emptyState = effectiveStatus === 'active'
     ? { title: '没有进行中的练习', detail: '新建练习后会显示在这里。' }
     : { title: '练习档案为空', detail: '结束练习后会归档到这里。' }
-  const rows = practices.map((practice) => h('tr', { key: practice.id, className: visibleSelectedId === practice.id ? 'is-selected' : '' },
+  const rows = visiblePractices.map((practice) => h('tr', { key: practice.id, className: visibleSelectedId === practice.id ? 'is-selected' : '' },
     h('td', null, h('button', { className: 'di-history-topic', onClick: () => setSelectedId(visibleSelectedId === practice.id ? null : practice.id) }, practice.topic)),
     h('td', null, h('span', { className: `di-mode-badge is-${practice.mode}` }, practice.modeLabel)),
     h('td', { className: 'di-history-time' }, dateText(practice.updatedAt)),
@@ -276,6 +284,9 @@ export function PracticeLibrary({
         h('div', { className: 'di-actions' },
           h(Button, { onClick: () => setConfirmingId(null) }, '取消'),
           h(Button, { tone: 'danger', busy: command.busy === 'library.delete', onClick: () => remove(practices.find((item) => item.id === confirmingId)) }, '确认删除')))) : null,
+    olderPractices.length ? h('div', { className: 'di-notice' },
+      h('span', null, showOlder ? `已显示全部 ${practices.length} 条，其中 ${olderPractices.length} 条超过 7 天没更新` : `有 ${olderPractices.length} 条超过 7 天没更新`),
+      h(Button, { onClick: () => setShowOlder((value) => !value) }, showOlder ? '收起更早的' : '显示更早的')) : null,
     list.loading && !list.data ? h(Loading) : practices.length
       ? h('div', { className: 'di-history-scroll' },
           h('table', { className: 'di-history-table' },
