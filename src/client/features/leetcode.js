@@ -378,7 +378,7 @@ export function LeetcodeCatalog({ sessionId }) {
     h('div', { className: 'di-lc-toolbar-note' },
       h('span', { className: 'di-meta' }, filtering
         ? `筛选出 ${filtered.length} 道题${view === 'passes' ? `，已标注 ${filteredPasses.reduce((sum, item) => sum + item.count, 0)} 道` : ''}`
-        : '点「做这题」会为这道题单独新建一条练习（以题名命名）并跳到「进行中」，不会向对话发消息；「按专题顺序/随机」才是在当前练习里追加下一题。')),
+        : '点「做这题」会为这道题单独新建一条练习（以题名命名）并跳到「进行中」，不会向对话发消息；「按专题顺序/随机」会先结束当前这条练习、再新建一条继续。')),
     h('div', { className: 'di-meta di-lc-toolbar-note' }, '提交代码、收到 AI 点评，或结束已有作答的练习后自动打勾；勾选表示练习过，可手动调整。'),
     h('div', { className: 'di-meta di-lc-toolbar-note' }, passActionable
       ? `点 ☆ 标星；点题目左侧的 ＋ 记为第 1 遍，再点数字进到第 2 遍、第 3 遍……到第 ${LEETCODE_PASS_LIMIT} 遍再点就清空。`

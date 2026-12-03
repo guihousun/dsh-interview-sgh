@@ -47,6 +47,7 @@ export function toPracticeSummaryDto(practice) {
     mode: practice.mode,
     modeLabel: INTERVIEW_MODES[practice.mode]?.label || practice.mode,
     topic: practice.topic,
+    title: practice.title ?? null,
     status: practice.status,
     createdAt: practice.createdAt,
     updatedAt: practice.updatedAt,
